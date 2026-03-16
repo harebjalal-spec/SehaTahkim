@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Legal Library" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{% trans "Legal Library" %}</h2>
+    <a href="{% url 'legal_document_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> {% trans "Add Document" %}
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-auto">
+                <input type="text" name="search" class="form-control" placeholder="{% trans 'Search...' %}" value="{{ search }}">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-secondary">{% trans "Search" %}</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>{% trans "Title" %}</th>
+                    <th>{% trans "Category" %}</th>
+                    <th>{% trans "Version" %}</th>
+                    <th>{% trans "Status" %}</th>
+                    <th>{% trans "Updated" %}</th>
+                    <th>{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in documents %}
+                <tr>
+                    <td>{{ doc.title }}</td>
+                    <td>{{ doc.get_category_display }}</td>
+                    <td>v{{ doc.current_version }}</td>
+                    <td>
+                        {% if doc.is_enabled %}
+                        <span class="badge bg-success">{% trans "Enabled" %}</span>
+                        {% else %}
+                        <span class="badge bg-secondary">{% trans "Disabled" %}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ doc.updated_at|date:"Y-m-d" }}</td>
+                    <td>
+                        <a href="{% url 'legal_document_edit' doc.id %}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'legal_document_toggle' doc.id %}" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-toggle-on"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4">{% trans "No documents found." %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

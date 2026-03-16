@@ -1,0 +1,228 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>{% block title %}SehaTahkim{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% if is_rtl %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    {% endif %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% if is_rtl %}rtl{% endif %}">
+    <div class="top-bar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="social-icons">
+                    <a href="https://facebook.com/sehatahkim" target="_blank" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://instagram.com/sehatahkim" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://twitter.com/STahkim2002" target="_blank" title="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://youtube.com/@SehaTahkim" target="_blank" title="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+                <div>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#contactModal"><i class="bi bi-telephone"></i> {% trans "Contact Us" %}</a>
+                    <span class="text-white-50 mx-2">|</span>
+                    <a href="/set-language/{% if current_language == 'ar' %}en{% else %}ar{% endif %}/">
+                        {% if current_language == 'ar' %}English{% else %}العربية{% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-main">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo d-flex align-items-center">
+                    <a href="{% url 'saudi_healthcare' %}" class="saudi-emblem-link me-2" style="display:block;width:50px;height:50px;min-width:50px;max-width:50px;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.15);background:url('{% static 'images/saudi-emblem.png' %}') center/cover no-repeat;transition:transform 0.3s,box-shadow 0.3s;" title="{% trans 'Saudi Healthcare System' %}"></a>
+                    <a href="{% url 'home' %}" class="d-flex align-items-center text-decoration-none">
+                        {% if current_language == 'ar' %}
+                        <img src="{% static 'images/logo-ar.png' %}" alt="صحة تحكيم" style="height: 60px;" class="me-2">
+                        {% else %}
+                        <img src="{% static 'images/logo-en.png' %}" alt="Health Arbitration" style="height: 60px;" class="me-2">
+                        {% endif %}
+                    </a>
+                    <div>
+                        <div class="logo-text">{% trans "SehaTahkim" %}</div>
+                        <small class="text-muted">{% trans "Medical Arbitration Platform" %}</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-4">
+                    <img src="{% static 'images/vision2030-logo.png' %}" alt="Vision 2030" class="vision-logo d-none d-md-block" style="height: 50px;">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-primary">
+                        <i class="bi bi-speedometer2"></i> {% trans "Dashboard" %}
+                    </a>
+                    <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger" title="{% trans 'Logout' %}">
+                            <i class="bi bi-box-arrow-right"></i> {% trans "Logout" %}
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right"></i> {% trans "Login" %}
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-main">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home' %}">{% trans "Home" %}</a>
+                        </li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'case_list' %}">{% trans "Cases" %}</a>
+                        </li>
+                        {% if user.role == 'lawyer' %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'legal_document_list' %}"><i class="bi bi-book"></i> {% trans "Legal Library" %}</a>
+                        </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'messaging:inbox' %}">{% trans "Messages" %}</a>
+                        </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'join_us' %}"><i class="bi bi-people"></i> {% trans "Join Us" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'helpful_links' %}">{% trans "Helpful Links" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'privacy_policy' %}">{% trans "Privacy Policy" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'terms' %}">{% trans "Terms" %}</a>
+                        </li>
+                        {% if is_admin_user %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                {% trans "Admin" %}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'user_list' %}">{% trans "Users" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'audit_log' %}">{% trans "Audit Log" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'legal_document_list' %}">{% trans "Legal Library" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'helpful_link_manage' %}">{% trans "Manage Links" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'deletion_requests' %}">{% trans "Deletion Requests" %}</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'sus_report' %}">{% trans "SUS Report" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'performance_metrics' %}">{% trans "Performance" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ai_configuration' %}">{% trans "AI Config" %}</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/admin/support/contactrequest/">{% trans "Contact Requests" %}</a></li>
+                                <li><a class="dropdown-item" href="/admin/support/joinusapplication/">{% trans "Join Applications" %}</a></li>
+                                <li><a class="dropdown-item" href="/admin/">{% trans "Django Admin" %}</a></li>
+                            </ul>
+                        </li>
+                        {% endif %}
+                    </ul>
+                    {% if user.is_authenticated %}
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'messaging:notifications' %}">
+                                <i class="bi bi-bell"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i> {{ user.full_name|default:user.email }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'profile' %}">{% trans "Profile" %}</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'logout' %}">{% trans "Logout" %}</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </nav>
+
+    {% block hero %}{% endblock %}
+
+    <main class="{% block main_class %}py-4{% endblock %}">
+        <div class="container">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer-main">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>{% trans "Stay Connected" %}</h5>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/sehatahkim" target="_blank" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com/sehatahkim" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://twitter.com/STahkim2002" target="_blank" title="X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://youtube.com/@SehaTahkim" target="_blank" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>{% trans "Quick Links" %}</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'helpful_links' %}" class="text-muted">{% trans "Helpful Links" %}</a></li>
+                        <li><a href="{% url 'join_us' %}" class="text-muted">{% trans "Join Us" %}</a></li>
+                        <li><a href="{% url 'privacy_policy' %}" class="text-muted">{% trans "Privacy Policy" %}</a></li>
+                        <li><a href="{% url 'terms' %}" class="text-muted">{% trans "Terms of Service" %}</a></li>
+                        <li><a href="{% url 'sus_survey' %}" class="text-muted">{% trans "Feedback" %}</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>{% trans "Contact" %}</h5>
+                    <p class="text-muted mb-1"><i class="bi bi-envelope me-2"></i> info@sehatakim.local</p>
+                    <p class="text-muted mb-1"><i class="bi bi-telephone me-2"></i> +966590088008</p>
+                    <a href="#" class="text-muted" data-bs-toggle="modal" data-bs-target="#contactModal">
+                        <i class="bi bi-chat-dots me-1"></i>{% trans "Send us a message" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container text-center">
+                <p class="mb-0">
+                    &copy; 2025 {% trans "SehaTahkim - Medical Malpractice Arbitration Platform" %}
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/966590088008" class="whatsapp-float" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    {% include "support/contact_modal.html" %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

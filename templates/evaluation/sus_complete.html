@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Survey Complete" %} - SehaTahkim{% endblock %}
+
+{% block extra_css %}
+<style>
+    .completion-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+    .completion-header {
+        background: linear-gradient(135deg, #0d8f6f 0%, #28a745 100%);
+        padding: 3rem 2rem;
+        text-align: center;
+        color: #fff;
+    }
+    .completion-header .check-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+    .completion-header .check-circle i {
+        font-size: 2.5rem;
+    }
+    .score-display {
+        background: #f8fafb;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        text-align: center;
+        border: 2px solid #e9ecef;
+    }
+    .score-value {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #0d8f6f;
+        line-height: 1;
+    }
+    .score-max {
+        font-size: 1.2rem;
+        color: #6c757d;
+    }
+    .score-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-top: 0.5rem;
+    }
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .info-item:last-child {
+        border-bottom: none;
+    }
+    .info-item i {
+        color: #0d8f6f;
+        font-size: 1.1rem;
+        width: 24px;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="completion-card">
+                <div class="completion-header">
+                    <div class="check-circle">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+                    <h2>{% trans "Thank You!" %}</h2>
+                    <p style="opacity: 0.9;">شكرًا لك!</p>
+                    <p class="mb-0" style="opacity: 0.85; font-size: 0.95rem;">{% trans "Your feedback has been recorded successfully." %}<br>تم تسجيل ملاحظاتك بنجاح.</p>
+                </div>
+                <div class="card-body p-4">
+                    <div class="score-display">
+                        <div class="score-value">{{ score|floatformat:1 }}</div>
+                        <div class="score-max">/ 100</div>
+                        <div class="score-label">
+                            {% if score >= 85 %}
+                            <span class="badge bg-success">{% trans "Excellent" %} | ممتاز</span>
+                            {% elif score >= 70 %}
+                            <span class="badge bg-info">{% trans "Good" %} | جيد</span>
+                            {% elif score >= 50 %}
+                            <span class="badge bg-warning text-dark">{% trans "Acceptable" %} | مقبول</span>
+                            {% else %}
+                            <span class="badge bg-danger">{% trans "Needs Improvement" %} | يحتاج تحسين</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="bi bi-person-badge"></i>
+                        <div>
+                            <small class="text-muted">{% trans "Participant ID" %} | رقم المشارك</small>
+                            <div class="fw-bold">{{ participant_id }}</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <small class="text-muted">{% trans "Your response is anonymous and confidential." %}</small>
+                            <div><small class="text-muted" dir="rtl">إجابتك مجهولة وسرية.</small></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="{% url 'home' %}" class="btn btn-primary px-4">
+                            <i class="bi bi-house me-2"></i>{% trans "Return Home" %} | العودة للرئيسية
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

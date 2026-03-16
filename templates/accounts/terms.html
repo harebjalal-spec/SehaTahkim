@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Terms of Service" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1>{% trans "Terms of Service" %}</h1>
+        <p class="text-muted">{% trans "Last updated" %}: 2024</p>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{% trans "Acceptance of Terms" %}</h4>
+                <p>{% trans "By using SehaTahkim, you agree to these terms and conditions governing the use of our medical malpractice arbitration platform." %}</p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{% trans "Platform Purpose" %}</h4>
+                <p>{% trans "SehaTahkim is an AI-assisted online dispute resolution platform for medical malpractice cases in Saudi Arabia. The platform provides:" %}</p>
+                <ul>
+                    <li>{% trans "Case submission and management" %}</li>
+                    <li>{% trans "Secure document handling" %}</li>
+                    <li>{% trans "AI-assisted procedural guidance" %}</li>
+                    <li>{% trans "Arbitration workflow support" %}</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="alert alert-warning">
+            <strong>{% trans "Important Disclaimer:" %}</strong>
+            {% trans "AI outputs on this platform are for informational and procedural guidance only. They do not constitute legal advice. Final decisions in all cases remain with qualified human arbitrators." %}
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{% trans "User Responsibilities" %}</h4>
+                <ul>
+                    <li>{% trans "Provide accurate and truthful information" %}</li>
+                    <li>{% trans "Upload only legitimate documents" %}</li>
+                    <li>{% trans "Maintain confidentiality of account credentials" %}</li>
+                    <li>{% trans "Comply with all applicable Saudi Arabian laws" %}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

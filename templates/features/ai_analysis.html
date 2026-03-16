@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "AI-Assisted Analysis" %} - {% trans "SehaTahkim" %}{% endblock %}
+
+{% block hero %}
+<section class="hero-section">
+    <div class="container text-center">
+        <h1>{% trans "AI-Assisted Analysis" %}</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">{% trans "Home" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "AI-Assisted Analysis" %}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <div class="feature-icon-large bg-primary-subtle rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                                <i class="bi bi-robot text-primary" style="font-size: 3rem;"></i>
+                            </div>
+                            <h2 class="mt-4">{% trans "Smart Legal Analysis Powered by AI" %}</h2>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-lightning-charge me-2"></i>
+                                {% trans "Advanced AI Capabilities" %}
+                            </h4>
+                            <p>{% trans "SehaTahkim utilizes cutting-edge artificial intelligence technology to provide comprehensive analysis of medical malpractice cases. Our AI system is specifically trained on Saudi legal frameworks and medical standards." %}</p>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-list-check me-2"></i>
+                                {% trans "Eight Types of AI Analysis" %}
+                            </h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-file-text me-2"></i>{% trans "Case Summary" %}</h6>
+                                        <small class="text-muted">{% trans "Automatic generation of comprehensive case summaries highlighting key facts and claims" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-search me-2"></i>{% trans "Facts Extraction" %}</h6>
+                                        <small class="text-muted">{% trans "Intelligent extraction and organization of relevant facts from case documents" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-clipboard-check me-2"></i>{% trans "Liability Analysis" %}</h6>
+                                        <small class="text-muted">{% trans "Assessment of medical liability based on Saudi Medical Liability Law" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-tags me-2"></i>{% trans "Legal Classification" %}</h6>
+                                        <small class="text-muted">{% trans "Classification of cases according to applicable Saudi legal categories" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-question-circle me-2"></i>{% trans "Smart Questions" %}</h6>
+                                        <small class="text-muted">{% trans "Generation of relevant questions to clarify case details" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-file-earmark-text me-2"></i>{% trans "Draft Decision" %}</h6>
+                                        <small class="text-muted">{% trans "Assistance in drafting arbitration decisions based on case analysis" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-book me-2"></i>{% trans "Law Suggestion" %}</h6>
+                                        <small class="text-muted">{% trans "Recommendation of applicable Saudi laws and articles" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100">
+                                        <h6 class="text-success"><i class="bi bi-calculator me-2"></i>{% trans "Compensation Calculation" %}</h6>
+                                        <small class="text-muted">{% trans "Assistance in calculating appropriate compensation amounts" %}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-book me-2"></i>
+                                {% trans "Saudi Legal Framework Integration" %}
+                            </h4>
+                            <p>{% trans "Our AI system is integrated with the following Saudi laws and regulations:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Medical Liability and Health Law" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Health Professions Practice Law" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Saudi Arbitration Law" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Personal Data Protection Law (PDPL)" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-shield-exclamation me-2"></i>
+                                {% trans "Medical Responsibility Analysis" %}
+                            </h4>
+                            <p>{% trans "The AI system analyzes medical responsibility based on three key elements:" %}</p>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <i class="bi bi-1-circle text-primary" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">{% trans "Material Element" %}</h6>
+                                        <small class="text-muted">{% trans "The medical error or deviation from standard of care" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <i class="bi bi-2-circle text-primary" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">{% trans "Moral Element" %}</h6>
+                                        <small class="text-muted">{% trans "The intent or negligence of the healthcare provider" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <i class="bi bi-3-circle text-primary" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">{% trans "Causation" %}</h6>
+                                        <small class="text-muted">{% trans "The causal link between error and damage" %}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <h5><i class="bi bi-exclamation-triangle me-2"></i>{% trans "Important Disclaimer" %}</h5>
+                            <p class="mb-0">{% trans "AI analysis is provided for informational and guidance purposes only. It does not constitute legal advice. All final decisions are made by qualified human arbitrators based on their professional judgment and the full case evidence." %}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="{% url 'home' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-{% if is_rtl %}right{% else %}left{% endif %} me-2"></i>{% trans "Back to Home" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

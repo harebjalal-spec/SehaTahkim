@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Security & Privacy" %} - {% trans "SehaTahkim" %}{% endblock %}
+
+{% block hero %}
+<section class="hero-section">
+    <div class="container text-center">
+        <h1>{% trans "Security & Privacy" %}</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">{% trans "Home" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "Security & Privacy" %}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <div class="feature-icon-large bg-success-subtle rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                                <i class="bi bi-shield-check text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h2 class="mt-4">{% trans "Your Data is Protected" %}</h2>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-file-earmark-lock me-2"></i>
+                                {% trans "Compliance with Saudi Personal Data Protection Law (PDPL)" %}
+                            </h4>
+                            <p>{% trans "SehaTahkim platform fully complies with the Saudi Personal Data Protection Law (PDPL) issued by Royal Decree No. M/19 dated 9/2/1443 AH. We are committed to protecting your personal data in accordance with the following principles:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Transparent collection of personal data with clear purpose disclosure" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Data processing limited to stated purposes only" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Data retained only for the necessary period" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Your right to access, correct, and delete your data" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "No sharing of data with third parties without consent" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-lock me-2"></i>
+                                {% trans "Data Encryption" %}
+                            </h4>
+                            <p>{% trans "We employ advanced encryption technologies to protect your data:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "SSL/TLS encryption for all data in transit" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "AES-256 encryption for stored data" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Secure password hashing using industry standards" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-journal-text me-2"></i>
+                                {% trans "Audit Logging" %}
+                            </h4>
+                            <p>{% trans "All sensitive actions on the platform are logged for security and accountability:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Login and logout activities" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Document uploads and downloads" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Case status changes" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Data access and modifications" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-person-check me-2"></i>
+                                {% trans "Your Rights Under PDPL" %}
+                            </h4>
+                            <p>{% trans "As a user of SehaTahkim, you have the following rights:" %}</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-light rounded">
+                                        <h6><i class="bi bi-eye text-primary me-2"></i>{% trans "Right to Access" %}</h6>
+                                        <small class="text-muted">{% trans "Request a copy of your personal data held by us" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-light rounded">
+                                        <h6><i class="bi bi-pencil text-primary me-2"></i>{% trans "Right to Rectification" %}</h6>
+                                        <small class="text-muted">{% trans "Correct any inaccurate personal data" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-light rounded">
+                                        <h6><i class="bi bi-trash text-primary me-2"></i>{% trans "Right to Erasure" %}</h6>
+                                        <small class="text-muted">{% trans "Request deletion of your personal data" %}</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-light rounded">
+                                        <h6><i class="bi bi-download text-primary me-2"></i>{% trans "Right to Portability" %}</h6>
+                                        <small class="text-muted">{% trans "Receive your data in a structured format" %}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-block">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-envelope me-2"></i>
+                                {% trans "Contact Data Protection Officer" %}
+                            </h4>
+                            <p>{% trans "For any privacy-related inquiries or to exercise your rights, please contact our Data Protection Officer at:" %}</p>
+                            <p class="mb-0">
+                                <strong>{% trans "Email:" %}</strong> privacy@sehatakim.com<br>
+                                <strong>{% trans "Phone:" %}</strong> +966 59 008 8008
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="{% url 'home' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-{% if is_rtl %}right{% else %}left{% endif %} me-2"></i>{% trans "Back to Home" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

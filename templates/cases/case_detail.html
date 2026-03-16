@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load sla_filters %}
+
+{% block title %}{{ case.case_number }} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>{% trans "Case" %}: {{ case.case_number }}</h2>
+        <span class="badge bg-primary fs-6">{{ case.status.name|default:"New" }}</span>
+    </div>
+    <div>
+        <a href="{% url 'messaging:message_list' case.case_number %}" class="btn btn-outline-primary">
+            <i class="bi bi-chat"></i> {% trans "Messages" %}
+        </a>
+        <a href="{% url 'ai_analysis' case.case_number %}" class="btn btn-outline-info">
+            <i class="bi bi-robot"></i> {% trans "AI Analysis" %}
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Case Details" %}</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">{% trans "Claimant" %}</dt>
+                    <dd class="col-sm-8">{{ case.full_name }}</dd>
+                    
+                    <dt class="col-sm-4">{% trans "Healthcare Provider" %}</dt>
+                    <dd class="col-sm-8">{{ case.healthcare_provider }}</dd>
+                    
+                    <dt class="col-sm-4">{% trans "Incident Date" %}</dt>
+                    <dd class="col-sm-8">{{ case.incident_date }}</dd>
+                    
+                    <dt class="col-sm-4">{% trans "Harm Type" %}</dt>
+                    <dd class="col-sm-8">{{ case.get_harm_type_display }}</dd>
+                    
+                    <dt class="col-sm-4">{% trans "Arbitrator" %}</dt>
+                    <dd class="col-sm-8">{{ case.arbitrator.full_name|default:"-" }}</dd>
+                </dl>
+                
+                <h6>{% trans "Narrative" %}</h6>
+                <p>{{ case.narrative|linebreaks }}</p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">{% trans "Evidence" %}</h5>
+            </div>
+            <div class="card-body">
+                {% if not user.is_arbitrator %}
+                <form method="post" action="{% url 'case_upload_evidence' case.case_number %}" enctype="multipart/form-data" class="mb-3">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="file" name="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                        <button type="submit" class="btn btn-outline-primary">{% trans "Upload" %}</button>
+                    </div>
+                </form>
+                {% endif %}
+                
+                {% if evidence %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>{% trans "File" %}</th>
+                                <th>{% trans "Type" %}</th>
+                                <th>{% trans "Size" %}</th>
+                                <th>{% trans "Uploaded" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for e in evidence %}
+                            <tr>
+                                <td>
+                                    <a href="{{ e.file.url }}" target="_blank">{{ e.original_filename }}</a>
+                                </td>
+                                <td>{{ e.file_type }}</td>
+                                <td>{{ e.file_size|filesizeformat }}</td>
+                                <td>{{ e.uploaded_at|date:"Y-m-d H:i" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">{% trans "No evidence uploaded yet." %}</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if can_add_note %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Notes" %}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'case_add_note' case.case_number %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea name="content" class="form-control" rows="3" placeholder="{% trans 'Add a note...' %}"></textarea>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="is_internal" class="form-check-input" id="is_internal" checked>
+                        <label class="form-check-label" for="is_internal">{% trans "Internal note (not visible to claimant)" %}</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">{% trans "Add Note" %}</button>
+                </form>
+                
+                {% if notes %}
+                <hr>
+                {% for note in notes %}
+                <div class="mb-3 p-3 bg-light rounded">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ note.author.email }}</strong>
+                        <small class="text-muted">{{ note.created_at }}</small>
+                    </div>
+                    <p class="mb-0">{{ note.content }}</p>
+                    {% if note.is_internal %}<span class="badge bg-secondary">{% trans "Internal" %}</span>{% endif %}
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5><i class="bi bi-clock"></i> {% trans "SLA Information" %}</h5>
+            </div>
+            <div class="card-body">
+                {% if case.sla_status %}
+                <dl class="row mb-0">
+                    {% if current_sla %}
+                    <dt class="col-sm-5">{% trans "Stage" %}</dt>
+                    <dd class="col-sm-7">{{ current_sla.get_stage_display }}</dd>
+                    {% endif %}
+
+                    <dt class="col-sm-5">{% trans "Status" %}</dt>
+                    <dd class="col-sm-7">
+                        {% if case.sla_status == 'active' %}
+                            <span class="badge bg-success">{% trans "Active" %}</span>
+                        {% elif case.sla_status == 'warning' %}
+                            <span class="badge bg-warning text-dark">{% trans "Warning" %}</span>
+                        {% elif case.sla_status == 'breached' %}
+                            <span class="badge bg-danger">{% trans "Breached" %}</span>
+                        {% elif case.sla_status == 'completed' %}
+                            <span class="badge bg-secondary">{% trans "Completed" %}</span>
+                        {% elif case.sla_status == 'paused' %}
+                            <span class="badge bg-info">{% trans "Paused" %}</span>
+                        {% endif %}
+                    </dd>
+
+                    {% if case.current_sla_deadline %}
+                    <dt class="col-sm-5">{% trans "Deadline" %}</dt>
+                    <dd class="col-sm-7">{{ case.current_sla_deadline|date:"Y-m-d H:i" }}</dd>
+                    {% endif %}
+
+                    {% if sla_time_remaining %}
+                    <dt class="col-sm-5">{% trans "Remaining" %}</dt>
+                    <dd class="col-sm-7">{{ sla_time_remaining|timesince_filter }}</dd>
+                    {% endif %}
+
+                    {% if case.escalation_level > 0 %}
+                    <dt class="col-sm-5">{% trans "Escalation" %}</dt>
+                    <dd class="col-sm-7"><span class="badge bg-danger">{% trans "Level" %} {{ case.escalation_level }}</span></dd>
+                    {% endif %}
+                </dl>
+
+                {% if can_manage_sla %}
+                <hr>
+                {% if case.sla_status == 'active' or case.sla_status == 'warning' %}
+                <form method="post" action="{% url 'sla_pause' case.case_number %}" class="mb-2">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <input type="text" name="pause_reason" class="form-control form-control-sm" placeholder="{% trans 'Reason to pause...' %}" required>
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-outline-info w-100">
+                        <i class="bi bi-pause-circle"></i> {% trans "Pause SLA" %}
+                    </button>
+                </form>
+                {% elif case.sla_status == 'paused' %}
+                <form method="post" action="{% url 'sla_resume' case.case_number %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-success w-100 mb-2">
+                        <i class="bi bi-play-circle"></i> {% trans "Resume SLA" %}
+                    </button>
+                </form>
+                {% endif %}
+
+                {% if user.is_admin %}
+                <form method="post" action="{% url 'sla_override' case.case_number %}">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <input type="datetime-local" name="new_deadline" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" name="override_reason" class="form-control form-control-sm" placeholder="{% trans 'Reason for override...' %}" required>
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-outline-warning w-100">
+                        <i class="bi bi-pencil-square"></i> {% trans "Override Deadline" %}
+                    </button>
+                </form>
+                {% endif %}
+                {% endif %}
+
+                {% else %}
+                <p class="text-muted mb-0">{% trans "No SLA tracking active for this case." %}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if can_assign %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Assign Arbitrator" %}</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'case_assign' case.case_number %}" class="btn btn-warning w-100">
+                    <i class="bi bi-person-plus"></i> {% trans "Assign" %}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if can_change_status and available_transitions %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Change Status" %}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'case_change_status' case.case_number %}">
+                    {% csrf_token %}
+                    <select name="status" class="form-control mb-2">
+                        {% for state in available_transitions %}
+                        <option value="{{ state.id }}">{{ state.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary w-100">{% trans "Update Status" %}</button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if user.is_arbitrator or user.is_admin %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Draft Recommendation" %}</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'case_draft_recommendation' case.case_number %}" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-file-text"></i> {% trans "Edit Recommendation" %}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>{% trans "Status History" %}</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for history in status_history %}
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <span>{{ history.to_status.name }}</span>
+                        <small class="text-muted">{{ history.created_at|date:"Y-m-d" }}</small>
+                    </div>
+                    <small class="text-muted">{{ history.changed_by }}</small>
+                </div>
+                {% empty %}
+                <div class="list-group-item text-muted">{% trans "No history" %}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <i class="bi bi-info-circle"></i>
+    <strong>{% trans "Disclaimer:" %}</strong>
+    {% trans "AI outputs on this platform are for informational and procedural guidance only. Final decisions remain with the arbitrator." %}
+</div>
+{% endblock %}

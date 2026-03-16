@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Admin Dashboard" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-shield-lock"></i> {% trans "Admin Dashboard" %}</h2>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h3 class="card-title">{{ total_cases }}</h3>
+                <p class="card-text"><i class="bi bi-folder"></i> {% trans "Total Cases" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h3 class="card-title">{{ new_cases }}</h3>
+                <p class="card-text"><i class="bi bi-file-earmark-plus"></i> {% trans "New Cases" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h3 class="card-title">{{ active_cases }}</h3>
+                <p class="card-text"><i class="bi bi-activity"></i> {% trans "Active Cases" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-secondary text-white">
+            <div class="card-body">
+                <h3 class="card-title">{{ total_users }}</h3>
+                <p class="card-text"><i class="bi bi-people"></i> {% trans "Users" %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h3 class="card-title">{{ total_arbitrators }}</h3>
+                <p class="card-text"><i class="bi bi-person-badge"></i> {% trans "Arbitrators" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h3 class="card-title">{{ total_lawyers }}</h3>
+                <p class="card-text"><i class="bi bi-briefcase"></i> {% trans "Lawyers" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-success">
+            <div class="card-body">
+                <h3 class="card-title">{{ total_experts }}</h3>
+                <p class="card-text"><i class="bi bi-clipboard2-pulse"></i> {% trans "Experts" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        {% if pending_deletions > 0 %}
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h3 class="card-title">{{ pending_deletions }}</h3>
+                <p class="card-text"><i class="bi bi-trash"></i> {% trans "Pending Deletions" %}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card {% if sla_breached > 0 %}border-danger{% endif %}">
+            <div class="card-body text-center">
+                <h3 class="card-title {% if sla_breached > 0 %}text-danger{% endif %}">{{ sla_breached|default:"0" }}</h3>
+                <p class="card-text"><i class="bi bi-exclamation-octagon"></i> {% trans "SLA Breached" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card {% if sla_warning > 0 %}border-warning{% endif %}">
+            <div class="card-body text-center">
+                <h3 class="card-title {% if sla_warning > 0 %}text-warning{% endif %}">{{ sla_warning|default:"0" }}</h3>
+                <p class="card-text"><i class="bi bi-exclamation-triangle"></i> {% trans "SLA Warning" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <h3 class="card-title text-success">{{ sla_compliance|default:"0" }}%</h3>
+                <p class="card-text"><i class="bi bi-check-circle"></i> {% trans "SLA Compliance" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <a href="{% url 'sla_dashboard' %}" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-speedometer2"></i> {% trans "SLA Dashboard" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-lightning"></i> {% trans "Quick Actions" %}</div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'user_list' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-people"></i> {% trans "Manage Users" %}
+                    </a>
+                    <a href="{% url 'legal_document_list' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-book"></i> {% trans "Legal Library" %}
+                    </a>
+                    <a href="{% url 'case_list' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-folder"></i> {% trans "All Cases" %}
+                    </a>
+                    <a href="{% url 'sla_dashboard' %}" class="btn btn-outline-info">
+                        <i class="bi bi-speedometer2"></i> {% trans "SLA Dashboard" %}
+                    </a>
+                    {% if pending_deletions > 0 %}
+                    <a href="{% url 'deletion_requests' %}" class="btn btn-outline-danger">
+                        <i class="bi bi-trash"></i> {% trans "Deletion Requests" %} ({{ pending_deletions }})
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-clock-history"></i> {% trans "Recent Activity" %}</div>
+            <div class="list-group list-group-flush">
+                {% for log in recent_logs %}
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <span>{{ log.get_action_display }}</span>
+                        <small class="text-muted">{{ log.created_at|timesince }} {% trans "ago" %}</small>
+                    </div>
+                    <small class="text-muted">{{ log.user }}</small>
+                </div>
+                {% empty %}
+                <div class="list-group-item text-center text-muted">{% trans "No recent activity" %}</div>
+                {% endfor %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'audit_log' %}">{% trans "View All Logs" %}</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-folder"></i> {% trans "Recent Cases" %}</div>
+            <div class="list-group list-group-flush">
+                {% for case in recent_cases %}
+                <a href="{% url 'case_detail' case.case_number %}" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ case.case_number }}</strong>
+                        <span class="badge bg-secondary">{{ case.status.name|default:"New" }}</span>
+                    </div>
+                    <small class="text-muted">{{ case.full_name }} - {{ case.submitted_at|date:"Y-m-d" }}</small>
+                </a>
+                {% empty %}
+                <div class="list-group-item text-center text-muted">{% trans "No cases yet" %}</div>
+                {% endfor %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'case_list' %}">{% trans "View All Cases" %}</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

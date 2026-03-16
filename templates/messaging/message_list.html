@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Messages" %} - {{ case.case_number }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{% trans "Messages" %}: {{ case.case_number }}</h2>
+    <div>
+        <a href="{% url 'messaging:send_message' case.case_number %}" class="btn btn-primary">
+            <i class="bi bi-envelope-plus"></i> {% trans "New Message" %}
+        </a>
+        <a href="{% url 'case_detail' case.case_number %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> {% trans "Back to Case" %}
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% for msg in messages_list %}
+        <div class="mb-4 p-3 {% if msg.sender == user %}bg-primary bg-opacity-10{% else %}bg-light{% endif %} rounded">
+            <div class="d-flex justify-content-between mb-2">
+                <strong>
+                    {% if msg.sender == user %}{% trans "You" %}{% else %}{{ msg.sender.full_name|default:msg.sender.email }}{% endif %}
+                </strong>
+                <small class="text-muted">{{ msg.created_at }}</small>
+            </div>
+            {% if msg.subject %}
+            <h6>{{ msg.subject }}</h6>
+            {% endif %}
+            <p class="mb-1">{{ msg.content|linebreaks }}</p>
+            {% if msg.attachments.exists %}
+            <div class="mt-2">
+                <strong>{% trans "Attachments" %}:</strong>
+                {% for att in msg.attachments.all %}
+                <a href="{{ att.file.url }}" target="_blank" class="badge bg-secondary">{{ att.original_filename }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <span class="badge {% if msg.message_type == 'info_request' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                {{ msg.get_message_type_display }}
+            </span>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted py-4">{% trans "No messages yet." %}</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

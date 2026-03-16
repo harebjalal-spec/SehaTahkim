@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Bilingual Support" %} - {% trans "SehaTahkim" %}{% endblock %}
+
+{% block hero %}
+<section class="hero-section">
+    <div class="container text-center">
+        <h1>{% trans "Bilingual Support" %}</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">{% trans "Home" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "Bilingual Support" %}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <div class="feature-icon-large bg-info-subtle rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                                <i class="bi bi-translate text-info" style="font-size: 3rem;"></i>
+                            </div>
+                            <h2 class="mt-4">{% trans "Full Arabic and English Support" %}</h2>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-globe me-2"></i>
+                                {% trans "Complete Bilingual Experience" %}
+                            </h4>
+                            <p>{% trans "SehaTahkim provides a fully bilingual experience in Arabic and English, ensuring accessibility for all users regardless of their language preference. Our platform is designed from the ground up to support both languages with equal functionality and ease of use." %}</p>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-text-right me-2"></i>
+                                {% trans "Right-to-Left (RTL) Support" %}
+                            </h4>
+                            <p>{% trans "We understand the importance of proper text direction for Arabic users. Our platform features:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Complete RTL layout for Arabic interface" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Proper text alignment and reading direction" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Mirrored navigation and UI elements" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Arabic-optimized fonts and typography" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-toggle-on me-2"></i>
+                                {% trans "Easy Language Switching" %}
+                            </h4>
+                            <p>{% trans "Switching between Arabic and English is simple and instant:" %}</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-light rounded text-center">
+                                        <i class="bi bi-1-circle text-primary" style="font-size: 2rem;"></i>
+                                        <p class="mt-2 mb-0">{% trans "Click on 'العربية' or 'English' in the top navigation bar" %}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-light rounded text-center">
+                                        <i class="bi bi-2-circle text-primary" style="font-size: 2rem;"></i>
+                                        <p class="mt-2 mb-0">{% trans "The page will instantly reload in your chosen language" %}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-file-text me-2"></i>
+                                {% trans "Bilingual Legal Content" %}
+                            </h4>
+                            <p>{% trans "All legal content and documentation is available in both languages:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Saudi laws and regulations in Arabic (original text)" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "English translations for international users" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Case forms and templates in both languages" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "AI analysis results available in user's preferred language" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-chat-dots me-2"></i>
+                                {% trans "Bilingual Communication" %}
+                            </h4>
+                            <p>{% trans "Our messaging system supports communication in both languages:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Send and receive messages in Arabic or English" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Notifications in your preferred language" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Email communications in your chosen language" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-block mb-5">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-person-gear me-2"></i>
+                                {% trans "Language Preferences" %}
+                            </h4>
+                            <p>{% trans "Your language preference is saved to your profile:" %}</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Automatic language selection on login" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Preference remembered across sessions" %}</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>{% trans "Easy to update in profile settings" %}</li>
+                            </ul>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card bg-primary text-white h-100">
+                                    <div class="card-body text-center p-4">
+                                        <h3>العربية</h3>
+                                        <p class="mb-3">دعم كامل للغة العربية مع تخطيط من اليمين إلى اليسار</p>
+                                        <a href="/set-language/ar/" class="btn btn-light">التبديل إلى العربية</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-success text-white h-100">
+                                    <div class="card-body text-center p-4">
+                                        <h3>English</h3>
+                                        <p class="mb-3">Full English support with left-to-right layout</p>
+                                        <a href="/set-language/en/" class="btn btn-light">Switch to English</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="{% url 'home' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-{% if is_rtl %}right{% else %}left{% endif %} me-2"></i>{% trans "Back to Home" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

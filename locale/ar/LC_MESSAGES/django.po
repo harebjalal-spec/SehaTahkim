@@ -1,0 +1,3883 @@
+# Arabic translations for SehaTahkim
+# Copyright (C) 2025
+# This file is distributed under the same license as the SehaTahkim package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SehaTahkim 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-01 04:42+0000\n"
+"PO-Revision-Date: 2025-12-28 14:10+0000\n"
+"Last-Translator: SehaTahkim Team\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: accounts/admin.py:16
+msgid "Personal Info"
+msgstr "المعلومات الشخصية"
+
+#: accounts/admin.py:17
+msgid "Role & Permissions"
+msgstr "الدور والصلاحيات"
+
+#: accounts/admin.py:18
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: accounts/admin.py:19
+msgid "Important Dates"
+msgstr "التواريخ المهمة"
+
+#: accounts/decorators.py:13 accounts/decorators.py:25
+msgid "You do not have permission to access this page."
+msgstr "ليس لديك صلاحية للوصول إلى هذه الصفحة."
+
+#: accounts/forms.py:9 accounts/forms.py:10 cases/forms.py:24
+#: templates/accounts/login.html:16 templates/accounts/user_edit.html:17
+#: templates/accounts/user_list.html:14
+#: templates/cases/case_wizard_step4.html:25
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: accounts/forms.py:13 accounts/forms.py:15 cases/forms.py:9
+#: templates/cases/case_wizard_step4.html:19
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+#: accounts/forms.py:24 templates/accounts/login.html:20 templates/home.html:33
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: accounts/forms.py:25
+msgid "Confirm Password"
+msgstr "تأكيد كلمة المرور"
+
+#: accounts/forms.py:46
+msgid "Please provide a reason for your deletion request"
+msgstr "يرجى تقديم سبب لطلب الحذف"
+
+#: accounts/models.py:9
+msgid "Email is required"
+msgstr "البريد الإلكتروني مطلوب"
+
+#: accounts/models.py:25
+msgid "Client"
+msgstr "عميل"
+
+#: accounts/models.py:26 accounts/models.py:163
+msgid "Lawyer"
+msgstr "محامي"
+
+#: accounts/models.py:27 accounts/models.py:162
+#: templates/accounts/user_edit.html:28 templates/cases/case_detail.html:42
+msgid "Arbitrator"
+msgstr "محكم"
+
+#: accounts/models.py:28
+msgid "Administrator"
+msgstr "مسؤول"
+
+#: accounts/models.py:29 templates/accounts/user_edit.html:29
+msgid "System Admin"
+msgstr "مدير النظام"
+
+#: accounts/models.py:33
+msgid "email address"
+msgstr "عنوان البريد الإلكتروني"
+
+#: accounts/models.py:87
+msgid "User Login"
+msgstr "تسجيل دخول المستخدم"
+
+#: accounts/models.py:88
+msgid "User Logout"
+msgstr "تسجيل خروج المستخدم"
+
+#: accounts/models.py:89
+msgid "Case Created"
+msgstr "تم إنشاء القضية"
+
+#: accounts/models.py:90
+msgid "Case Edited"
+msgstr "تم تعديل القضية"
+
+#: accounts/models.py:91
+msgid "Case Assigned"
+msgstr "تم تعيين القضية"
+
+#: accounts/models.py:92
+msgid "Case Status Changed"
+msgstr "تم تغيير حالة القضية"
+
+#: accounts/models.py:93
+msgid "Document Uploaded"
+msgstr "تم رفع المستند"
+
+#: accounts/models.py:94
+msgid "Document Deleted"
+msgstr "تم حذف المستند"
+
+#: accounts/models.py:95
+msgid "Legal Document Created"
+msgstr "تم إنشاء المستند القانوني"
+
+#: accounts/models.py:96
+msgid "Legal Document Edited"
+msgstr "تم تعديل المستند القانوني"
+
+#: accounts/models.py:97
+msgid "Legal Document Versioned"
+msgstr "تم تعديل المستند القانوني"
+
+#: accounts/models.py:98
+msgid "User Role Changed"
+msgstr "تم تغيير حالة القضية"
+
+#: accounts/models.py:99
+msgid "Message Sent"
+msgstr "تم إرسال الرسالة"
+
+#: accounts/models.py:100
+msgid "AI Analysis Performed"
+msgstr "تم طلب تحليل الذكاء الاصطناعي"
+
+#: accounts/models.py:101 accounts/models.py:153
+msgid "Deletion Request"
+msgstr "طلب حذف"
+
+#: accounts/models.py:115 templates/accounts/audit_log.html:4
+#: templates/accounts/audit_log.html:7 templates/base.html:102
+msgid "Audit Log"
+msgstr "سجل التدقيق"
+
+#: accounts/models.py:116
+msgid "Audit Logs"
+msgstr "سجل التدقيق"
+
+#: accounts/models.py:130
+msgid "System Setting"
+msgstr "مدير النظام"
+
+#: accounts/models.py:131
+msgid "System Settings"
+msgstr "الإعدادات"
+
+#: accounts/models.py:139 accounts/models.py:166 ai_module/models.py:18
+#: legal_library/models.py:125
+msgid "Pending"
+msgstr "معلق"
+
+#: accounts/models.py:140 accounts/models.py:167 cases/models.py:380
+msgid "Approved"
+msgstr "موافق عليه"
+
+#: accounts/models.py:141 accounts/models.py:168 cases/models.py:381
+msgid "Rejected"
+msgstr "مرفوض"
+
+#: accounts/models.py:142 ai_module/models.py:20 cases/models.py:228
+#: legal_library/models.py:127
+msgid "Completed"
+msgstr "مكتملة"
+
+#: accounts/models.py:154 templates/accounts/admin_dashboard.html:65
+#: templates/accounts/deletion_requests.html:4
+#: templates/accounts/deletion_requests.html:7 templates/base.html:105
+msgid "Deletion Requests"
+msgstr "طلبات الحذف"
+
+#: accounts/models.py:188
+msgid "Join Request"
+msgstr "طلب حذف"
+
+#: accounts/models.py:189
+msgid "Join Requests"
+msgstr "طلبات الحذف"
+
+#: accounts/views.py:33
+msgid "Please enter your email/ID and password."
+msgstr "يرجى إدخال البريد الإلكتروني أو رقم الهوية وكلمة المرور."
+
+#: accounts/views.py:45
+msgid "User does not exist."
+msgstr "المستخدم غير موجود."
+
+#: accounts/views.py:47
+msgid "This account has been deactivated. Please contact the administrator."
+msgstr "تم تعطيل هذا الحساب. يرجى التواصل مع المسؤول."
+
+#: accounts/views.py:49
+msgid "Incorrect username or password."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة."
+
+#: accounts/views.py:64
+msgid "Registration successful! Welcome to SehaTahkim."
+msgstr "مرحباً بك في صحة تحكيم"
+
+#: accounts/views.py:105
+msgid "Profile updated successfully."
+msgstr "تم تحديث الملف الشخصي بنجاح!"
+
+#: accounts/views.py:131
+msgid "Your deletion request has been submitted for review."
+msgstr "تم تقديم طلب الحذف"
+
+#: accounts/views.py:167
+msgid "User role updated successfully."
+msgstr "تم تحديث المستخدم بنجاح!"
+
+#: accounts/views.py:203
+msgid "Deletion request processed."
+msgstr "تم تقديم طلب الحذف"
+
+#: accounts/views.py:280
+msgid "Data retention settings updated successfully."
+msgstr "تم تحديث القضية بنجاح!"
+
+#: accounts/views.py:337
+#, python-format
+msgid "%(count)d expired cases have been purged."
+msgstr "تم حذف %(count)d قضية منتهية الصلاحية."
+
+#: ai_module/models.py:8 templates/features/ai_analysis.html:50
+msgid "Case Summary"
+msgstr "ملخص القضية"
+
+#: ai_module/models.py:9 templates/features/ai_analysis.html:56
+msgid "Facts Extraction"
+msgstr "استخراج الوقائع"
+
+#: ai_module/models.py:10 templates/features/ai_analysis.html:62
+msgid "Liability Analysis"
+msgstr "تحليل المسؤولية"
+
+#: ai_module/models.py:11 templates/features/ai_analysis.html:68
+msgid "Legal Classification"
+msgstr "التصنيف القانوني"
+
+#: ai_module/models.py:12 templates/features/ai_analysis.html:74
+msgid "Smart Questions"
+msgstr "الأسئلة الذكية"
+
+#: ai_module/models.py:13 templates/features/ai_analysis.html:80
+msgid "Draft Decision"
+msgstr "مسودة القرار"
+
+#: ai_module/models.py:14 templates/features/ai_analysis.html:86
+msgid "Law Suggestion"
+msgstr "اقتراح القانون"
+
+#: ai_module/models.py:15 templates/features/ai_analysis.html:92
+msgid "Compensation Calculation"
+msgstr "حساب التعويض"
+
+#: ai_module/models.py:19
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#: ai_module/models.py:21 legal_library/models.py:128
+msgid "Failed"
+msgstr "فشل"
+
+#: ai_module/models.py:22 cases/models.py:379
+msgid "Reviewed"
+msgstr "تمت المراجعة"
+
+#: ai_module/models.py:69 evaluation/models.py:43
+#: templates/ai_module/analysis.html:4 templates/ai_module/analysis.html:8
+#: templates/cases/case_detail.html:17
+#: templates/evaluation/performance_metrics.html:31
+msgid "AI Analysis"
+msgstr "تحليل الذكاء الاصطناعي"
+
+#: ai_module/models.py:70
+msgid "AI Analyses"
+msgstr "تحليل الذكاء الاصطناعي"
+
+#: ai_module/models.py:83 templates/ai_module/configuration.html:4
+#: templates/ai_module/configuration.html:7
+msgid "AI Configuration"
+msgstr "إعدادات الذكاء الاصطناعي"
+
+#: ai_module/models.py:84
+msgid "AI Configurations"
+msgstr "إعدادات الذكاء الاصطناعي"
+
+#: ai_module/views.py:96
+msgid "AI analysis generated successfully."
+msgstr "تم إنشاء تحليل الذكاء الاصطناعي بنجاح."
+
+#: ai_module/views.py:115
+msgid "Configuration saved."
+msgstr "تم حفظ الإعدادات"
+
+#: cases/forms.py:14
+msgid "National ID / Iqama"
+msgstr "رقم الهوية الوطنية"
+
+#: cases/forms.py:19 templates/cases/case_wizard_step4.html:23
+msgid "Mobile"
+msgstr "الجوال"
+
+#: cases/forms.py:28 templates/cases/case_wizard_step4.html:27
+msgid "City"
+msgstr "المدينة"
+
+#: cases/forms.py:33
+msgid "Your Role"
+msgstr "دورك"
+
+#: cases/forms.py:41
+msgid "Healthcare Provider / Facility"
+msgstr "مقدم الرعاية الصحية / المنشأة"
+
+#: cases/forms.py:46 templates/cases/case_detail.html:36
+#: templates/cases/case_wizard_step4.html:37
+msgid "Incident Date"
+msgstr "تاريخ الحادثة"
+
+#: cases/forms.py:50
+msgid "Type of Harm"
+msgstr "نوع الضرر"
+
+#: cases/forms.py:55
+msgid "Chronology Summary"
+msgstr "ملخص التسلسل الزمني"
+
+#: cases/forms.py:59
+msgid "Requested Outcome"
+msgstr "النتيجة المطلوبة"
+
+#: cases/forms.py:63
+msgid "Detailed Narrative"
+msgstr "السرد التفصيلي"
+
+#: cases/forms.py:70
+msgid "Upload Evidence"
+msgstr "رفع الأدلة"
+
+#: cases/forms.py:85
+msgid "Note"
+msgstr "ملاحظة"
+
+#: cases/forms.py:86
+msgid "Internal Note (not visible to claimant)"
+msgstr "ملاحظة داخلية (غير مرئية للمدعي)"
+
+#: cases/forms.py:92
+msgid "Assign to Arbitrator"
+msgstr "تعيين محكم"
+
+#: cases/forms.py:106 templates/cases/case_detail.html:169
+#: templates/cases/case_draft_recommendation.html:4
+#: templates/cases/case_draft_recommendation.html:11
+msgid "Draft Recommendation"
+msgstr "مسودة التوصية"
+
+#: cases/models.py:19
+msgid "Workflow State"
+msgstr "حالة سير العمل"
+
+#: cases/models.py:20
+msgid "Workflow States"
+msgstr "حالات سير العمل"
+
+#: cases/models.py:33
+msgid "Workflow Transition"
+msgstr "انتقال سير العمل"
+
+#: cases/models.py:34
+msgid "Workflow Transitions"
+msgstr "انتقالات سير العمل"
+
+#: cases/models.py:42
+msgid "Physical Injury"
+msgstr "إصابة جسدية"
+
+#: cases/models.py:43
+msgid "Psychological Harm"
+msgstr "ضرر نفسي"
+
+#: cases/models.py:44
+msgid "Financial Loss"
+msgstr "خسارة مالية"
+
+#: cases/models.py:45
+msgid "Wrongful Death"
+msgstr "وفاة غير مشروعة"
+
+#: cases/models.py:46
+msgid "Misdiagnosis"
+msgstr "تشخيص خاطئ"
+
+#: cases/models.py:47
+msgid "Delayed Treatment"
+msgstr "تأخر العلاج"
+
+#: cases/models.py:48 cases/models.py:292
+msgid "Surgical Error"
+msgstr "خطأ جراحي"
+
+#: cases/models.py:49 cases/models.py:293
+msgid "Medication Error"
+msgstr "خطأ دوائي"
+
+#: cases/models.py:50 cases/models.py:294
+msgid "Other"
+msgstr "أخرى"
+
+#: cases/models.py:54
+msgid "Patient"
+msgstr "المريض"
+
+#: cases/models.py:55
+msgid "Family Member"
+msgstr "أحد أفراد الأسرة"
+
+#: cases/models.py:56
+msgid "Legal Representative"
+msgstr "الممثل القانوني"
+
+#: cases/models.py:60
+msgid "Hospital"
+msgstr "مستشفى"
+
+#: cases/models.py:61
+msgid "Clinic"
+msgstr "عيادة"
+
+#: cases/models.py:62
+msgid "Private Clinic"
+msgstr "عيادة خاصة"
+
+#: cases/models.py:63
+msgid "Individual Practitioner"
+msgstr "ممارس فردي"
+
+#: cases/models.py:128 templates/cases/case_detail.html:9
+#: templates/cases/document_scanner.html:89
+msgid "Case"
+msgstr "القضايا"
+
+#: cases/models.py:129 templates/base.html:80 templates/cases/case_list.html:4
+#: templates/cases/case_list.html:8
+msgid "Cases"
+msgstr "القضايا"
+
+#: cases/models.py:156
+msgid "Case Status History"
+msgstr "سجل القضية"
+
+#: cases/models.py:157
+msgid "Case Status Histories"
+msgstr "سجل القضية"
+
+#: cases/models.py:169
+msgid "Case Note"
+msgstr "رقم القضية"
+
+#: cases/models.py:170
+msgid "Case Notes"
+msgstr "رقم القضية"
+
+#: cases/models.py:202 cases/models.py:203 templates/cases/case_detail.html:53
+msgid "Evidence"
+msgstr "الأدلة"
+
+#: cases/models.py:227
+msgid "Scheduled"
+msgstr "مجدول"
+
+#: cases/models.py:229
+msgid "Cancelled"
+msgstr "ملغي"
+
+#: cases/models.py:249
+msgid "Hearing"
+msgstr "جلسة استماع"
+
+#: cases/models.py:250
+msgid "Hearings"
+msgstr "جلسات الاستماع"
+
+#: cases/models.py:272
+msgid "Award"
+msgstr "قرار التحكيم"
+
+#: cases/models.py:273
+msgid "Awards"
+msgstr "قرارات التحكيم"
+
+#: cases/models.py:281
+msgid "Positive Action"
+msgstr "فعل إيجابي"
+
+#: cases/models.py:282
+msgid "Omission/Negative"
+msgstr "إغفال/سلبي"
+
+#: cases/models.py:285
+msgid "Intentional"
+msgstr "متعمد"
+
+#: cases/models.py:286
+msgid "Negligent"
+msgstr "إهمال"
+
+#: cases/models.py:287
+msgid "Gross Negligence"
+msgstr "إهمال جسيم"
+
+#: cases/models.py:290
+msgid "Diagnosis Error"
+msgstr "خطأ في التشخيص"
+
+#: cases/models.py:291
+msgid "Treatment Error"
+msgstr "خطأ في العلاج"
+
+#: cases/models.py:297
+msgid "Minor"
+msgstr "بسيط"
+
+#: cases/models.py:298
+msgid "Moderate"
+msgstr "متوسط"
+
+#: cases/models.py:299
+msgid "Severe"
+msgstr "شديد"
+
+#: cases/models.py:300
+msgid "Critical"
+msgstr "حرج"
+
+#: cases/models.py:301
+msgid "Permanent"
+msgstr "دائم"
+
+#: cases/models.py:302
+msgid "Fatal"
+msgstr "مميت"
+
+#: cases/models.py:305
+msgid "Physical"
+msgstr "جسدي"
+
+#: cases/models.py:306
+msgid "Psychological"
+msgstr "نفسي"
+
+#: cases/models.py:307
+msgid "Financial"
+msgstr "مالي"
+
+#: cases/models.py:308
+msgid "Mixed"
+msgstr "مختلط"
+
+#: cases/models.py:311
+msgid "Direct"
+msgstr "مباشر"
+
+#: cases/models.py:312
+msgid "Indirect"
+msgstr "غير مباشر"
+
+#: cases/models.py:313
+msgid "Contributing"
+msgstr "مساهم"
+
+#: cases/models.py:316
+msgid "None"
+msgstr "لا يوجد"
+
+#: cases/models.py:317
+msgid "Partial"
+msgstr "جزئي"
+
+#: cases/models.py:318
+msgid "Full"
+msgstr "كامل"
+
+#: cases/models.py:369
+msgid "Medical Responsibility"
+msgstr "المسؤولية الطبية"
+
+#: cases/models.py:370
+msgid "Medical Responsibilities"
+msgstr "المسؤوليات الطبية"
+
+#: cases/models.py:378
+msgid "Draft"
+msgstr "مسودة"
+
+#: cases/models.py:382
+msgid "Superseded"
+msgstr "تم استبداله"
+
+#: cases/models.py:416
+msgid "Decision Draft"
+msgstr "مسودة القرار"
+
+#: cases/models.py:417
+msgid "Decision Drafts"
+msgstr "مسودات القرار"
+
+#: cases/scanning.py:51
+msgid "You do not have permission to add documents to this case."
+msgstr "ليس لديك صلاحية لإضافة مستندات لهذه القضية."
+
+#: cases/scanning.py:73
+msgid "No image data received"
+msgstr "لم يتم استلام بيانات الصورة"
+
+#: cases/scanning.py:167
+msgid "No images to merge"
+msgstr "لا توجد صور للدمج"
+
+#: cases/scanning.py:170
+msgid "PDF creation is not available"
+msgstr "إنشاء PDF غير متاح"
+
+#: cases/scanning.py:176
+msgid "Permission denied"
+msgstr "تم رفض الإذن"
+
+#: cases/scanning.py:264
+msgid "OCR is not available. Please upload a text file instead."
+msgstr "التعرف الضوئي على النص غير متاح. يرجى رفع ملف نصي بدلاً من ذلك."
+
+#: cases/scanning.py:277
+msgid "Image not found"
+msgstr "الصورة غير موجودة"
+
+#: cases/scanning.py:287
+msgid "No text detected in image."
+msgstr "لم يتم اكتشاف نص في الصورة."
+
+#: cases/views.py:101
+msgid "File size exceeds maximum allowed size (10MB)."
+msgstr "حجم الملف يتجاوز الحد المسموح"
+
+#: cases/views.py:109
+msgid "File type not allowed. Only PDF, JPG, and PNG files are accepted."
+msgstr "نوع الملف غير مسموح به. يتم قبول ملفات PDF و JPG و PNG فقط."
+
+#: cases/views.py:117
+msgid "File added successfully."
+msgstr "تم إضافة الملف بنجاح."
+
+#: cases/views.py:142
+msgid "You must agree to the consent terms to submit your case."
+msgstr "يجب أن توافق على شروط الموافقة لتقديم قضيتك."
+
+#: cases/views.py:177
+msgid "Case submitted"
+msgstr "تم تعديل القضية"
+
+#: cases/views.py:194
+msgid "Your case has been submitted successfully."
+msgstr "تم تقديم القضية بنجاح!"
+
+#: cases/views.py:210
+msgid "You do not have permission to view this case."
+msgstr "ليس لديك صلاحية للوصول إلى هذه الصفحة."
+
+#: cases/views.py:253
+msgid "File size exceeds maximum allowed size."
+msgstr "حجم الملف يتجاوز الحد المسموح"
+
+#: cases/views.py:262
+msgid "File type not allowed."
+msgstr "نوع الملف غير مسموح به."
+
+#: cases/views.py:308
+msgid "Evidence uploaded successfully."
+msgstr "تم رفع الدليل بنجاح."
+
+#: cases/views.py:327
+msgid "Note added successfully."
+msgstr "تم إضافة الملاحظة بنجاح."
+
+#: cases/views.py:352
+msgid "This status transition is not allowed."
+msgstr "انتقال الحالة هذا غير مسموح به."
+
+#: cases/views.py:356
+msgid "You do not have permission to make this status change."
+msgstr "ليس لديك صلاحية للوصول إلى هذه الصفحة."
+
+#: cases/views.py:384
+msgid "Case Status Updated"
+msgstr "تم تغيير حالة القضية"
+
+#: cases/views.py:385
+#, python-format
+msgid "Your case %(case)s status has been updated to %(status)s"
+msgstr "تم تحديث حالة قضيتك %(case)s إلى %(status)s"
+
+#: cases/views.py:392
+msgid "Case status updated successfully."
+msgstr "تم تحديث حالة القضية بنجاح!"
+
+#: cases/views.py:416
+msgid "Case assigned to arbitrator"
+msgstr "تعيين محكم"
+
+#: cases/views.py:434
+msgid "New Case Assigned"
+msgstr "تم تعيين القضية"
+
+#: cases/views.py:435
+#, python-format
+msgid "Case %(case)s has been assigned to you"
+msgstr "تم تعيين القضية %(case)s لك"
+
+#: cases/views.py:439
+msgid "Case assigned successfully."
+msgstr "تم تعيين القضية بنجاح!"
+
+#: cases/views.py:476
+msgid "Draft recommendation saved."
+msgstr "تم حفظ مسودة التوصية."
+
+#: evaluation/forms.py:7
+msgid "Strongly Disagree"
+msgstr "غير موافق بشدة"
+
+#: evaluation/forms.py:8
+msgid "Disagree"
+msgstr "غير موافق"
+
+#: evaluation/forms.py:9
+msgid "Neutral"
+msgstr "محايد"
+
+#: evaluation/forms.py:10
+msgid "Agree"
+msgstr "موافق"
+
+#: evaluation/forms.py:11
+msgid "Strongly Agree"
+msgstr "موافق بشدة"
+
+#: evaluation/forms.py:17
+msgid "I think that I would like to use this system frequently"
+msgstr "أعتقد أنني أرغب في استخدام هذا النظام بشكل متكرر"
+
+#: evaluation/forms.py:22 evaluation/models.py:10
+msgid "I found the system unnecessarily complex"
+msgstr "وجدت أن النظام معقد بشكل غير ضروري"
+
+#: evaluation/forms.py:27 evaluation/models.py:11
+msgid "I thought the system was easy to use"
+msgstr "أعتقد أن النظام كان سهل الاستخدام"
+
+#: evaluation/forms.py:32
+msgid ""
+"I think that I would need the support of a technical person to use this "
+"system"
+msgstr "أعتقد أنني سأحتاج إلى دعم شخص تقني لاستخدام هذا النظام"
+
+#: evaluation/forms.py:37
+msgid "I found the various functions in this system were well integrated"
+msgstr "وجدت أن الوظائف المختلفة في هذا النظام متكاملة بشكل جيد"
+
+#: evaluation/forms.py:42
+msgid "I thought there was too much inconsistency in this system"
+msgstr "أعتقد أن هناك الكثير من عدم الاتساق في هذا النظام"
+
+#: evaluation/forms.py:47
+msgid ""
+"I would imagine that most people would learn to use this system very quickly"
+msgstr "أتصور أن معظم الناس سيتعلمون استخدام هذا النظام بسرعة كبيرة"
+
+#: evaluation/forms.py:52 evaluation/models.py:16
+msgid "I found the system very cumbersome to use"
+msgstr "وجدت أن النظام مرهق جداً للاستخدام"
+
+#: evaluation/forms.py:57 evaluation/models.py:17
+msgid "I felt very confident using the system"
+msgstr "شعرت بثقة كبيرة عند استخدام النظام"
+
+#: evaluation/forms.py:62
+msgid ""
+"I needed to learn a lot of things before I could get going with this system"
+msgstr "احتجت إلى تعلم الكثير من الأشياء قبل أن أتمكن من البدء مع هذا النظام"
+
+#: evaluation/forms.py:71
+msgid "Additional comments (optional)"
+msgstr "تعليقات إضافية (اختياري)"
+
+#: evaluation/models.py:9
+msgid "I think I would like to use this system frequently"
+msgstr "أعتقد أنني أرغب في استخدام هذا النظام بشكل متكرر"
+
+#: evaluation/models.py:12
+msgid "I think I would need support to use this system"
+msgstr "أعتقد أنني سأحتاج إلى دعم لاستخدام هذا النظام"
+
+#: evaluation/models.py:13
+msgid "I found the various functions well integrated"
+msgstr "وجدت أن الوظائف المختلفة متكاملة بشكل جيد"
+
+#: evaluation/models.py:14
+msgid "I thought there was too much inconsistency"
+msgstr "أعتقد أن هناك الكثير من عدم الاتساق"
+
+#: evaluation/models.py:15
+msgid "I would imagine most people would learn quickly"
+msgstr "أتصور أن معظم الناس سيتعلمون بسرعة"
+
+#: evaluation/models.py:18
+msgid "I needed to learn a lot before getting going"
+msgstr "احتجت إلى تعلم الكثير قبل البدء"
+
+#: evaluation/models.py:25
+msgid "SUS Response"
+msgstr "تقرير SUS"
+
+#: evaluation/models.py:26
+msgid "SUS Responses"
+msgstr "إجمالي الردود"
+
+#: evaluation/models.py:41 templates/evaluation/performance_metrics.html:13
+msgid "Document Upload"
+msgstr "رفع المستندات"
+
+#: evaluation/models.py:42 templates/evaluation/performance_metrics.html:22
+msgid "Legal Retrieval"
+msgstr "استرجاع القوانين"
+
+#: evaluation/models.py:44
+msgid "Page Load"
+msgstr "تحميل الصفحة"
+
+#: evaluation/models.py:55
+msgid "Performance Metric"
+msgstr "مقاييس الأداء"
+
+#: evaluation/models.py:56 templates/evaluation/performance_metrics.html:4
+#: templates/evaluation/performance_metrics.html:7
+msgid "Performance Metrics"
+msgstr "مقاييس الأداء"
+
+#: evaluation/views.py:19
+msgid "Thank you for completing the survey!"
+msgstr "شكراً لك على إكمال الاستبيان!"
+
+#: legal_library/forms.py:8 templates/legal_library/document_form.html:63
+msgid "Content (English)"
+msgstr "المحتوى (إنجليزي)"
+
+#: legal_library/forms.py:13 templates/legal_library/document_form.html:68
+msgid "Content (Arabic)"
+msgstr "المحتوى (عربي)"
+
+#: legal_library/forms.py:18
+msgid "Upload PDF/TXT"
+msgstr "رفع PDF/TXT"
+
+#: legal_library/forms.py:38
+msgid "Content"
+msgstr "المحتوى"
+
+#: legal_library/forms.py:42 templates/legal_library/document_form.html:79
+msgid "Reason for Change"
+msgstr "سبب التغيير"
+
+#: legal_library/models.py:9 legal_library/models.py:144
+msgid "Law"
+msgstr "نظام"
+
+#: legal_library/models.py:10
+msgid "Regulation"
+msgstr "لائحة"
+
+#: legal_library/models.py:11
+msgid "Guideline"
+msgstr "دليل إرشادي"
+
+#: legal_library/models.py:12
+msgid "Policy"
+msgstr "سياسة"
+
+#: legal_library/models.py:13
+msgid "Circular"
+msgstr "تعميم"
+
+#: legal_library/models.py:14
+msgid "Precedent"
+msgstr "سابقة قضائية"
+
+#: legal_library/models.py:30
+msgid "Legal Document"
+msgstr "المستندات القانونية"
+
+#: legal_library/models.py:31
+msgid "Legal Documents"
+msgstr "المستندات القانونية"
+
+#: legal_library/models.py:54
+msgid "Legal Document Version"
+msgstr "المستندات القانونية"
+
+#: legal_library/models.py:55
+msgid "Legal Document Versions"
+msgstr "المستندات القانونية"
+
+#: legal_library/models.py:71
+msgid "Legal Chunk"
+msgstr "المستندات القانونية"
+
+#: legal_library/models.py:72
+msgid "Legal Chunks"
+msgstr "المستندات القانونية"
+
+#: legal_library/models.py:85
+msgid "Government Resources"
+msgstr "الموارد القانونية"
+
+#: legal_library/models.py:86
+msgid "Healthcare Authorities"
+msgstr "مقدم الرعاية الصحية"
+
+#: legal_library/models.py:87
+msgid "Legal Resources"
+msgstr "الموارد القانونية"
+
+#: legal_library/models.py:88
+msgid "Support Services"
+msgstr "الأدلة الداعمة"
+
+#: legal_library/models.py:89
+msgid "Educational Resources"
+msgstr "الموارد القانونية"
+
+#: legal_library/models.py:106
+msgid "Helpful Link"
+msgstr "روابط مفيدة"
+
+#: legal_library/models.py:107 templates/base.html:87 templates/base.html:171
+#: templates/legal_library/helpful_links.html:4
+#: templates/legal_library/helpful_links.html:7
+msgid "Helpful Links"
+msgstr "روابط مفيدة"
+
+#: legal_library/models.py:115
+msgid "Health Professions Law"
+msgstr "نظام المهن الصحية"
+
+#: legal_library/models.py:116
+msgid "Medical Liability"
+msgstr "المسؤولية الطبية"
+
+#: legal_library/models.py:117
+msgid "Penal Code"
+msgstr "النظام الجزائي"
+
+#: legal_library/models.py:118
+msgid "Civil Code"
+msgstr "النظام المدني"
+
+#: legal_library/models.py:119
+msgid "Criminal Procedure"
+msgstr "الإجراءات الجزائية"
+
+#: legal_library/models.py:120
+msgid "Health Regulations"
+msgstr "الأنظمة الصحية"
+
+#: legal_library/models.py:121 templates/accounts/privacy_policy.html:26
+msgid "Data Protection"
+msgstr "حماية البيانات"
+
+#: legal_library/models.py:122
+msgid "Arbitration Law"
+msgstr "نظام التحكيم"
+
+#: legal_library/models.py:126
+msgid "Processing"
+msgstr "جاري المعالجة"
+
+#: legal_library/models.py:145
+msgid "Laws"
+msgstr "الأنظمة"
+
+#: legal_library/models.py:164
+msgid "Law Article"
+msgstr "مادة قانونية"
+
+#: legal_library/models.py:165
+msgid "Law Articles"
+msgstr "المواد القانونية"
+
+#: legal_library/models.py:180
+msgid "Case Law Link"
+msgstr "رابط السوابق القضائية"
+
+#: legal_library/models.py:181
+msgid "Case Law Links"
+msgstr "روابط السوابق القضائية"
+
+#: legal_library/views.py:71
+msgid "Legal document created successfully."
+msgstr "تم تحديث المستند بنجاح"
+
+#: legal_library/views.py:128
+msgid "Legal document updated successfully."
+msgstr "تم تحديث المستند بنجاح"
+
+#: legal_library/views.py:149
+msgid "Document status updated."
+msgstr "تم رفع المستند"
+
+#: legal_library/views.py:180
+msgid "Helpful link created successfully."
+msgstr "تم تحديث الرابط بنجاح"
+
+#: legal_library/views.py:196
+msgid "Helpful link updated successfully."
+msgstr "تم تحديث الرابط بنجاح"
+
+#: legal_library/views.py:208
+msgid "Helpful link deleted."
+msgstr "إدارة الروابط المفيدة"
+
+#: messaging/forms.py:7
+msgid "Subject"
+msgstr "الموضوع"
+
+#: messaging/forms.py:13 messaging/models.py:26
+msgid "Message"
+msgstr "الرسالة"
+
+#: messaging/forms.py:17
+msgid "Attachment"
+msgstr "المرفقات"
+
+#: messaging/forms.py:22
+msgid "Request for Additional Information"
+msgstr "طلب معلومات إضافية"
+
+#: messaging/models.py:8
+msgid "User to Arbitrator"
+msgstr "من المستخدم إلى المحكم"
+
+#: messaging/models.py:9
+msgid "Arbitrator to User"
+msgstr "من المحكم إلى المستخدم"
+
+#: messaging/models.py:10
+msgid "System Notification"
+msgstr "إشعار النظام"
+
+#: messaging/models.py:11 messaging/models.py:58
+msgid "Information Request"
+msgstr "طلب معلومات"
+
+#: messaging/models.py:27 templates/base.html:83
+#: templates/cases/case_detail.html:14 templates/messaging/inbox.html:4
+#: templates/messaging/inbox.html:9 templates/messaging/message_list.html:4
+#: templates/messaging/message_list.html:8
+msgid "Messages"
+msgstr "الرسائل"
+
+#: messaging/models.py:45
+msgid "Message Attachment"
+msgstr "تم إرسال الرسالة"
+
+#: messaging/models.py:46
+msgid "Message Attachments"
+msgstr "المرفقات"
+
+#: messaging/models.py:54 messaging/views.py:98
+#: templates/messaging/message_list.html:11
+msgid "New Message"
+msgstr "رسالة جديدة"
+
+#: messaging/models.py:55
+msgid "Case Update"
+msgstr "تم تحديث الموافقة"
+
+#: messaging/models.py:56
+msgid "Status Change"
+msgstr "تم تغيير حالة القضية"
+
+#: messaging/models.py:57
+msgid "Case Assignment"
+msgstr "تم تعيين القضية"
+
+#: messaging/models.py:71
+msgid "Notification"
+msgstr "الإشعارات"
+
+#: messaging/models.py:72 templates/messaging/notifications.html:4
+#: templates/messaging/notifications.html:8
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: messaging/views.py:99
+#, python-format
+msgid "You have a new message for case %(case)s"
+msgstr "لديك رسالة جديدة للقضية %(case)s"
+
+#: messaging/views.py:113
+msgid "Message sent successfully."
+msgstr "تم إرسال الرسالة بنجاح."
+
+#: messaging/views.py:149
+msgid "All notifications marked as read."
+msgstr "تم تحديد جميع الإشعارات كمقروءة."
+
+#: templates/accounts/admin_dashboard.html:4
+#: templates/accounts/admin_dashboard.html:9
+msgid "Admin Dashboard"
+msgstr "لوحة التحكم"
+
+#: templates/accounts/admin_dashboard.html:18
+msgid "Total Cases"
+msgstr "إجمالي القضايا"
+
+#: templates/accounts/admin_dashboard.html:26
+msgid "New Cases"
+msgstr "عرض القضية"
+
+#: templates/accounts/admin_dashboard.html:34 templates/base.html:101
+msgid "Users"
+msgstr "المستخدمين"
+
+#: templates/accounts/admin_dashboard.html:42
+msgid "Arbitrators"
+msgstr "محكم"
+
+#: templates/accounts/admin_dashboard.html:51
+msgid "Quick Actions"
+msgstr "إجراءات سريعة"
+
+#: templates/accounts/admin_dashboard.html:55
+msgid "Manage Users"
+msgstr "إدارة الروابط"
+
+#: templates/accounts/admin_dashboard.html:58 templates/base.html:103
+#: templates/legal_library/document_list.html:4
+#: templates/legal_library/document_list.html:8
+msgid "Legal Library"
+msgstr "المكتبة القانونية"
+
+#: templates/accounts/admin_dashboard.html:61
+msgid "All Cases"
+msgstr "جميع القضايا"
+
+#: templates/accounts/admin_dashboard.html:74
+msgid "Recent Activity"
+msgstr "النشاط الأخير"
+
+#: templates/accounts/admin_dashboard.html:80
+#: templates/accounts/user_dashboard.html:51
+#: templates/messaging/notifications.html:25
+msgid "ago"
+msgstr "منذ"
+
+#: templates/accounts/admin_dashboard.html:85
+msgid "No recent activity"
+msgstr "لا يوجد نشاط حديث"
+
+#: templates/accounts/admin_dashboard.html:89
+msgid "View All Logs"
+msgstr "عرض الكل"
+
+#: templates/accounts/arbitrator_dashboard.html:4
+#: templates/accounts/arbitrator_dashboard.html:9
+msgid "Arbitrator Dashboard"
+msgstr "محكم"
+
+#: templates/accounts/arbitrator_dashboard.html:18
+#: templates/accounts/arbitrator_dashboard.html:34
+msgid "Assigned Cases"
+msgstr "القضايا المعينة"
+
+#: templates/accounts/arbitrator_dashboard.html:26
+msgid "Awaiting Information"
+msgstr "في انتظار معلومات"
+
+#: templates/accounts/arbitrator_dashboard.html:40
+#: templates/accounts/data_retention_settings.html:58
+#: templates/accounts/user_dashboard.html:68 templates/cases/case_list.html:41
+msgid "Case Number"
+msgstr "رقم القضية"
+
+#: templates/accounts/arbitrator_dashboard.html:41
+#: templates/cases/case_detail.html:30 templates/cases/case_list.html:42
+msgid "Claimant"
+msgstr "المدعي"
+
+#: templates/accounts/arbitrator_dashboard.html:42
+#: templates/accounts/deletion_requests.html:16
+#: templates/accounts/user_dashboard.html:69
+#: templates/accounts/user_list.html:17 templates/cases/case_list.html:44
+#: templates/legal_library/document_list.html:35
+#: templates/legal_library/helpful_link_manage.html:22
+msgid "Status"
+msgstr "الحالة"
+
+#: templates/accounts/arbitrator_dashboard.html:43
+#: templates/cases/case_detail.html:39
+#: templates/cases/case_wizard_step4.html:39
+msgid "Harm Type"
+msgstr "نوع القضية"
+
+#: templates/accounts/arbitrator_dashboard.html:44
+#: templates/accounts/user_dashboard.html:71 templates/cases/case_list.html:45
+msgid "Submitted"
+msgstr "إرسال"
+
+#: templates/accounts/arbitrator_dashboard.html:45
+#: templates/accounts/deletion_requests.html:18
+#: templates/accounts/user_dashboard.html:72
+#: templates/accounts/user_list.html:19 templates/cases/case_list.html:46
+#: templates/legal_library/document_list.html:37
+#: templates/legal_library/helpful_link_manage.html:23
+msgid "Actions"
+msgstr "الإجراءات"
+
+#: templates/accounts/arbitrator_dashboard.html:58
+msgid "Review"
+msgstr "قيد المراجعة"
+
+#: templates/accounts/arbitrator_dashboard.html:61
+msgid "AI"
+msgstr "الذكاء الاصطناعي"
+
+#: templates/accounts/arbitrator_dashboard.html:67
+msgid "No cases assigned to you."
+msgstr "لا توجد قضايا معينة لك."
+
+#: templates/accounts/audit_log.html:14
+msgid "Date/Time"
+msgstr "التاريخ"
+
+#: templates/accounts/audit_log.html:15
+#: templates/accounts/deletion_requests.html:14
+#: templates/accounts/process_deletion.html:15
+#: templates/evaluation/performance_metrics.html:49
+msgid "User"
+msgstr "المستخدمين"
+
+#: templates/accounts/audit_log.html:16
+msgid "Action"
+msgstr "الإجراءات"
+
+#: templates/accounts/audit_log.html:17
+msgid "Target"
+msgstr "الهدف"
+
+#: templates/accounts/audit_log.html:18
+msgid "IP Address"
+msgstr "عنوان IP"
+
+#: templates/accounts/audit_log.html:32
+msgid "No audit logs found."
+msgstr "لم يتم العثور على قضايا."
+
+#: templates/accounts/data_retention_settings.html:4
+#: templates/accounts/data_retention_settings.html:10
+msgid "Data Retention Settings"
+msgstr "إشعار الاحتفاظ بالبيانات"
+
+#: templates/accounts/data_retention_settings.html:11
+msgid ""
+"Configure how long closed case data is retained before automatic deletion."
+msgstr "حدد مدة الاحتفاظ ببيانات القضايا المغلقة قبل الحذف التلقائي."
+
+#: templates/accounts/data_retention_settings.html:19
+msgid "Retention Configuration"
+msgstr "إعدادات الاحتفاظ"
+
+#: templates/accounts/data_retention_settings.html:26
+msgid "Data Retention Period (days)"
+msgstr "فترة الاحتفاظ بالبيانات (أيام)"
+
+#: templates/accounts/data_retention_settings.html:29
+msgid "Closed cases older than this period may be purged."
+msgstr "القضايا المغلقة الأقدم من هذه الفترة قد يتم حذفها."
+
+#: templates/accounts/data_retention_settings.html:36
+msgid "Enable Automatic Data Purge"
+msgstr "تفعيل الحذف التلقائي للبيانات"
+
+#: templates/accounts/data_retention_settings.html:38
+msgid ""
+"When enabled, expired data will be automatically deleted during scheduled "
+"maintenance."
+msgstr "عند التفعيل، سيتم حذف البيانات منتهية الصلاحية تلقائياً أثناء الصيانة المجدولة."
+
+#: templates/accounts/data_retention_settings.html:42
+msgid "Save Settings"
+msgstr "الإعدادات"
+
+#: templates/accounts/data_retention_settings.html:51
+msgid "Expired Cases Pending Purge"
+msgstr "القضايا منتهية الصلاحية المعلقة للحذف"
+
+#: templates/accounts/data_retention_settings.html:54
+msgid "The following closed cases have exceeded the retention period:"
+msgstr "القضايا المغلقة التالية تجاوزت فترة الاحتفاظ:"
+
+#: templates/accounts/data_retention_settings.html:59
+msgid "Closed Date"
+msgstr "تاريخ الإغلاق"
+
+#: templates/accounts/data_retention_settings.html:60
+msgid "Age (days)"
+msgstr "العمر (أيام)"
+
+#: templates/accounts/data_retention_settings.html:75
+msgid ""
+"Are you sure you want to permanently delete all expired cases? This action "
+"cannot be undone."
+msgstr "هل أنت متأكد أنك تريد حذف جميع القضايا منتهية الصلاحية نهائياً؟ لا يمكن التراجع عن هذا الإجراء."
+
+#: templates/accounts/data_retention_settings.html:78
+msgid "Purge Expired Data Now"
+msgstr "حذف البيانات منتهية الصلاحية الآن"
+
+#: templates/accounts/data_retention_settings.html:89
+msgid "PDPL Compliance"
+msgstr "الامتثال لنظام حماية البيانات الشخصية"
+
+#: templates/accounts/data_retention_settings.html:92
+msgid ""
+"Saudi Personal Data Protection Law (PDPL) requires organizations to "
+"establish clear data retention policies and to delete personal data when it "
+"is no longer necessary."
+msgstr "يتطلب نظام حماية البيانات الشخصية السعودي من المنظمات وضع سياسات واضحة للاحتفاظ بالبيانات وحذف البيانات الشخصية عندما لا تعود ضرورية."
+
+#: templates/accounts/data_retention_settings.html:94
+msgid "Define retention periods based on legal requirements"
+msgstr "تحديد فترات الاحتفاظ بناءً على المتطلبات القانونية"
+
+#: templates/accounts/data_retention_settings.html:95
+msgid "Document data deletion procedures"
+msgstr "توثيق إجراءات حذف البيانات"
+
+#: templates/accounts/data_retention_settings.html:96
+msgid "Maintain audit logs of data purges"
+msgstr "الاحتفاظ بسجلات التدقيق لعمليات حذف البيانات"
+
+#: templates/accounts/data_retention_settings.html:97
+msgid "Honor data subject deletion requests"
+msgstr "احترام طلبات حذف بيانات أصحاب البيانات"
+
+#: templates/accounts/delete_account.html:4
+msgid "Delete Account"
+msgstr "إنشاء حساب"
+
+#: templates/accounts/delete_account.html:11 templates/accounts/profile.html:31
+msgid "Request Account Deletion"
+msgstr "طلب حذف الحساب"
+
+#: templates/accounts/delete_account.html:15
+msgid "Warning:"
+msgstr "تحذير"
+
+#: templates/accounts/delete_account.html:16
+msgid ""
+"Deleting your account will remove all your personal data. This action cannot "
+"be undone. Your request will be reviewed by an administrator."
+msgstr "حذف حسابك سيؤدي إلى إزالة جميع بياناتك الشخصية. لا يمكن التراجع عن هذا الإجراء. سيتم مراجعة طلبك من قبل المسؤول."
+
+#: templates/accounts/delete_account.html:27
+msgid "Submit Deletion Request"
+msgstr "إرسال طلب الحذف"
+
+#: templates/accounts/delete_account.html:28
+#: templates/accounts/process_deletion.html:36
+#: templates/accounts/user_edit.html:33 templates/cases/case_assign.html:28
+#: templates/cases/case_draft_recommendation.html:29
+#: templates/cases/case_wizard_step1.html:29
+#: templates/cases/document_scanner.html:167
+#: templates/legal_library/document_form.html:85
+#: templates/legal_library/helpful_link_form.html:23
+#: templates/messaging/send_message.html:23
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: templates/accounts/deletion_requests.html:15
+#: templates/accounts/process_deletion.html:24
+msgid "Reason"
+msgstr "السبب"
+
+#: templates/accounts/deletion_requests.html:17
+#: templates/accounts/process_deletion.html:21
+msgid "Requested"
+msgstr "تاريخ الطلب"
+
+#: templates/accounts/deletion_requests.html:35
+msgid "Process"
+msgstr "وقت المعالجة"
+
+#: templates/accounts/deletion_requests.html:42
+msgid "No deletion requests."
+msgstr "طلبات الحذف"
+
+#: templates/accounts/login.html:4 templates/accounts/login.html:11
+#: templates/accounts/login.html:23 templates/accounts/register.html:49
+#: templates/base.html:59 templates/home.html:39
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+#: templates/accounts/login.html:32
+msgid "Login with Google"
+msgstr "تسجيل الدخول بحساب Google"
+
+#: templates/accounts/login.html:38 templates/home.html:41
+msgid "Don't have an account?"
+msgstr "ليس لديك حساب؟"
+
+#: templates/accounts/login.html:39 templates/accounts/register.html:4
+#: templates/accounts/register.html:33
+msgid "Register"
+msgstr "التسجيل"
+
+#: templates/accounts/privacy_policy.html:4
+#: templates/accounts/privacy_policy.html:9 templates/accounts/register.html:29
+#: templates/base.html:90 templates/base.html:172
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+#: templates/accounts/privacy_policy.html:10 templates/accounts/terms.html:10
+msgid "Last updated"
+msgstr "تم تحديث الموافقة"
+
+#: templates/accounts/privacy_policy.html:14
+msgid "Data Collection"
+msgstr "جمع البيانات"
+
+#: templates/accounts/privacy_policy.html:15
+msgid ""
+"SehaTahkim collects personal information necessary for processing medical "
+"malpractice claims, including:"
+msgstr "تجمع صحة تحكيم المعلومات الشخصية اللازمة لمعالجة دعاوى الأخطاء الطبية، بما في ذلك:"
+
+#: templates/accounts/privacy_policy.html:17
+msgid "Identity information (name, national ID, contact details)"
+msgstr "معلومات الهوية (الاسم، رقم الهوية الوطنية، بيانات الاتصال)"
+
+#: templates/accounts/privacy_policy.html:18
+msgid "Medical records and evidence documents"
+msgstr "السجلات الطبية ومستندات الأدلة"
+
+#: templates/accounts/privacy_policy.html:19
+msgid "Case-related communications"
+msgstr "الاتصالات المتعلقة بالقضية"
+
+#: templates/accounts/privacy_policy.html:27
+msgid "We implement security measures aligned with Saudi PDPL principles:"
+msgstr "نطبق إجراءات أمنية متوافقة مع مبادئ نظام حماية البيانات الشخصية السعودي:"
+
+#: templates/accounts/privacy_policy.html:29
+msgid "Role-based access control"
+msgstr "التحكم في الوصول بناءً على الأدوار"
+
+#: templates/accounts/privacy_policy.html:30
+msgid "Secure data storage and transmission"
+msgstr "تخزين ونقل البيانات بشكل آمن"
+
+#: templates/accounts/privacy_policy.html:31
+msgid "Audit logging of all sensitive actions"
+msgstr "تسجيل جميع الإجراءات الحساسة"
+
+#: templates/accounts/privacy_policy.html:32
+msgid "Data minimization practices"
+msgstr "ممارسات تقليل البيانات"
+
+#: templates/accounts/privacy_policy.html:39
+msgid "Your Rights"
+msgstr "حقوقك"
+
+#: templates/accounts/privacy_policy.html:40
+msgid "You have the right to:"
+msgstr "لديك الحق في:"
+
+#: templates/accounts/privacy_policy.html:42
+msgid "Access your personal data"
+msgstr "الوصول إلى بياناتك الشخصية"
+
+#: templates/accounts/privacy_policy.html:43
+msgid "Request correction of inaccurate data"
+msgstr "طلب تصحيح البيانات غير الدقيقة"
+
+#: templates/accounts/privacy_policy.html:44
+msgid "Request deletion of your account and data"
+msgstr "طلب حذف حسابك وبياناتك"
+
+#: templates/accounts/privacy_policy.html:51
+msgid "Data Retention"
+msgstr "الاحتفاظ بالبيانات"
+
+#: templates/accounts/privacy_policy.html:52
+msgid ""
+"Case data is retained for the legally required period as specified by Saudi "
+"Arabian law. After this period, data may be deleted upon request."
+msgstr "يتم الاحتفاظ ببيانات القضية للفترة المطلوبة قانونياً حسب أنظمة المملكة العربية السعودية. بعد هذه الفترة، يمكن حذف البيانات عند الطلب."
+
+#: templates/accounts/process_deletion.html:4
+#: templates/accounts/process_deletion.html:11
+msgid "Process Deletion Request"
+msgstr "طلب حذف"
+
+#: templates/accounts/process_deletion.html:18
+#: templates/accounts/user_edit.html:21 templates/accounts/user_list.html:15
+msgid "Name"
+msgstr "الاسم الكامل"
+
+#: templates/accounts/process_deletion.html:31
+msgid "Approve"
+msgstr "موافق عليه"
+
+#: templates/accounts/process_deletion.html:34
+msgid "Reject"
+msgstr "مرفوض"
+
+#: templates/accounts/profile.html:4 templates/base.html:127
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+#: templates/accounts/profile.html:11
+msgid "My Profile"
+msgstr "ملفي الشخصي"
+
+#: templates/accounts/profile.html:25 templates/accounts/user_edit.html:32
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+#: templates/accounts/register.html:11
+msgid "Create Account"
+msgstr "إنشاء حساب"
+
+#: templates/accounts/register.html:28
+msgid "I agree to the"
+msgstr "أوافق على"
+
+#: templates/accounts/register.html:28 templates/accounts/terms.html:4
+#: templates/accounts/terms.html:9 templates/base.html:173
+msgid "Terms of Service"
+msgstr "شروط الخدمة"
+
+#: templates/accounts/register.html:29
+msgid "and"
+msgstr "و"
+
+#: templates/accounts/register.html:42
+msgid "Register with Google"
+msgstr "التسجيل بحساب Google"
+
+#: templates/accounts/register.html:48
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+#: templates/accounts/terms.html:14
+msgid "Acceptance of Terms"
+msgstr "قبول الشروط"
+
+#: templates/accounts/terms.html:15
+msgid ""
+"By using SehaTahkim, you agree to these terms and conditions governing the "
+"use of our medical malpractice arbitration platform."
+msgstr "باستخدام صحة تحكيم، فإنك توافق على هذه الشروط والأحكام التي تحكم استخدام منصتنا للتحكيم في الأخطاء الطبية."
+
+#: templates/accounts/terms.html:21
+msgid "Platform Purpose"
+msgstr "الغرض من المنصة"
+
+#: templates/accounts/terms.html:22
+msgid ""
+"SehaTahkim is an AI-assisted online dispute resolution platform for medical "
+"malpractice cases in Saudi Arabia. The platform provides:"
+msgstr "صحة تحكيم هي منصة لحل النزاعات عبر الإنترنت بمساعدة الذكاء الاصطناعي لقضايا الأخطاء الطبية في المملكة العربية السعودية. توفر المنصة:"
+
+#: templates/accounts/terms.html:24
+msgid "Case submission and management"
+msgstr "تقديم وإدارة القضايا"
+
+#: templates/accounts/terms.html:25
+msgid "Secure document handling"
+msgstr "التعامل الآمن مع المستندات"
+
+#: templates/accounts/terms.html:26
+msgid "AI-assisted procedural guidance"
+msgstr "التوجيه الإجرائي بمساعدة الذكاء الاصطناعي"
+
+#: templates/accounts/terms.html:27
+msgid "Arbitration workflow support"
+msgstr "دعم سير عمل التحكيم"
+
+#: templates/accounts/terms.html:33 templates/home.html:109
+msgid "Important Disclaimer:"
+msgstr "إخلاء مسؤولية مهم:"
+
+#: templates/accounts/terms.html:34
+msgid ""
+"AI outputs on this platform are for informational and procedural guidance "
+"only. They do not constitute legal advice. Final decisions in all cases "
+"remain with qualified human arbitrators."
+msgstr ""
+"تقدم هذه المنصة إرشادات إجرائية فقط. مخرجات الذكاء الاصطناعي للمعلومات فقط "
+"ولا تشكل استشارة قانونية. القرارات النهائية تبقى للمحكم."
+
+#: templates/accounts/terms.html:39
+msgid "User Responsibilities"
+msgstr "مسؤوليات المستخدم"
+
+#: templates/accounts/terms.html:41
+msgid "Provide accurate and truthful information"
+msgstr "تقديم معلومات دقيقة وصادقة"
+
+#: templates/accounts/terms.html:42
+msgid "Upload only legitimate documents"
+msgstr "رفع المستندات الشرعية فقط"
+
+#: templates/accounts/terms.html:43
+msgid "Maintain confidentiality of account credentials"
+msgstr "الحفاظ على سرية بيانات الحساب"
+
+#: templates/accounts/terms.html:44
+msgid "Comply with all applicable Saudi Arabian laws"
+msgstr "الامتثال لجميع القوانين السعودية المعمول بها"
+
+#: templates/accounts/user_dashboard.html:4 templates/base.html:55
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: templates/accounts/user_dashboard.html:9
+msgid "Welcome"
+msgstr "مرحباً"
+
+#: templates/accounts/user_dashboard.html:18
+#: templates/accounts/user_dashboard.html:62
+msgid "My Cases"
+msgstr "قضاياي"
+
+#: templates/accounts/user_dashboard.html:26
+msgid "Unread Notifications"
+msgstr "الإشعارات"
+
+#: templates/accounts/user_dashboard.html:34
+msgid "Submit New Case"
+msgstr "قدم قضيتك"
+
+#: templates/accounts/user_dashboard.html:44
+msgid "Recent Notifications"
+msgstr "الإشعارات"
+
+#: templates/accounts/user_dashboard.html:70 templates/cases/case_list.html:43
+msgid "Provider"
+msgstr "مقدم الخدمة"
+
+#: templates/accounts/user_dashboard.html:94
+msgid "No cases yet."
+msgstr "لم يتم العثور على قضايا."
+
+#: templates/accounts/user_dashboard.html:95
+msgid "Submit your first case"
+msgstr "قدم قضيتك"
+
+#: templates/accounts/user_edit.html:4 templates/accounts/user_edit.html:11
+msgid "Edit User"
+msgstr "تعديل المستخدم"
+
+#: templates/accounts/user_edit.html:25 templates/accounts/user_list.html:16
+msgid "Role"
+msgstr "الدور"
+
+#: templates/accounts/user_edit.html:27
+msgid "Regular User"
+msgstr "مستخدم عادي"
+
+#: templates/accounts/user_list.html:4 templates/accounts/user_list.html:7
+msgid "User Management"
+msgstr "إدارة المستخدمين"
+
+#: templates/accounts/user_list.html:18
+msgid "Joined"
+msgstr "تاريخ الانضمام"
+
+#: templates/accounts/user_list.html:34
+#: templates/legal_library/helpful_link_manage.html:34
+msgid "Active"
+msgstr "نشط"
+
+#: templates/accounts/user_list.html:36
+#: templates/legal_library/helpful_link_manage.html:36
+msgid "Inactive"
+msgstr "غير نشط"
+
+#: templates/ai_module/analysis.html:14
+msgid "Generate Analysis"
+msgstr "طلب تحليل"
+
+#: templates/ai_module/analysis.html:19
+#: templates/messaging/message_list.html:14
+msgid "Back to Case"
+msgstr "العودة للقضية"
+
+#: templates/ai_module/analysis.html:26 templates/cases/case_detail.html:202
+msgid "Disclaimer:"
+msgstr "إخلاء مسؤولية مهم:"
+
+#: templates/ai_module/analysis.html:27
+msgid ""
+"AI output is informational and procedural guidance only. It is not legal "
+"advice. Final decisions remain with the arbitrator."
+msgstr ""
+"تقدم هذه المنصة إرشادات إجرائية فقط. مخرجات الذكاء الاصطناعي للمعلومات فقط "
+"ولا تشكل استشارة قانونية. القرارات النهائية تبقى للمحكم."
+
+#: templates/ai_module/analysis.html:35
+msgid "Dispute Summary"
+msgstr "ملخص النزاع"
+
+#: templates/ai_module/analysis.html:44
+msgid "Key Facts"
+msgstr "الوقائع الرئيسية"
+
+#: templates/ai_module/analysis.html:55
+msgid "No key facts extracted."
+msgstr "لم يتم استخراج وقائع رئيسية."
+
+#: templates/ai_module/analysis.html:62
+msgid "Legal Excerpts"
+msgstr "المقتطفات القانونية"
+
+#: templates/ai_module/analysis.html:72
+msgid "Confidence"
+msgstr "مستوى الثقة"
+
+#: templates/ai_module/analysis.html:75
+msgid "No legal excerpts found."
+msgstr "لم يتم العثور على قضايا."
+
+#: templates/ai_module/analysis.html:84
+msgid "Evidence Checklist"
+msgstr "الأدلة"
+
+#: templates/ai_module/analysis.html:100
+msgid "Clarifying Questions"
+msgstr "أسئلة توضيحية"
+
+#: templates/ai_module/analysis.html:106
+msgid "No clarifying questions."
+msgstr "لا توجد أسئلة توضيحية."
+
+#: templates/ai_module/analysis.html:113
+msgid "Issue Classification"
+msgstr "تصنيف المسألة"
+
+#: templates/ai_module/analysis.html:130 templates/base.html:108
+msgid "Performance"
+msgstr "الأداء"
+
+#: templates/ai_module/analysis.html:134
+msgid "Retrieval Time"
+msgstr "وقت الاسترجاع"
+
+#: templates/ai_module/analysis.html:136
+msgid "Analysis Time"
+msgstr "وقت التحليل"
+
+#: templates/ai_module/analysis.html:138
+msgid "Total Time"
+msgstr "الوقت الإجمالي"
+
+#: templates/ai_module/analysis.html:140
+msgid "Generated"
+msgstr "تم الإنشاء"
+
+#: templates/ai_module/analysis.html:149
+msgid "No AI analysis has been generated for this case yet."
+msgstr "لم يتم إنشاء تحليل بالذكاء الاصطناعي لهذه القضية بعد."
+
+#: templates/ai_module/analysis.html:151
+msgid "Click 'Generate Analysis' to create one."
+msgstr "انقر على 'إنشاء تحليل' لإنشاء واحد."
+
+#: templates/ai_module/configuration.html:13
+msgid "Add/Update Configuration"
+msgstr "إعدادات الذكاء الاصطناعي"
+
+#: templates/ai_module/configuration.html:19
+#: templates/ai_module/configuration.html:45
+msgid "Key"
+msgstr "المفتاح"
+
+#: templates/ai_module/configuration.html:23
+#: templates/ai_module/configuration.html:46
+msgid "Value"
+msgstr "القيمة"
+
+#: templates/ai_module/configuration.html:27
+msgid "Description"
+msgstr "الوصف"
+
+#: templates/ai_module/configuration.html:30
+#: templates/legal_library/document_form.html:84
+#: templates/legal_library/helpful_link_form.html:22
+msgid "Save"
+msgstr "حفظ"
+
+#: templates/ai_module/configuration.html:39
+msgid "Current Configurations"
+msgstr "إعدادات الذكاء الاصطناعي"
+
+#: templates/ai_module/configuration.html:47
+#: templates/legal_library/document_list.html:36
+msgid "Updated"
+msgstr "تاريخ التحديث"
+
+#: templates/ai_module/configuration.html:59
+msgid "No configurations."
+msgstr "إعدادات الذكاء الاصطناعي"
+
+#: templates/base.html:28
+msgid "Contact Us"
+msgstr "اتصل بنا"
+
+#: templates/base.html:42 templates/features/saudi_healthcare.html:4
+#: templates/features/saudi_healthcare.html:201
+
+
+msgid "Saudi Healthcare System"
+msgstr "المجلس الصحي السعودي"
+
+#: templates/base.html:47 templates/features/ai_analysis.html:4
+#: templates/features/bilingual.html:4
+#: templates/features/saudi_healthcare.html:4
+#: templates/features/security.html:4
+msgid "SehaTahkim"
+msgstr "صحة تحكيم"
+
+#: templates/base.html:48
+msgid "Medical Arbitration Platform"
+msgstr "منصة التحكيم الطبي"
+
+#: templates/base.html:76 templates/features/ai_analysis.html:12
+#: templates/features/bilingual.html:12 templates/features/security.html:12
+#: templates/home.html:12
+msgid "Home"
+msgstr "الرئيسية"
+
+#: templates/base.html:93
+msgid "Terms"
+msgstr "الشروط"
+
+#: templates/base.html:98
+msgid "Admin"
+msgstr "المدير"
+
+#: templates/base.html:104
+msgid "Manage Links"
+msgstr "إدارة الروابط"
+
+#: templates/base.html:107 templates/evaluation/sus_report.html:4
+msgid "SUS Report"
+msgstr "تقرير SUS"
+
+#: templates/base.html:109
+msgid "AI Config"
+msgstr "إعدادات الذكاء الاصطناعي"
+
+#: templates/base.html:110
+msgid "Django Admin"
+msgstr "إدارة Django"
+
+#: templates/base.html:129
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+#: templates/base.html:160
+msgid "Stay Connected"
+msgstr "ابق على تواصل"
+
+#: templates/base.html:169
+msgid "Quick Links"
+msgstr "روابط سريعة"
+
+#: templates/base.html:174
+msgid "Feedback"
+msgstr "التقييم"
+
+#: templates/base.html:178
+msgid "Contact"
+msgstr "التواصل"
+
+#: templates/base.html:186
+msgid "SehaTahkim - Medical Malpractice Arbitration Platform"
+msgstr "صحة تحكيم - منصة التحكيم في الأخطاء الطبية"
+
+#: templates/cases/case_assign.html:4 templates/cases/case_assign.html:11
+msgid "Assign Case"
+msgstr "القضايا المعينة"
+
+#: templates/cases/case_assign.html:17
+msgid "Select Arbitrator"
+msgstr "اختر المحكم"
+
+#: templates/cases/case_assign.html:19
+msgid "-- Select --"
+msgstr "-- اختر --"
+
+#: templates/cases/case_assign.html:27 templates/cases/case_detail.html:141
+msgid "Assign"
+msgstr "تم التعيين"
+
+#: templates/cases/case_detail.html:26
+#: templates/cases/case_wizard_step4.html:33
+msgid "Case Details"
+msgstr "تفاصيل القضية"
+
+#: templates/cases/case_detail.html:33
+#: templates/cases/case_wizard_step4.html:35
+msgid "Healthcare Provider"
+msgstr "مقدم الرعاية الصحية"
+
+#: templates/cases/case_detail.html:46
+msgid "Narrative"
+msgstr "السرد"
+
+#: templates/cases/case_detail.html:61
+msgid "Upload"
+msgstr "رفع"
+
+#: templates/cases/case_detail.html:71
+msgid "File"
+msgstr "ملف"
+
+#: templates/cases/case_detail.html:72
+#: templates/evaluation/performance_metrics.html:47
+msgid "Type"
+msgstr "النوع"
+
+#: templates/cases/case_detail.html:73
+msgid "Size"
+msgstr "الحجم"
+
+#: templates/cases/case_detail.html:74
+msgid "Uploaded"
+msgstr "رفع"
+
+#: templates/cases/case_detail.html:92
+msgid "No evidence uploaded yet."
+msgstr "رفع الأدلة"
+
+#: templates/cases/case_detail.html:100
+msgid "Notes"
+msgstr "ملاحظات"
+
+#: templates/cases/case_detail.html:106
+msgid "Add a note..."
+msgstr "إضافة ملاحظة"
+
+#: templates/cases/case_detail.html:110
+msgid "Internal note (not visible to claimant)"
+msgstr "ملاحظة داخلية (غير مرئية للمدعي)"
+
+#: templates/cases/case_detail.html:112
+msgid "Add Note"
+msgstr "إضافة ملاحظة"
+
+#: templates/cases/case_detail.html:124
+msgid "Internal"
+msgstr "داخلي"
+
+#: templates/cases/case_detail.html:137
+msgid "Assign Arbitrator"
+msgstr "تعيين محكم"
+
+#: templates/cases/case_detail.html:150
+msgid "Change Status"
+msgstr "تغيير الحالة"
+
+#: templates/cases/case_detail.html:160
+msgid "Update Status"
+msgstr "تغيير الحالة"
+
+#: templates/cases/case_detail.html:173
+msgid "Edit Recommendation"
+msgstr "التوصية"
+
+#: templates/cases/case_detail.html:181
+msgid "Status History"
+msgstr "سجل القضية"
+
+#: templates/cases/case_detail.html:193
+msgid "No history"
+msgstr "سجل القضية"
+
+#: templates/cases/case_detail.html:203
+msgid ""
+"AI outputs on this platform are for informational and procedural guidance "
+"only. Final decisions remain with the arbitrator."
+msgstr ""
+"تقدم هذه المنصة إرشادات إجرائية فقط. مخرجات الذكاء الاصطناعي للمعلومات فقط "
+"ولا تشكل استشارة قانونية. القرارات النهائية تبقى للمحكم."
+
+#: templates/cases/case_draft_recommendation.html:16
+msgid "Note:"
+msgstr "ملاحظات"
+
+#: templates/cases/case_draft_recommendation.html:17
+msgid ""
+"This is a draft recommendation only, not a final award. Final decisions "
+"require proper arbitration procedures."
+msgstr "هذه مسودة توصية فقط، وليست قراراً نهائياً. القرارات النهائية تتطلب إجراءات تحكيم رسمية."
+
+#: templates/cases/case_draft_recommendation.html:28
+msgid "Save Draft"
+msgstr "حفظ المسودة"
+
+#: templates/cases/case_list.html:11
+msgid "New Case"
+msgstr "قضية جديدة"
+
+#: templates/cases/case_list.html:21
+msgid "All Statuses"
+msgstr "جميع القضايا"
+
+#: templates/cases/case_list.html:30
+msgid "Filter"
+msgstr "تصفية"
+
+#: templates/cases/case_list.html:65
+msgid "No cases found."
+msgstr "لم يتم العثور على قضايا."
+
+#: templates/cases/case_list.html:77
+msgid "Previous"
+msgstr "السابق"
+
+#: templates/cases/case_list.html:81 templates/cases/case_wizard_step1.html:30
+#: templates/cases/case_wizard_step2.html:30
+#: templates/cases/case_wizard_step3.html:57
+msgid "Next"
+msgstr "التالي"
+
+#: templates/cases/case_wizard_step1.html:4
+msgid "New Case - Step 1"
+msgstr "قضية جديدة - الخطوة 1"
+
+#: templates/cases/case_wizard_step1.html:11
+msgid "New Case - Step 1: Identity & Contact"
+msgstr "قضية جديدة - الخطوة 1: الهوية والاتصال"
+
+#: templates/cases/case_wizard_step2.html:4
+msgid "New Case - Step 2"
+msgstr "قضية جديدة - الخطوة 2"
+
+#: templates/cases/case_wizard_step2.html:11
+msgid "New Case - Step 2: Case Context"
+msgstr "قضية جديدة - الخطوة 2: سياق القضية"
+
+#: templates/cases/case_wizard_step2.html:29
+#: templates/cases/case_wizard_step3.html:56
+#: templates/cases/case_wizard_step4.html:59
+msgid "Back"
+msgstr "رجوع"
+
+#: templates/cases/case_wizard_step3.html:4
+msgid "New Case - Step 3"
+msgstr "قضية جديدة - الخطوة 3"
+
+#: templates/cases/case_wizard_step3.html:11
+msgid "New Case - Step 3: Evidence Upload"
+msgstr "قضية جديدة - الخطوة 3: رفع الأدلة"
+
+#: templates/cases/case_wizard_step3.html:19
+msgid ""
+"Upload supporting documents (PDF, JPG, PNG). Maximum file size: 10MB. You "
+"can upload multiple files."
+msgstr "ارفع المستندات الداعمة (PDF، JPG، PNG). الحد الأقصى لحجم الملف: 10 ميجابايت. يمكنك رفع ملفات متعددة."
+
+#: templates/cases/case_wizard_step3.html:25
+msgid "Scan Documents with Camera"
+msgstr "مسح المستندات بالكاميرا"
+
+#: templates/cases/case_wizard_step3.html:33
+msgid "Select File"
+msgstr "اختر ملفاً"
+
+#: templates/cases/case_wizard_step3.html:37
+msgid "Upload File"
+msgstr "رفع الملف"
+
+#: templates/cases/case_wizard_step3.html:42
+msgid "Uploaded Files"
+msgstr "الملفات المرفوعة"
+
+#: templates/cases/case_wizard_step4.html:4
+msgid "New Case - Step 4"
+msgstr "قضية جديدة - الخطوة 4"
+
+#: templates/cases/case_wizard_step4.html:11
+msgid "New Case - Step 4: Review & Submit"
+msgstr "قضية جديدة - الخطوة 4: المراجعة والإرسال"
+
+#: templates/cases/case_wizard_step4.html:17
+msgid "Identity Information"
+msgstr "معلومات الهوية"
+
+#: templates/cases/case_wizard_step4.html:21
+msgid "National ID"
+msgstr "رقم الهوية الوطنية"
+
+#: templates/cases/case_wizard_step4.html:48
+msgid "Consent for Processing"
+msgstr "الموافقة على المعالجة"
+
+#: templates/cases/case_wizard_step4.html:49
+msgid ""
+"By submitting this case, you consent to the processing of your personal and "
+"medical information for the purpose of arbitration. Your data will be "
+"handled in accordance with Saudi PDPL principles and our privacy policy."
+msgstr "بتقديم هذه القضية، فإنك توافق على معالجة معلوماتك الشخصية والطبية لغرض التحكيم. سيتم التعامل مع بياناتك وفقاً لمبادئ نظام حماية البيانات الشخصية السعودي وسياسة الخصوصية الخاصة بنا."
+
+#: templates/cases/case_wizard_step4.html:53
+msgid ""
+"I consent to the processing of my personal and medical data for this "
+"arbitration case."
+msgstr "أوافق على معالجة بياناتي الشخصية"
+
+#: templates/cases/case_wizard_step4.html:61
+msgid "Submit Case"
+msgstr "قدم قضيتك"
+
+#: templates/cases/document_scanner.html:4
+#: templates/cases/document_scanner.html:86
+msgid "Document Scanner"
+msgstr "ماسح المستندات"
+
+#: templates/cases/document_scanner.html:96
+msgid ""
+"Document scanning is only available for users logged in with Google. Please "
+"log in with your Google account to use this feature."
+msgstr ""
+"مسح المستندات متاح فقط للمستخدمين الذين سجلوا الدخول بحساب Google. يرجى "
+"تسجيل الدخول بحساب Google الخاص بك لاستخدام هذه الميزة."
+
+#: templates/cases/document_scanner.html:99
+msgid "Back to Cases"
+msgstr "العودة للقضية"
+
+#: templates/cases/document_scanner.html:105
+msgid ""
+"Use your device camera to scan documents. The system will automatically "
+"enhance the image for better readability."
+msgstr ""
+"استخدم كاميرا جهازك لمسح المستندات. سيقوم النظام تلقائياً بتحسين الصورة "
+"للحصول على قراءة أفضل."
+
+#: templates/cases/document_scanner.html:107
+msgid "Note: OCR text extraction is currently unavailable."
+msgstr "ملاحظة: استخراج النص بالتعرف الضوئي غير متاح حالياً."
+
+#: templates/cases/document_scanner.html:119
+msgid "Start Camera"
+msgstr "بدء الكاميرا"
+
+#: templates/cases/document_scanner.html:122
+msgid "Capture"
+msgstr "التقاط"
+
+#: templates/cases/document_scanner.html:125
+msgid "Switch Camera"
+msgstr "تبديل الكاميرا"
+
+#: templates/cases/document_scanner.html:131
+msgid "Scanned Images"
+msgstr "الصور الممسوحة"
+
+#: templates/cases/document_scanner.html:149
+#: templates/cases/document_scanner.html:316
+#: templates/cases/document_scanner.html:354
+#: templates/cases/document_scanner.html:390
+msgid "No images scanned yet."
+msgstr "لم يتم مسح أي صور بعد."
+
+#: templates/cases/document_scanner.html:154
+msgid "Extracted Text"
+msgstr "النص المستخرج"
+
+#: templates/cases/document_scanner.html:161
+msgid "Clear All"
+msgstr "مسح الكل"
+
+#: templates/cases/document_scanner.html:171
+#: templates/cases/document_scanner.html:362
+msgid "Create PDF"
+msgstr "إنشاء PDF"
+
+#: templates/cases/document_scanner.html:229
+msgid ""
+"Could not access camera. Please ensure you have granted camera permissions."
+msgstr "تعذر الوصول إلى الكاميرا. يرجى التأكد من منح صلاحيات الكاميرا."
+
+#: templates/cases/document_scanner.html:306
+msgid "Are you sure you want to clear all scanned images?"
+msgstr "هل أنت متأكد أنك تريد مسح جميع الصور الممسوحة؟"
+
+#: templates/cases/document_scanner.html:329
+msgid "Creating..."
+msgstr "جاري الإنشاء..."
+
+#: templates/evaluation/performance_metrics.html:15
+#: templates/evaluation/performance_metrics.html:24
+#: templates/evaluation/performance_metrics.html:33
+msgid "Average"
+msgstr "المتوسط"
+
+#: templates/evaluation/performance_metrics.html:15
+#: templates/evaluation/performance_metrics.html:24
+#: templates/evaluation/performance_metrics.html:33
+msgid "samples"
+msgstr "عينات"
+
+#: templates/evaluation/performance_metrics.html:41
+msgid "Recent Metrics"
+msgstr "المقاييس الأخيرة"
+
+#: templates/evaluation/performance_metrics.html:48
+msgid "Duration"
+msgstr "المدة"
+
+#: templates/evaluation/performance_metrics.html:50
+#: templates/evaluation/sus_report.html:89
+#: templates/legal_library/document_form.html:102
+msgid "Date"
+msgstr "التاريخ"
+
+#: templates/evaluation/performance_metrics.html:63
+msgid "No metrics recorded."
+msgstr "لم يتم تسجيل مقاييس."
+
+#: templates/evaluation/sus_complete.html:4
+msgid "Survey Complete"
+msgstr "اكتمل الاستبيان"
+
+#: templates/evaluation/sus_complete.html:12
+msgid "Thank You!"
+msgstr "شكراً لك!"
+
+#: templates/evaluation/sus_complete.html:13
+msgid "Your feedback has been recorded."
+msgstr "تم تسجيل ملاحظاتك."
+
+#: templates/evaluation/sus_complete.html:14
+msgid "Your Participant ID"
+msgstr "رقم المشارك الخاص بك"
+
+#: templates/evaluation/sus_complete.html:15
+msgid "Your SUS Score"
+msgstr "درجة SUS الخاصة بك"
+
+#: templates/evaluation/sus_complete.html:16
+msgid "Return Home"
+msgstr "العودة للرئيسية"
+
+#: templates/evaluation/sus_report.html:7
+msgid "System Usability Scale Report"
+msgstr "مقياس قابلية استخدام النظام"
+
+#: templates/evaluation/sus_report.html:14
+msgid "Total Responses"
+msgstr "إجمالي الردود"
+
+#: templates/evaluation/sus_report.html:22
+msgid "Average Score"
+msgstr "متوسط الدرجات"
+
+#: templates/evaluation/sus_report.html:30
+msgid "Min Score"
+msgstr "أدنى درجة"
+
+#: templates/evaluation/sus_report.html:38
+msgid "Max Score"
+msgstr "أعلى درجة"
+
+#: templates/evaluation/sus_report.html:48
+msgid "Score Distribution"
+msgstr "توزيع الدرجات"
+
+#: templates/evaluation/sus_report.html:52
+msgid "Excellent (85+)"
+msgstr "ممتاز (85+)"
+
+#: templates/evaluation/sus_report.html:58
+msgid "Good (70-84)"
+msgstr "جيد (70-84)"
+
+#: templates/evaluation/sus_report.html:64
+msgid "Acceptable (50-69)"
+msgstr "مقبول (50-69)"
+
+#: templates/evaluation/sus_report.html:70
+msgid "Poor (<50)"
+msgstr "ضعيف (<50)"
+
+#: templates/evaluation/sus_report.html:81
+msgid "Recent Responses"
+msgstr "الردود الأخيرة"
+
+#: templates/evaluation/sus_report.html:87
+msgid "Participant"
+msgstr "المشارك"
+
+#: templates/evaluation/sus_report.html:88
+msgid "Score"
+msgstr "الدرجة"
+
+#: templates/evaluation/sus_report.html:101
+msgid "No responses yet."
+msgstr "لا توجد ردود بعد."
+
+#: templates/evaluation/sus_survey.html:4
+msgid "System Usability Survey"
+msgstr "مقياس قابلية استخدام النظام"
+
+#: templates/evaluation/sus_survey.html:11
+msgid "System Usability Scale (SUS) Survey"
+msgstr "مقياس قابلية استخدام النظام"
+
+#: templates/evaluation/sus_survey.html:15
+msgid ""
+"Please rate your experience with the SehaTahkim platform. Your feedback "
+"helps us improve."
+msgstr "يرجى تقييم تجربتك مع منصة صحة تحكيم. ملاحظاتك تساعدنا على التحسين."
+
+#: templates/evaluation/sus_survey.html:38
+msgid "Additional Comments (Optional)"
+msgstr "تعليقات إضافية (اختياري)"
+
+#: templates/evaluation/sus_survey.html:42
+msgid "Submit Survey"
+msgstr "إرسال الاستبيان"
+
+#: templates/features/ai_analysis.html:4 templates/features/ai_analysis.html:9
+#: templates/features/ai_analysis.html:13 templates/home.html:67
+msgid "AI-Assisted Analysis"
+msgstr "تحليل بمساعدة الذكاء الاصطناعي"
+
+#: templates/features/ai_analysis.html:31
+msgid "Smart Legal Analysis Powered by AI"
+msgstr "تحليل قانوني ذكي مدعوم بالذكاء الاصطناعي"
+
+#: templates/features/ai_analysis.html:37
+msgid "Advanced AI Capabilities"
+msgstr "قدرات الذكاء الاصطناعي المتقدمة"
+
+#: templates/features/ai_analysis.html:39
+msgid ""
+"SehaTahkim utilizes cutting-edge artificial intelligence technology to "
+"provide comprehensive analysis of medical malpractice cases. Our AI system "
+"is specifically trained on Saudi legal frameworks and medical standards."
+msgstr "تستخدم صحة تحكيم تقنية الذكاء الاصطناعي المتطورة لتوفير تحليل شامل لقضايا الأخطاء الطبية. نظام الذكاء الاصطناعي لدينا مدرب خصيصاً على الأطر القانونية السعودية والمعايير الطبية."
+
+#: templates/features/ai_analysis.html:45
+msgid "Eight Types of AI Analysis"
+msgstr "ثمانية أنواع من التحليل بالذكاء الاصطناعي"
+
+#: templates/features/ai_analysis.html:51
+msgid ""
+"Automatic generation of comprehensive case summaries highlighting key facts "
+"and claims"
+msgstr "إنشاء ملخصات شاملة للقضايا تلقائياً مع إبراز الوقائع والمطالبات الرئيسية"
+
+#: templates/features/ai_analysis.html:57
+msgid ""
+"Intelligent extraction and organization of relevant facts from case documents"
+msgstr "استخراج ذكي وتنظيم للوقائع ذات الصلة من مستندات القضية"
+
+#: templates/features/ai_analysis.html:63
+msgid "Assessment of medical liability based on Saudi Medical Liability Law"
+msgstr "تقييم المسؤولية الطبية بناءً على نظام المسؤولية الطبية السعودي"
+
+#: templates/features/ai_analysis.html:69
+msgid "Classification of cases according to applicable Saudi legal categories"
+msgstr "تصنيف القضايا وفقاً للفئات القانونية السعودية المطبقة"
+
+#: templates/features/ai_analysis.html:75
+msgid "Generation of relevant questions to clarify case details"
+msgstr "إنشاء أسئلة ذات صلة لتوضيح تفاصيل القضية"
+
+#: templates/features/ai_analysis.html:81
+msgid "Assistance in drafting arbitration decisions based on case analysis"
+msgstr "المساعدة في صياغة قرارات التحكيم بناءً على تحليل القضية"
+
+#: templates/features/ai_analysis.html:87
+msgid "Recommendation of applicable Saudi laws and articles"
+msgstr "التوصية بالأنظمة والمواد السعودية المطبقة"
+
+#: templates/features/ai_analysis.html:93
+msgid "Assistance in calculating appropriate compensation amounts"
+msgstr "المساعدة في حساب مبالغ التعويض المناسبة"
+
+#: templates/features/ai_analysis.html:102
+msgid "Saudi Legal Framework Integration"
+msgstr "التكامل مع الإطار القانوني السعودي"
+
+#: templates/features/ai_analysis.html:104
+msgid ""
+"Our AI system is integrated with the following Saudi laws and regulations:"
+msgstr ""
+"نظام الذكاء الاصطناعي لدينا متكامل مع الأنظمة واللوائح السعودية التالية:"
+
+#: templates/features/ai_analysis.html:106
+msgid "Medical Liability and Health Law"
+msgstr "نظام المسؤولية الطبية والصحية"
+
+#: templates/features/ai_analysis.html:107
+#: templates/features/saudi_healthcare.html:402
+msgid "Health Professions Practice Law"
+msgstr "نظام مزاولة المهن الصحية"
+
+#: templates/features/ai_analysis.html:108
+msgid "Saudi Arbitration Law"
+msgstr "نظام التحكيم السعودي"
+
+#: templates/features/ai_analysis.html:109
+#: templates/features/saudi_healthcare.html:408
+msgid "Personal Data Protection Law (PDPL)"
+msgstr "نظام حماية البيانات الشخصية"
+
+#: templates/features/ai_analysis.html:116
+msgid "Medical Responsibility Analysis"
+msgstr "تحليل المسؤولية الطبية"
+
+#: templates/features/ai_analysis.html:118
+msgid ""
+"The AI system analyzes medical responsibility based on three key elements:"
+msgstr ""
+"يحلل نظام الذكاء الاصطناعي المسؤولية الطبية بناءً على ثلاثة عناصر رئيسية:"
+
+#: templates/features/ai_analysis.html:123
+msgid "Material Element"
+msgstr "الركن المادي"
+
+#: templates/features/ai_analysis.html:124
+msgid "The medical error or deviation from standard of care"
+msgstr "الخطأ الطبي أو الانحراف عن معيار الرعاية"
+
+#: templates/features/ai_analysis.html:130
+msgid "Moral Element"
+msgstr "الركن المعنوي"
+
+#: templates/features/ai_analysis.html:131
+msgid "The intent or negligence of the healthcare provider"
+msgstr "القصد أو الإهمال من مقدم الرعاية الصحية"
+
+#: templates/features/ai_analysis.html:137
+msgid "Causation"
+msgstr "علاقة السببية"
+
+#: templates/features/ai_analysis.html:138
+msgid "The causal link between error and damage"
+msgstr "الرابط السببي بين الخطأ والضرر"
+
+#: templates/features/ai_analysis.html:145
+msgid "Important Disclaimer"
+msgstr "إخلاء مسؤولية مهم"
+
+#: templates/features/ai_analysis.html:146
+msgid ""
+"AI analysis is provided for informational and guidance purposes only. It "
+"does not constitute legal advice. All final decisions are made by qualified "
+"human arbitrators based on their professional judgment and the full case "
+"evidence."
+msgstr "يُقدم تحليل الذكاء الاصطناعي لأغراض إعلامية وإرشادية فقط. ولا يشكل استشارة قانونية. جميع القرارات النهائية يتخذها محكمون بشريون مؤهلون بناءً على حكمهم المهني وأدلة القضية الكاملة."
+
+#: templates/features/ai_analysis.html:153
+#: templates/features/bilingual.html:143
+#: templates/features/saudi_healthcare.html:195
+#: templates/features/saudi_healthcare.html:542
+#: templates/features/security.html:126
+msgid "Back to Home"
+msgstr "العودة للصفحة الرئيسية"
+
+#: templates/features/bilingual.html:4 templates/features/bilingual.html:9
+#: templates/features/bilingual.html:13 templates/home.html:78
+msgid "Bilingual Support"
+msgstr "دعم ثنائي اللغة"
+
+#: templates/features/bilingual.html:31
+msgid "Full Arabic and English Support"
+msgstr "دعم كامل للعربية والإنجليزية"
+
+#: templates/features/bilingual.html:37
+msgid "Complete Bilingual Experience"
+msgstr "تجربة ثنائية اللغة كاملة"
+
+#: templates/features/bilingual.html:39
+msgid ""
+"SehaTahkim provides a fully bilingual experience in Arabic and English, "
+"ensuring accessibility for all users regardless of their language "
+"preference. Our platform is designed from the ground up to support both "
+"languages with equal functionality and ease of use."
+msgstr "توفر صحة تحكيم تجربة ثنائية اللغة بالكامل بالعربية والإنجليزية، مما يضمن إمكانية الوصول لجميع المستخدمين بغض النظر عن تفضيلهم اللغوي. تم تصميم منصتنا من الأساس لدعم كلتا اللغتين بوظائف متساوية وسهولة في الاستخدام."
+
+#: templates/features/bilingual.html:45
+msgid "Right-to-Left (RTL) Support"
+msgstr "دعم الكتابة من اليمين لليسار (RTL)"
+
+#: templates/features/bilingual.html:47
+msgid ""
+"We understand the importance of proper text direction for Arabic users. Our "
+"platform features:"
+msgstr "نحن نفهم أهمية اتجاه النص الصحيح للمستخدمين العرب. تتميز منصتنا بـ:"
+
+#: templates/features/bilingual.html:49
+msgid "Complete RTL layout for Arabic interface"
+msgstr "تخطيط كامل من اليمين لليسار للواجهة العربية"
+
+#: templates/features/bilingual.html:50
+msgid "Proper text alignment and reading direction"
+msgstr "محاذاة نص واتجاه قراءة صحيحين"
+
+#: templates/features/bilingual.html:51
+msgid "Mirrored navigation and UI elements"
+msgstr "عناصر تنقل وواجهة مستخدم معكوسة"
+
+#: templates/features/bilingual.html:52
+msgid "Arabic-optimized fonts and typography"
+msgstr "خطوط وطباعة محسنة للعربية"
+
+#: templates/features/bilingual.html:59
+msgid "Easy Language Switching"
+msgstr "تبديل اللغة بسهولة"
+
+#: templates/features/bilingual.html:61
+msgid "Switching between Arabic and English is simple and instant:"
+msgstr "التبديل بين العربية والإنجليزية بسيط وفوري:"
+
+#: templates/features/bilingual.html:66
+msgid "Click on 'العربية' or 'English' in the top navigation bar"
+msgstr "انقر على 'العربية' أو 'English' في شريط التنقل العلوي"
+
+#: templates/features/bilingual.html:72
+msgid "The page will instantly reload in your chosen language"
+msgstr "ستتم إعادة تحميل الصفحة فوراً باللغة التي اخترتها"
+
+#: templates/features/bilingual.html:81
+msgid "Bilingual Legal Content"
+msgstr "محتوى قانوني ثنائي اللغة"
+
+#: templates/features/bilingual.html:83
+msgid "All legal content and documentation is available in both languages:"
+msgstr "جميع المحتوى والوثائق القانونية متاحة بكلتا اللغتين:"
+
+#: templates/features/bilingual.html:85
+msgid "Saudi laws and regulations in Arabic (original text)"
+msgstr "الأنظمة واللوائح السعودية بالعربية (النص الأصلي)"
+
+#: templates/features/bilingual.html:86
+msgid "English translations for international users"
+msgstr "ترجمات إنجليزية للمستخدمين الدوليين"
+
+#: templates/features/bilingual.html:87
+msgid "Case forms and templates in both languages"
+msgstr "نماذج وقوالب القضايا بكلتا اللغتين"
+
+#: templates/features/bilingual.html:88
+msgid "AI analysis results available in user's preferred language"
+msgstr "نتائج تحليل الذكاء الاصطناعي متاحة بلغة المستخدم المفضلة"
+
+#: templates/features/bilingual.html:95
+msgid "Bilingual Communication"
+msgstr "تواصل ثنائي اللغة"
+
+#: templates/features/bilingual.html:97
+msgid "Our messaging system supports communication in both languages:"
+msgstr "نظام المراسلات لدينا يدعم التواصل بكلتا اللغتين:"
+
+#: templates/features/bilingual.html:99
+msgid "Send and receive messages in Arabic or English"
+msgstr "إرسال واستقبال الرسائل بالعربية أو الإنجليزية"
+
+#: templates/features/bilingual.html:100
+msgid "Notifications in your preferred language"
+msgstr "الإشعارات بلغتك المفضلة"
+
+#: templates/features/bilingual.html:101
+msgid "Email communications in your chosen language"
+msgstr "الاتصالات عبر البريد الإلكتروني بلغتك المختارة"
+
+#: templates/features/bilingual.html:108
+msgid "Language Preferences"
+msgstr "تفضيلات اللغة"
+
+#: templates/features/bilingual.html:110
+msgid "Your language preference is saved to your profile:"
+msgstr "تفضيل لغتك محفوظ في ملفك الشخصي:"
+
+#: templates/features/bilingual.html:112
+msgid "Automatic language selection on login"
+msgstr "اختيار اللغة تلقائياً عند تسجيل الدخول"
+
+#: templates/features/bilingual.html:113
+msgid "Preference remembered across sessions"
+msgstr "تذكر التفضيل عبر الجلسات"
+
+#: templates/features/bilingual.html:114
+msgid "Easy to update in profile settings"
+msgstr "سهولة التحديث في إعدادات الملف الشخصي"
+
+#: templates/features/saudi_healthcare.html:202
+msgid ""
+"A journey of excellence and innovation in healthcare spanning decades, from "
+"humble beginnings to becoming a global leader in medical services and "
+"technology."
+msgstr "رحلة من التميز والابتكار في الرعاية الصحية تمتد لعقود، من بدايات متواضعة إلى أن أصبحت رائدة عالمياً في الخدمات الطبية والتكنولوجيا."
+
+#: templates/features/saudi_healthcare.html:208
+msgid "History of Healthcare in Saudi Arabia"
+msgstr "تاريخ الرعاية الصحية في المملكة العربية السعودية"
+
+#: templates/features/saudi_healthcare.html:214
+msgid "Foundation of Public Health"
+msgstr "تأسيس الصحة العامة"
+
+#: templates/features/saudi_healthcare.html:215
+msgid ""
+"Establishment of the Directorate of Public Health, marking the first "
+"organized healthcare effort in the Kingdom under King Abdulaziz Al Saud."
+msgstr "إنشاء مديرية الصحة العامة، مما يمثل أول جهد منظم للرعاية الصحية في المملكة في عهد الملك عبدالعزيز آل سعود."
+
+#: templates/features/saudi_healthcare.html:221
+
+
+msgid "Ministry of Health Establishment"
+msgstr "تأسيس وزارة الصحة"
+
+#: templates/features/saudi_healthcare.html:222
+msgid ""
+"Creation of the Ministry of Health to oversee and develop healthcare "
+"services across the Kingdom, establishing a unified healthcare governance "
+"structure."
+msgstr "إنشاء وزارة الصحة للإشراف على الخدمات الصحية وتطويرها في جميع أنحاء المملكة، وإنشاء هيكل حوكمة صحية موحد."
+
+#: templates/features/saudi_healthcare.html:228
+
+
+msgid "Healthcare Expansion Era"
+msgstr "حقبة التوسع الصحي"
+
+#: templates/features/saudi_healthcare.html:229
+msgid ""
+"Major investment in healthcare infrastructure with construction of hospitals "
+"and medical centers throughout the Kingdom, bringing healthcare to all "
+"regions."
+msgstr "استثمار كبير في البنية التحتية الصحية مع بناء المستشفيات والمراكز الطبية في جميع أنحاء المملكة، لإيصال الرعاية الصحية إلى جميع المناطق."
+
+#: templates/features/saudi_healthcare.html:235
+#: templates/features/saudi_healthcare.html:324
+#: templates/features/saudi_healthcare.html:326
+msgid "King Faisal Specialist Hospital"
+msgstr "مستشفى الملك فيصل التخصصي"
+
+#: templates/features/saudi_healthcare.html:236
+msgid ""
+"Establishment of King Faisal Specialist Hospital and Research Centre in "
+"Riyadh, becoming a beacon of medical excellence and research in the Middle "
+"East."
+msgstr "إنشاء مستشفى الملك فيصل التخصصي ومركز الأبحاث في الرياض، ليصبح منارة للتميز الطبي والبحث العلمي في الشرق الأوسط."
+
+#: templates/features/saudi_healthcare.html:242
+msgid "Cooperative Health Insurance"
+msgstr "التأمين الصحي التعاوني"
+
+#: templates/features/saudi_healthcare.html:243
+msgid ""
+"Implementation of the Cooperative Health Insurance Law, ensuring healthcare "
+"coverage for private sector employees and their dependents."
+msgstr "تطبيق نظام التأمين الصحي التعاوني، لضمان التغطية الصحية لموظفي القطاع الخاص وأفراد أسرهم."
+
+#: templates/features/saudi_healthcare.html:249
+msgid "Vision 2030 Healthcare Transformation"
+msgstr "التحول الصحي في رؤية 2030"
+
+#: templates/features/saudi_healthcare.html:250
+msgid ""
+"Launch of the National Transformation Program with ambitious healthcare "
+"goals including privatization, digital health, and world-class medical "
+"cities."
+msgstr "إطلاق برنامج التحول الوطني بأهداف صحية طموحة تشمل الخصخصة والصحة الرقمية والمدن الطبية العالمية."
+
+#: templates/features/saudi_healthcare.html:259
+
+
+msgid "Healthcare Statistics"
+msgstr "إحصائيات الرعاية الصحية"
+
+#: templates/features/saudi_healthcare.html:265
+
+
+msgid "Hospitals"
+msgstr "المستشفيات"
+
+#: templates/features/saudi_healthcare.html:271
+
+
+msgid "Hospital Beds"
+msgstr "الأسرّة المستشفوية"
+
+#: templates/features/saudi_healthcare.html:277
+
+
+msgid "Medical Staff"
+msgstr "الكادر الطبي"
+
+#: templates/features/saudi_healthcare.html:283
+msgid "Population Served"
+msgstr "السكان المخدومين"
+
+#: templates/features/saudi_healthcare.html:292
+
+
+msgid "Healthcare: Past and Present"
+msgstr "الرعاية الصحية: الماضي والحاضر"
+
+#: templates/features/saudi_healthcare.html:297
+msgid "Traditional Healthcare"
+msgstr "الرعاية الصحية التقليدية"
+
+#: templates/features/saudi_healthcare.html:298
+msgid "Traditional Medical Care"
+msgstr "الرعاية الطبية التقليدية"
+
+#: templates/features/saudi_healthcare.html:300
+msgid ""
+"In the early days, healthcare was basic with limited facilities, equipment, "
+"and trained medical personnel. Most treatments were traditional remedies "
+"passed down through generations."
+msgstr "في الأيام الأولى، كانت الرعاية الصحية بسيطة بمرافق ومعدات وكوادر طبية محدودة. كانت معظم العلاجات علاجات تقليدية متوارثة عبر الأجيال."
+
+#: templates/features/saudi_healthcare.html:306
+msgid "Modern Healthcare"
+msgstr "الرعاية الصحية الحديثة"
+
+#: templates/features/saudi_healthcare.html:307
+msgid "Modern Medical Excellence"
+msgstr "التميز الطبي الحديث"
+
+#: templates/features/saudi_healthcare.html:309
+msgid ""
+"Today, Saudi Arabia boasts world-class medical facilities equipped with "
+"cutting-edge technology, robotics surgery, AI diagnostics, and "
+"internationally trained specialists."
+msgstr "اليوم، تفتخر المملكة العربية السعودية بمرافق طبية عالمية المستوى مجهزة بأحدث التقنيات والجراحة الروبوتية والتشخيص بالذكاء الاصطناعي وأخصائيين مدربين دولياً."
+
+#: templates/features/saudi_healthcare.html:319
+msgid "Major Hospitals in Saudi Arabia"
+msgstr "المستشفيات الكبرى في المملكة العربية السعودية"
+
+#: templates/features/saudi_healthcare.html:327
+msgid ""
+"A leading tertiary care hospital and research center, known for organ "
+"transplantation, oncology, and advanced medical research."
+msgstr "مستشفى رائد للرعاية الثالثية ومركز أبحاث، معروف بزراعة الأعضاء وعلاج الأورام والأبحاث الطبية المتقدمة."
+
+#: templates/features/saudi_healthcare.html:328
+msgid "Riyadh & Jeddah"
+msgstr "الرياض وجدة"
+
+#: templates/features/saudi_healthcare.html:334
+#: templates/features/saudi_healthcare.html:336
+msgid "King Abdullah Medical City"
+msgstr "مدينة الملك عبدالله الطبية"
+
+#: templates/features/saudi_healthcare.html:337
+msgid ""
+"State-of-the-art medical city in Makkah providing comprehensive healthcare "
+"services to pilgrims and residents alike."
+msgstr "مدينة طبية حديثة في مكة المكرمة تقدم خدمات صحية شاملة للحجاج والمقيمين على حد سواء."
+
+#: templates/features/saudi_healthcare.html:338
+msgid "Makkah"
+msgstr "مكة المكرمة"
+
+#: templates/features/saudi_healthcare.html:344
+#: templates/features/saudi_healthcare.html:346
+msgid "King Abdulaziz Medical City"
+msgstr "مدينة الملك عبدالعزيز الطبية"
+
+#: templates/features/saudi_healthcare.html:347
+msgid ""
+"One of the largest medical cities in the Middle East, operated by the "
+"National Guard Health Affairs, offering comprehensive specialized care."
+msgstr "واحدة من أكبر المدن الطبية في الشرق الأوسط، تديرها الشؤون الصحية للحرس الوطني، وتقدم رعاية متخصصة شاملة."
+
+#: templates/features/saudi_healthcare.html:348
+msgid "Riyadh, Jeddah, Al Ahsa"
+msgstr "الرياض، جدة، الأحساء"
+
+#: templates/features/saudi_healthcare.html:357
+#: templates/features/saudi_healthcare.html:359
+
+
+msgid "Saudi German Hospital"
+msgstr "المستشفى السعودي الألماني"
+
+#: templates/features/saudi_healthcare.html:360
+msgid ""
+"A leading private hospital group with multiple branches across the Kingdom, "
+"known for its German healthcare standards and technology."
+msgstr "مجموعة مستشفيات خاصة رائدة بفروع متعددة في جميع أنحاء المملكة، معروفة بمعايير الرعاية الصحية والتكنولوجيا الألمانية."
+
+#: templates/features/saudi_healthcare.html:361
+msgid "Multiple Cities"
+msgstr "مدن متعددة"
+
+#: templates/features/saudi_healthcare.html:367
+#: templates/features/saudi_healthcare.html:369
+msgid "King Khalid Eye Specialist Hospital"
+msgstr "مستشفى الملك خالد التخصصي للعيون"
+
+#: templates/features/saudi_healthcare.html:370
+msgid ""
+"A world-renowned ophthalmology center providing advanced eye care, research, "
+"and training in vision sciences."
+msgstr "مركز عالمي للعيون يقدم رعاية متقدمة للعيون والبحث العلمي والتدريب في علوم الإبصار."
+
+#: templates/features/saudi_healthcare.html:371
+#: templates/features/saudi_healthcare.html:381
+msgid "Riyadh"
+msgstr "الرياض"
+
+#: templates/features/saudi_healthcare.html:377
+#: templates/features/saudi_healthcare.html:379
+msgid "Prince Sultan Military Medical City"
+msgstr "مدينة الأمير سلطان الطبية العسكرية"
+
+#: templates/features/saudi_healthcare.html:380
+msgid ""
+"The largest military hospital in the Middle East, offering specialized "
+"services including cardiac surgery and trauma care."
+msgstr "أكبر مستشفى عسكري في الشرق الأوسط، يقدم خدمات متخصصة تشمل جراحة القلب ورعاية الإصابات."
+
+#: templates/features/saudi_healthcare.html:391
+
+
+msgid "Healthcare Laws and Regulations"
+msgstr "القوانين والأنظمة الصحية"
+
+#: templates/features/saudi_healthcare.html:396
+
+
+msgid "Medical Liability Law"
+msgstr "نظام المسؤولية الطبية"
+
+#: templates/features/saudi_healthcare.html:397
+msgid ""
+"Regulates medical practice, defines medical errors, and establishes "
+"compensation frameworks for patients affected by medical malpractice. "
+"Ensures accountability in healthcare delivery."
+msgstr "ينظم الممارسة الطبية، ويحدد الأخطاء الطبية، ويضع أطر التعويض للمرضى المتضررين من الأخطاء الطبية. يضمن المساءلة في تقديم الرعاية الصحية."
+
+#: templates/features/saudi_healthcare.html:403
+msgid ""
+"Governs the licensing and practice of healthcare professionals, ensuring "
+"qualified practitioners deliver services according to established standards."
+msgstr "يحكم ترخيص وممارسة المهنيين الصحيين، ويضمن أن الممارسين المؤهلين يقدمون الخدمات وفقاً للمعايير المحددة."
+
+#: templates/features/saudi_healthcare.html:409
+msgid ""
+"Protects patient privacy and medical records, establishing strict guidelines "
+"for collecting, processing, and storing health-related personal data."
+msgstr "يحمي خصوصية المرضى والسجلات الطبية، ويضع إرشادات صارمة لجمع ومعالجة وتخزين البيانات الشخصية المتعلقة بالصحة."
+
+#: templates/features/saudi_healthcare.html:414
+msgid "Cooperative Health Insurance Law"
+msgstr "نظام التأمين الصحي التعاوني"
+
+#: templates/features/saudi_healthcare.html:415
+msgid ""
+"Mandates health insurance coverage for private sector employees, ensuring "
+"universal access to healthcare services throughout the Kingdom."
+msgstr "يفرض التغطية التأمينية الصحية لموظفي القطاع الخاص، ويضمن الوصول الشامل للخدمات الصحية في جميع أنحاء المملكة."
+
+#: templates/features/saudi_healthcare.html:420
+msgid "Saudi Food and Drug Authority Regulations"
+msgstr "أنظمة هيئة الغذاء والدواء السعودية"
+
+#: templates/features/saudi_healthcare.html:421
+msgid ""
+"Oversees the safety and efficacy of medications, medical devices, and food "
+"products, protecting public health through rigorous standards."
+msgstr "تشرف على سلامة وفعالية الأدوية والأجهزة الطبية والمنتجات الغذائية، وتحمي الصحة العامة من خلال معايير صارمة."
+
+#: templates/features/saudi_healthcare.html:426
+msgid "Private Healthcare Institutions Law"
+msgstr "نظام المؤسسات الصحية الخاصة"
+
+#: templates/features/saudi_healthcare.html:427
+msgid ""
+"Regulates the establishment and operation of private healthcare facilities, "
+"ensuring quality standards and patient safety across the private sector."
+msgstr "ينظم إنشاء وتشغيل المرافق الصحية الخاصة، ويضمن معايير الجودة وسلامة المرضى في القطاع الخاص."
+
+#: templates/features/saudi_healthcare.html:437
+msgid "Healthcare Achievements and Innovations"
+msgstr "الإنجازات والابتكارات الصحية"
+
+#: templates/features/saudi_healthcare.html:444
+msgid "Robotic Surgery"
+msgstr "الجراحة الروبوتية"
+
+#: templates/features/saudi_healthcare.html:445
+msgid "Advanced robotic surgical systems for minimally invasive procedures"
+msgstr "أنظمة جراحية روبوتية متقدمة للإجراءات طفيفة التوغل"
+
+#: templates/features/saudi_healthcare.html:451
+msgid "AI Diagnostics"
+msgstr "التشخيص بالذكاء الاصطناعي"
+
+#: templates/features/saudi_healthcare.html:452
+msgid "Artificial intelligence for early disease detection and diagnosis"
+msgstr "الذكاء الاصطناعي للكشف المبكر عن الأمراض وتشخيصها"
+
+#: templates/features/saudi_healthcare.html:458
+msgid "Telemedicine"
+msgstr "الطب عن بُعد"
+
+#: templates/features/saudi_healthcare.html:459
+msgid "Virtual healthcare consultations reaching remote areas"
+msgstr "استشارات صحية افتراضية تصل إلى المناطق النائية"
+
+#: templates/features/saudi_healthcare.html:465
+msgid "Organ Transplants"
+msgstr "زراعة الأعضاء"
+
+#: templates/features/saudi_healthcare.html:466
+msgid "Leading organ transplantation programs in the region"
+msgstr "برامج رائدة لزراعة الأعضاء في المنطقة"
+
+#: templates/features/saudi_healthcare.html:475
+msgid "Electronic Health Records"
+msgstr "السجلات الصحية الإلكترونية"
+
+#: templates/features/saudi_healthcare.html:476
+msgid "Unified digital health records accessible nationwide"
+msgstr "سجلات صحية رقمية موحدة متاحة على مستوى المملكة"
+
+#: templates/features/saudi_healthcare.html:482
+
+
+msgid "COVID-19 Response"
+msgstr "الاستجابة لجائحة كوفيد-19"
+
+#: templates/features/saudi_healthcare.html:483
+msgid "Exemplary pandemic management and vaccination campaign"
+msgstr "إدارة مثالية للجائحة وحملة تطعيم ناجحة"
+
+#: templates/features/saudi_healthcare.html:489
+msgid "Specialized Centers"
+msgstr "المراكز المتخصصة"
+
+#: templates/features/saudi_healthcare.html:490
+msgid "World-class oncology, cardiac, and neurological centers"
+msgstr "مراكز عالمية المستوى للأورام والقلب والأعصاب"
+
+#: templates/features/saudi_healthcare.html:496
+
+
+msgid "Medical Education"
+msgstr "التعليم الطبي"
+
+#: templates/features/saudi_healthcare.html:497
+msgid "Leading medical schools and training programs"
+msgstr "كليات طب رائدة وبرامج تدريبية متميزة"
+
+#: templates/features/saudi_healthcare.html:506
+msgid "Vision 2030 Healthcare Goals"
+msgstr "أهداف رؤية 2030 الصحية"
+
+#: templates/features/saudi_healthcare.html:514
+msgid "Transforming Healthcare for the Future"
+msgstr "تحويل الرعاية الصحية للمستقبل"
+
+#: templates/features/saudi_healthcare.html:518
+#, python-format
+msgid "Increase private sector participation to 35%%"
+msgstr "زيادة مشاركة القطاع الخاص إلى 35%%"
+
+#: templates/features/saudi_healthcare.html:519
+#, python-format
+msgid "Achieve 80%% patient satisfaction rate"
+msgstr "تحقيق معدل رضا المرضى 80%%"
+
+#: templates/features/saudi_healthcare.html:520
+#, python-format
+msgid "Reduce waiting times by 50%%"
+msgstr "تقليل أوقات الانتظار بنسبة 50%%"
+
+#: templates/features/saudi_healthcare.html:525
+msgid "Implement universal health coverage"
+msgstr "تطبيق التغطية الصحية الشاملة"
+
+#: templates/features/saudi_healthcare.html:526
+msgid "Develop medical tourism industry"
+msgstr "تطوير صناعة السياحة العلاجية"
+
+#: templates/features/saudi_healthcare.html:527
+msgid "Establish 5 new medical cities"
+msgstr "إنشاء 5 مدن طبية جديدة"
+
+#: templates/features/saudi_healthcare.html:539
+
+
+msgid "Learn More About SehaTahkim"
+msgstr "تعرف على المزيد عن صحة تحكيم"
+
+#: templates/features/saudi_healthcare.html:540
+msgid ""
+"Our platform is designed to support the Saudi healthcare system by providing "
+"a fair and efficient medical arbitration process."
+msgstr "منصتنا مصممة لدعم النظام الصحي السعودي من خلال توفير عملية تحكيم طبي عادلة وفعالة."
+
+#: templates/features/security.html:4 templates/features/security.html:9
+#: templates/features/security.html:13
+msgid "Security & Privacy"
+msgstr "الأمان والخصوصية"
+
+#: templates/features/security.html:31
+msgid "Your Data is Protected"
+msgstr "بياناتك محمية"
+
+#: templates/features/security.html:37
+msgid "Compliance with Saudi Personal Data Protection Law (PDPL)"
+msgstr "الامتثال لنظام حماية البيانات الشخصية السعودي (PDPL)"
+
+#: templates/features/security.html:39
+msgid ""
+"SehaTahkim platform fully complies with the Saudi Personal Data Protection "
+"Law (PDPL) issued by Royal Decree No. M/19 dated 9/2/1443 AH. We are "
+"committed to protecting your personal data in accordance with the following "
+"principles:"
+msgstr ""
+
+#: templates/features/security.html:41
+msgid "Transparent collection of personal data with clear purpose disclosure"
+msgstr "جمع شفاف للبيانات الشخصية مع إفصاح واضح عن الغرض"
+
+#: templates/features/security.html:42
+msgid "Data processing limited to stated purposes only"
+msgstr "معالجة البيانات محدودة للأغراض المذكورة فقط"
+
+#: templates/features/security.html:43
+msgid "Data retained only for the necessary period"
+msgstr "الاحتفاظ بالبيانات للفترة الضرورية فقط"
+
+#: templates/features/security.html:44
+msgid "Your right to access, correct, and delete your data"
+msgstr "حقك في الوصول إلى بياناتك وتصحيحها وحذفها"
+
+#: templates/features/security.html:45
+msgid "No sharing of data with third parties without consent"
+msgstr "عدم مشاركة البيانات مع أطراف ثالثة دون موافقة"
+
+#: templates/features/security.html:52
+msgid "Data Encryption"
+msgstr "تشفير البيانات"
+
+#: templates/features/security.html:54
+msgid "We employ advanced encryption technologies to protect your data:"
+msgstr "نستخدم تقنيات تشفير متقدمة لحماية بياناتك:"
+
+#: templates/features/security.html:56
+msgid "SSL/TLS encryption for all data in transit"
+msgstr "تشفير SSL/TLS لجميع البيانات أثناء النقل"
+
+#: templates/features/security.html:57
+msgid "AES-256 encryption for stored data"
+msgstr "تشفير AES-256 للبيانات المخزنة"
+
+#: templates/features/security.html:58
+msgid "Secure password hashing using industry standards"
+msgstr "تجزئة آمنة لكلمات المرور باستخدام معايير الصناعة"
+
+#: templates/features/security.html:65
+msgid "Audit Logging"
+msgstr "سجل التدقيق"
+
+#: templates/features/security.html:67
+msgid ""
+"All sensitive actions on the platform are logged for security and "
+"accountability:"
+msgstr ""
+
+#: templates/features/security.html:69
+msgid "Login and logout activities"
+msgstr "أنشطة تسجيل الدخول والخروج"
+
+#: templates/features/security.html:70
+msgid "Document uploads and downloads"
+msgstr "رفع وتنزيل المستندات"
+
+#: templates/features/security.html:71
+msgid "Case status changes"
+msgstr "تغييرات حالة القضايا"
+
+#: templates/features/security.html:72
+msgid "Data access and modifications"
+msgstr "الوصول إلى البيانات وتعديلها"
+
+#: templates/features/security.html:79
+msgid "Your Rights Under PDPL"
+msgstr "حقوقك بموجب نظام حماية البيانات الشخصية"
+
+#: templates/features/security.html:81
+msgid "As a user of SehaTahkim, you have the following rights:"
+msgstr "كمستخدم لمنصة صحة تحكيم، لديك الحقوق التالية:"
+
+#: templates/features/security.html:85
+msgid "Right to Access"
+msgstr "حق الوصول"
+
+#: templates/features/security.html:86
+msgid "Request a copy of your personal data held by us"
+msgstr "طلب نسخة من بياناتك الشخصية المحفوظة لدينا"
+
+#: templates/features/security.html:91
+msgid "Right to Rectification"
+msgstr "حق التصحيح"
+
+#: templates/features/security.html:92
+msgid "Correct any inaccurate personal data"
+msgstr "تصحيح أي بيانات شخصية غير دقيقة"
+
+#: templates/features/security.html:97
+msgid "Right to Erasure"
+msgstr "حق المحو"
+
+#: templates/features/security.html:98
+msgid "Request deletion of your personal data"
+msgstr "طلب حذف بياناتك الشخصية"
+
+#: templates/features/security.html:103
+msgid "Right to Portability"
+msgstr "حق نقل البيانات"
+
+#: templates/features/security.html:104
+msgid "Receive your data in a structured format"
+msgstr "استلام بياناتك بتنسيق منظم"
+
+#: templates/features/security.html:113
+msgid "Contact Data Protection Officer"
+msgstr "التواصل مع مسؤول حماية البيانات"
+
+#: templates/features/security.html:115
+msgid ""
+"For any privacy-related inquiries or to exercise your rights, please contact "
+"our Data Protection Officer at:"
+msgstr ""
+
+#: templates/features/security.html:117
+msgid "Email:"
+msgstr "البريد الإلكتروني:"
+
+#: templates/features/security.html:118
+msgid "Phone:"
+msgstr "الهاتف:"
+
+#: templates/home.html:4
+msgid "SehaTahkim - Medical Malpractice Arbitration"
+msgstr "صحة تحكيم - التحكيم في الأخطاء الطبية"
+
+#: templates/home.html:9
+msgid "Welcome to SehaTahkim"
+msgstr "مرحباً بك في صحة تحكيم"
+
+#: templates/home.html:13
+msgid "Medical Malpractice Arbitration Platform"
+msgstr "منصة التحكيم في الأخطاء الطبية"
+
+#: templates/home.html:25
+msgid "Login to Your Account"
+msgstr "تسجيل الدخول إلى حسابك"
+
+#: templates/home.html:29
+msgid "Email / ID Number"
+msgstr "البريد الإلكتروني / رقم الهوية"
+
+#: templates/home.html:30
+msgid "Enter your email"
+msgstr "أدخل بريدك الإلكتروني"
+
+#: templates/home.html:34
+msgid "Enter your password"
+msgstr "أدخل كلمة المرور"
+
+#: templates/home.html:37
+msgid "Forgot your password?"
+msgstr "هل نسيت كلمة المرور؟"
+
+#: templates/home.html:41 templates/home.html:100
+msgid "Register Now"
+msgstr "سجل الآن"
+
+#: templates/home.html:56
+msgid "Secure & Private"
+msgstr "آمن وخاص"
+
+#: templates/home.html:57
+msgid ""
+"Your data is protected with industry-standard security measures aligned with "
+"Saudi PDPL principles."
+msgstr ""
+"بياناتك محمية بإجراءات أمنية متوافقة مع نظام حماية البيانات الشخصية السعودي."
+
+#: templates/home.html:68
+msgid ""
+"Get procedural guidance powered by AI, grounded in Saudi legal frameworks."
+msgstr ""
+"احصل على إرشادات إجرائية مدعومة بالذكاء الاصطناعي ومستندة إلى الأطر "
+"القانونية السعودية."
+
+#: templates/home.html:79
+msgid "Full support for both Arabic and English with proper RTL layout."
+msgstr ""
+"دعم كامل للغتين العربية والإنجليزية مع تنسيق صحيح من اليمين إلى اليسار."
+
+#: templates/home.html:88
+msgid "Submit Your Case"
+msgstr "قدم قضيتك"
+
+#: templates/home.html:90
+msgid ""
+"Start the guided case submission wizard to file your medical malpractice "
+"claim. Our step-by-step process ensures all required information is "
+"collected."
+msgstr ""
+"ابدأ معالج تقديم القضية لرفع دعوى الخطأ الطبي. تضمن عمليتنا خطوة بخطوة جمع "
+"جميع المعلومات المطلوبة."
+
+#: templates/home.html:96
+msgid "Start New Case"
+msgstr "بدء قضية جديدة"
+
+#: templates/home.html:110
+msgid ""
+"This platform provides procedural guidance only. AI outputs are "
+"informational and do not constitute legal advice. Final decisions remain "
+"with the arbitrator."
+msgstr ""
+"تقدم هذه المنصة إرشادات إجرائية فقط. مخرجات الذكاء الاصطناعي للمعلومات فقط "
+"ولا تشكل استشارة قانونية. القرارات النهائية تبقى للمحكم."
+
+#: templates/legal_library/chunk_search.html:4
+msgid "Search Legal Chunks"
+msgstr "البحث في المحتوى القانوني"
+
+#: templates/legal_library/chunk_search.html:7
+msgid "Search Legal Content"
+msgstr "البحث في المحتوى القانوني"
+
+#: templates/legal_library/chunk_search.html:13
+msgid "Search legal documents..."
+msgstr "البحث في المستندات القانونية..."
+
+#: templates/legal_library/chunk_search.html:14
+#: templates/legal_library/document_list.html:21
+msgid "Search"
+msgstr "بحث"
+
+#: templates/legal_library/chunk_search.html:23
+msgid "Results"
+msgstr "نتائج التحليل"
+
+#: templates/legal_library/chunk_search.html:33
+#: templates/legal_library/document_form.html:99
+#: templates/legal_library/document_list.html:34
+msgid "Version"
+msgstr "الإصدار"
+
+#: templates/legal_library/chunk_search.html:39
+msgid "No results found."
+msgstr "لم يتم العثور على نتائج"
+
+#: templates/legal_library/document_form.html:4
+#: templates/legal_library/document_list.html:10
+msgid "Add Document"
+msgstr "إضافة مستند"
+
+#: templates/legal_library/document_form.html:4
+msgid "Edit Document"
+msgstr "إضافة مستند"
+
+#: templates/legal_library/document_form.html:11
+msgid "Add Legal Document"
+msgstr "المستندات القانونية"
+
+#: templates/legal_library/document_form.html:11
+msgid "Edit Legal Document"
+msgstr "المستندات القانونية"
+
+#: templates/legal_library/document_form.html:20
+msgid "Title (English)"
+msgstr "الإنجليزية"
+
+#: templates/legal_library/document_form.html:26
+msgid "Title (Arabic)"
+msgstr "العربية"
+
+#: templates/legal_library/document_form.html:35
+#: templates/legal_library/document_list.html:33
+#: templates/legal_library/helpful_link_manage.html:20
+msgid "Category"
+msgstr "فئة المستند"
+
+#: templates/legal_library/document_form.html:42
+msgid "Enabled (participate in retrieval)"
+msgstr "مفعّل (المشاركة في الاسترجاع)"
+
+#: templates/legal_library/document_form.html:50
+msgid "Description (English)"
+msgstr "الوصف (الإنجليزية)"
+
+#: templates/legal_library/document_form.html:56
+msgid "Description (Arabic)"
+msgstr "الوصف (العربية)"
+
+#: templates/legal_library/document_form.html:73
+msgid "Or Upload File (PDF/TXT)"
+msgstr "أو ارفع ملفاً (PDF/TXT)"
+
+#: templates/legal_library/document_form.html:93
+msgid "Version History"
+msgstr "سجل الإصدارات"
+
+#: templates/legal_library/document_form.html:100
+msgid "Change Reason"
+msgstr "تغيير كلمة المرور"
+
+#: templates/legal_library/document_form.html:101
+msgid "Created By"
+msgstr "تاريخ الإنشاء"
+
+#: templates/legal_library/document_list.html:18
+msgid "Search..."
+msgstr "بحث"
+
+#: templates/legal_library/document_list.html:32
+#: templates/legal_library/helpful_link_manage.html:19
+msgid "Title"
+msgstr "عنوان الرابط"
+
+#: templates/legal_library/document_list.html:48
+msgid "Enabled"
+msgstr "مفعّل"
+
+#: templates/legal_library/document_list.html:50
+msgid "Disabled"
+msgstr "معطّل"
+
+#: templates/legal_library/document_list.html:65
+msgid "No documents found."
+msgstr "لم يتم العثور على قضايا."
+
+#: templates/legal_library/helpful_link_form.html:4
+msgid "Edit Link"
+msgstr "تعديل الرابط"
+
+#: templates/legal_library/helpful_link_form.html:4
+#: templates/legal_library/helpful_link_manage.html:10
+msgid "Add Link"
+msgstr "إضافة رابط"
+
+#: templates/legal_library/helpful_link_form.html:11
+msgid "Edit Helpful Link"
+msgstr "روابط مفيدة"
+
+#: templates/legal_library/helpful_link_form.html:11
+msgid "Add Helpful Link"
+msgstr "روابط مفيدة"
+
+#: templates/legal_library/helpful_link_manage.html:4
+#: templates/legal_library/helpful_link_manage.html:8
+msgid "Manage Helpful Links"
+msgstr "روابط مفيدة"
+
+#: templates/legal_library/helpful_link_manage.html:21
+msgid "URL"
+msgstr "الرابط"
+
+#: templates/legal_library/helpful_link_manage.html:43
+msgid "Are you sure?"
+msgstr "هل أنت متأكد؟"
+
+#: templates/legal_library/helpful_link_manage.html:50
+msgid "No helpful links."
+msgstr "لا توجد روابط مفيدة."
+
+#: templates/legal_library/helpful_links.html:8
+msgid "Links to important and useful websites in the Kingdom of Saudi Arabia"
+msgstr "روابط لمواقع مهمة ومفيدة في المملكة العربية السعودية"
+
+#: templates/legal_library/helpful_links.html:31
+msgid "No helpful links available at this time."
+msgstr "لا تتوفر روابط مفيدة في الوقت الحالي."
+
+#: legal_library/models.py
+msgid "Health and Regulatory Authorities"
+msgstr "الجهات الصحية والتنظيمية"
+
+#: legal_library/models.py
+msgid "Health Justice and Medical Liability"
+msgstr "العدالة الصحية والمسؤولية الطبية"
+
+#: legal_library/models.py
+msgid "Arbitration and Dispute Resolution"
+msgstr "التحكيم وتسوية النزاعات"
+
+#: legal_library/models.py
+msgid "Patient Rights and Service Quality"
+msgstr "حقوق المرضى وجودة الخدمات"
+
+#: legal_library/models.py
+msgid "Digital Transformation and Governance"
+msgstr "التحول الرقمي والحوكمة"
+
+#: legal_library/models.py
+msgid "Arabic version URL if available"
+msgstr "رابط النسخة العربية إن وجد"
+
+#: templates/messaging/inbox.html:21
+msgid "No messages yet"
+msgstr "لا توجد رسائل بعد"
+
+#: templates/messaging/inbox.html:39
+msgid "No messages yet. Messages will appear here when you submit a case."
+msgstr "لا توجد رسائل بعد. ستظهر الرسائل هنا عند تقديم قضية."
+
+#: templates/messaging/message_list.html:25
+msgid "You"
+msgstr "أنت"
+
+#: templates/messaging/message_list.html:35
+msgid "Attachments"
+msgstr "المرفقات"
+
+#: templates/messaging/message_list.html:46
+msgid "No messages yet."
+msgstr "لا توجد رسائل بعد"
+
+#: templates/messaging/notifications.html:11
+msgid "Mark All Read"
+msgstr "تحديد الكل كمقروء"
+
+#: templates/messaging/notifications.html:32
+msgid "No notifications."
+msgstr "لا توجد إشعارات"
+
+#: templates/messaging/send_message.html:4
+#: templates/messaging/send_message.html:11
+msgid "Send Message"
+msgstr "إرسال رسالة"
+
+#: templates/messaging/send_message.html:22
+msgid "Send"
+msgstr "إرسال"
+
+#~ msgid "Recommendation Created"
+#~ msgstr "تم إنشاء التوصية"
+
+#~ msgid "Admin Action"
+#~ msgstr "إجراء المدير"
+
+#~ msgid "Password confirmation"
+#~ msgstr "تأكيد كلمة المرور"
+
+#~ msgid "New"
+#~ msgstr "جديدة"
+
+#~ msgid "Closed"
+#~ msgstr "مغلقة"
+
+#~ msgid "Incident Location"
+#~ msgstr "موقع الحادثة"
+
+#~ msgid "View"
+#~ msgstr "عرض"
+
+#~ msgid "Edit"
+#~ msgstr "تعديل"
+
+#~ msgid "Delete"
+#~ msgstr "حذف"
+
+#~ msgid "Close"
+#~ msgstr "إغلاق"
+
+#~ msgid "Confirm"
+#~ msgstr "تأكيد"
+
+#~ msgid "Yes"
+#~ msgstr "نعم"
+
+#~ msgid "No"
+#~ msgstr "لا"
+
+#~ msgid "Documents"
+#~ msgstr "المستندات"
+
+#~ msgid "Download"
+#~ msgstr "تحميل"
+
+#~ msgid "Pending Cases"
+#~ msgstr "القضايا المعلقة"
+
+#~ msgid "Active Cases"
+#~ msgstr "القضايا النشطة"
+
+#~ msgid "Sort"
+#~ msgstr "ترتيب"
+
+#~ msgid "Step"
+#~ msgstr "خطوة"
+
+#~ msgid "of"
+#~ msgstr "من"
+
+#~ msgid "Claimant Information"
+#~ msgstr "معلومات المدعي"
+
+#~ msgid "Incident Details"
+#~ msgstr "تفاصيل الحادثة"
+
+#~ msgid "Phone Number"
+#~ msgstr "رقم الهاتف"
+
+#~ msgid "Region"
+#~ msgstr "المنطقة"
+
+#~ msgid "Please describe the medical incident"
+#~ msgstr "يرجى وصف الحادثة الطبية"
+
+#~ msgid "What outcome are you seeking?"
+#~ msgstr "ما النتيجة التي تسعى إليها؟"
+
+#~ msgid "Prescription Documents"
+#~ msgstr "وثائق الوصفات الطبية"
+
+#~ msgid "Other Evidence"
+#~ msgstr "أدلة أخرى"
+
+#~ msgid "Unread"
+#~ msgstr "غير مقروء"
+
+#~ msgid "Read"
+#~ msgstr "مقروء"
+
+#~ msgid "Reply"
+#~ msgstr "رد"
+
+#~ msgid "Type your message..."
+#~ msgstr "اكتب رسالتك..."
+
+#~ msgid "Last Login"
+#~ msgstr "آخر تسجيل دخول"
+
+#~ msgid "Arbitrator assigned successfully!"
+#~ msgstr "تم تعيين المحكم بنجاح!"
+
+#~ msgid "Select Status"
+#~ msgstr "اختر الحالة"
+
+#~ msgid "Status changed successfully!"
+#~ msgstr "تم تغيير الحالة بنجاح!"
+
+#~ msgid "Account Settings"
+#~ msgstr "إعدادات الحساب"
+
+#~ msgid "Update Profile"
+#~ msgstr "تحديث الملف الشخصي"
+
+#~ msgid "Current Password"
+#~ msgstr "كلمة المرور الحالية"
+
+#~ msgid "New Password"
+#~ msgstr "كلمة المرور الجديدة"
+
+#~ msgid "Password changed successfully!"
+#~ msgstr "تم تغيير كلمة المرور بنجاح!"
+
+#~ msgid "Privacy Settings"
+#~ msgstr "إعدادات الخصوصية"
+
+#~ msgid "Export My Data"
+#~ msgstr "تصدير بياناتي"
+
+#~ msgid "Consent saved successfully!"
+#~ msgstr "تم حفظ الموافقة بنجاح!"
+
+#~ msgid "SUS Survey"
+#~ msgstr "استبيان قياس قابلية الاستخدام"
+
+#~ msgid "Please rate the following statements"
+#~ msgstr "يرجى تقييم العبارات التالية"
+
+#~ msgid "Thank you for your feedback!"
+#~ msgstr "شكراً لملاحظاتك!"
+
+#~ msgid "Language"
+#~ msgstr "اللغة"
+
+#~ msgid "Preferred Language"
+#~ msgstr "اللغة المفضلة"
+
+#~ msgid "Error"
+#~ msgstr "خطأ"
+
+#~ msgid "Success"
+#~ msgstr "نجاح"
+
+#~ msgid "Info"
+#~ msgstr "معلومة"
+
+#~ msgid "Loading..."
+#~ msgstr "جاري التحميل..."
+
+#~ msgid "Please wait..."
+#~ msgstr "يرجى الانتظار..."
+
+#~ msgid "No data available"
+#~ msgstr "لا تتوفر بيانات"
+
+#~ msgid "Access denied"
+#~ msgstr "الوصول مرفوض"
+
+#~ msgid "An error occurred"
+#~ msgstr "حدث خطأ"
+
+#~ msgid "Please try again"
+#~ msgstr "يرجى المحاولة مرة أخرى"
+
+#~ msgid "Invalid email format"
+#~ msgstr "صيغة بريد إلكتروني غير صالحة"
+
+#~ msgid "Password is too short"
+#~ msgstr "كلمة المرور قصيرة جداً"
+
+#~ msgid "Passwords do not match"
+#~ msgstr "كلمات المرور غير متطابقة"
+
+#~ msgid "Saudi FDA"
+#~ msgstr "الهيئة العامة للغذاء والدواء"
+
+#~ msgid "Timeline"
+#~ msgstr "الجدول الزمني"
+
+#~ msgid "State"
+#~ msgstr "الحالة"
+
+#~ msgid "Changed by"
+#~ msgstr "تم التغيير بواسطة"
+
+#~ msgid "Comment"
+#~ msgstr "تعليق"
+
+#~ msgid "AI Advisory Note"
+#~ msgstr "ملاحظة استشارية من الذكاء الاصطناعي"
+
+#~ msgid "This analysis is advisory only and does not constitute legal advice."
+#~ msgstr "هذا التحليل استشاري فقط ولا يشكل استشارة قانونية."
+
+#~ msgid "The final decision rests with the human arbitrator."
+#~ msgstr "القرار النهائي يعود للمحكم البشري."
+
+#~ msgid "Your data will be retained for"
+#~ msgstr "سيتم الاحتفاظ ببياناتك لمدة"
+
+#~ msgid "years as per Saudi regulations."
+#~ msgstr "سنوات وفقاً للأنظمة السعودية."
+
+#~ msgid "Account created successfully! Please login."
+#~ msgstr "تم إنشاء الحساب بنجاح! يرجى تسجيل الدخول."
+
+#~ msgid "Invalid credentials"
+#~ msgstr "بيانات اعتماد غير صالحة"
+
+#~ msgid "Your session has expired"
+#~ msgstr "انتهت صلاحية جلستك"
+
+#~ msgid "Please login to continue"
+#~ msgstr "يرجى تسجيل الدخول للمتابعة"
+
+#~ msgid "Invalid file type"
+#~ msgstr "نوع ملف غير صالح"
+
+#~ msgid "Allowed file types"
+#~ msgstr "أنواع الملفات المسموحة"
+
+#~ msgid "Maximum file size"
+#~ msgstr "الحد الأقصى لحجم الملف"
+
+#~ msgid "MB"
+#~ msgstr "ميجابايت"
+
+#~ msgid "Inbox"
+#~ msgstr "صندوق الوارد"
+
+#~ msgid "Sent"
+#~ msgstr "المرسلة"
+
+#~ msgid "From"
+#~ msgstr "من"
+
+#~ msgid "To"
+#~ msgstr "إلى"
+
+#~ msgid "Time"
+#~ msgstr "الوقت"
+
+#~ msgid "Response Time"
+#~ msgstr "وقت الاستجابة"
+
+#~ msgid "User Satisfaction"
+#~ msgstr "رضا المستخدم"
+
+#~ msgid "Case Resolution Rate"
+#~ msgstr "معدل حل القضايا"
+
+#~ msgid "Average Time to Resolution"
+#~ msgstr "متوسط وقت الحل"
+
+#~ msgid "days"
+#~ msgstr "أيام"
+
+#~ msgid "hours"
+#~ msgstr "ساعات"
+
+#~ msgid "minutes"
+#~ msgstr "دقائق"
+
+#~ msgid "AI Model"
+#~ msgstr "نموذج الذكاء الاصطناعي"
+
+#~ msgid "Link URL"
+#~ msgstr "رابط URL"
+
+#~ msgid "Link added successfully"
+#~ msgstr "تم إضافة الرابط بنجاح"
+
+#~ msgid "Document Title"
+#~ msgstr "عنوان المستند"
+
+#~ msgid "Document Content"
+#~ msgstr "محتوى المستند"
+
+#~ msgid "Showing"
+#~ msgstr "عرض"
+
+#~ msgid "to"
+#~ msgstr "إلى"
+
+#~ msgid "entries"
+#~ msgstr "مدخلات"
+
+#~ msgid "First"
+#~ msgstr "الأول"
+
+#~ msgid "Last"
+#~ msgstr "الأخير"
+
+#~ msgid "Export"
+#~ msgstr "تصدير"
+
+#~ msgid "Print"
+#~ msgstr "طباعة"
+
+#~ msgid "Copy"
+#~ msgstr "نسخ"
+
+#~ msgid "Refresh"
+#~ msgstr "تحديث"
+
+#~ msgid "All rights reserved"
+#~ msgstr "جميع الحقوق محفوظة"
+
+#~ msgid "Help"
+#~ msgstr "مساعدة"
+
+#~ msgid "Support"
+#~ msgstr "الدعم"
+
+#~ msgid "FAQ"
+#~ msgstr "الأسئلة الشائعة"
+
+#~ msgid "About"
+#~ msgstr "حول"
+
+#~ msgid "Developed by"
+#~ msgstr "تم التطوير بواسطة"
+
+#~ msgid "Jeddah"
+#~ msgstr "جدة"
+
+#~ msgid "Mecca"
+#~ msgstr "مكة المكرمة"
+
+#~ msgid "Medina"
+#~ msgstr "المدينة المنورة"
+
+#~ msgid "Eastern Province"
+#~ msgstr "المنطقة الشرقية"
+
+#~ msgid "Select a region"
+#~ msgstr "اختر منطقة"
+
+#~ msgid "Appeal"
+#~ msgstr "استئناف"
+
+#~ msgid "Case Reference"
+#~ msgstr "مرجع القضية"
+
+#~ msgid "Filing Date"
+#~ msgstr "تاريخ التقديم"
+
+#~ msgid "Priority"
+#~ msgstr "الأولوية"
+
+#~ msgid "High"
+#~ msgstr "عالية"
+
+#~ msgid "Medium"
+#~ msgstr "متوسطة"
+
+#~ msgid "Urgent"
+#~ msgstr "عاجل"
+
+#~ msgid "Normal"
+#~ msgstr "عادي"
+
+#~ msgid "Account Information"
+#~ msgstr "معلومات الحساب"
+
+#~ msgid "Member Since"
+#~ msgstr "عضو منذ"
+
+#~ msgid "Last Activity"
+#~ msgstr "آخر نشاط"
+
+#~ msgid "Total Submitted Cases"
+#~ msgstr "إجمالي القضايا المقدمة"
+
+#~ msgid "Resolved Cases"
+#~ msgstr "القضايا المحلولة"
+
+#~ msgid "Pending Review"
+#~ msgstr "في انتظار المراجعة"

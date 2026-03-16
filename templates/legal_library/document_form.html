@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% if is_create %}{% trans "Add Document" %}{% else %}{% trans "Edit Document" %}{% endif %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4>{% if is_create %}{% trans "Add Legal Document" %}{% else %}{% trans "Edit Legal Document" %}{% endif %}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Title (English)" %}</label>
+                                {{ form.title }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Title (Arabic)" %}</label>
+                                {{ form.title_ar }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Category" %}</label>
+                                {{ form.category }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3 form-check mt-4">
+                                {{ form.is_enabled }}
+                                <label class="form-check-label">{% trans "Enabled (participate in retrieval)" %}</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Description (English)" %}</label>
+                                {{ form.description }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">{% trans "Description (Arabic)" %}</label>
+                                {{ form.description_ar }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Content (English)" %}</label>
+                        {{ form.content }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Content (Arabic)" %}</label>
+                        {{ form.content_ar }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Or Upload File (PDF/TXT)" %}</label>
+                        {{ form.file }}
+                    </div>
+                    
+                    {% if not is_create %}
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Reason for Change" %}</label>
+                        <textarea name="change_reason" class="form-control" rows="2"></textarea>
+                    </div>
+                    {% endif %}
+                    
+                    <button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
+                    <a href="{% url 'legal_document_list' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+                </form>
+            </div>
+        </div>
+        
+        {% if versions %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>{% trans "Version History" %}</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Version" %}</th>
+                            <th>{% trans "Change Reason" %}</th>
+                            <th>{% trans "Created By" %}</th>
+                            <th>{% trans "Date" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for v in versions %}
+                        <tr>
+                            <td>v{{ v.version_number }}</td>
+                            <td>{{ v.change_reason|default:"-" }}</td>
+                            <td>{{ v.created_by }}</td>
+                            <td>{{ v.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

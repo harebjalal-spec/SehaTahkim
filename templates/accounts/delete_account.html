@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete Account" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4><i class="bi bi-exclamation-triangle"></i> {% trans "Request Account Deletion" %}</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <strong>{% trans "Warning:" %}</strong>
+                    {% trans "Deleting your account will remove all your personal data. This action cannot be undone. Your request will be reviewed by an administrator." %}
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-danger">{% trans "Submit Deletion Request" %}</button>
+                    <a href="{% url 'profile' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

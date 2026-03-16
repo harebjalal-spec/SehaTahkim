@@ -1,0 +1,425 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Document Scanner" %} - SehaTahkim{% endblock %}
+
+{% block extra_css %}
+<style>
+.scanner-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.video-container {
+    position: relative;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+#camera-video {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+}
+.camera-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+.scanned-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+.scanned-image-card {
+    position: relative;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.scanned-image-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+.scanned-image-actions {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px;
+    background: #f8f9fa;
+}
+.scanned-image-actions button {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+.ocr-result {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-family: monospace;
+}
+.feature-unavailable {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+#canvas-hidden {
+    display: none;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="scanner-container">
+    <div class="card shadow">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">
+                <i class="bi bi-camera"></i> {% trans "Document Scanner" %}
+            </h4>
+            {% if case %}
+            <span class="badge bg-primary">{% trans "Case" %}: {{ case.case_number }}</span>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            {% if not is_google_user %}
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle"></i>
+                {% trans "Document scanning is only available for users logged in with Google. Please log in with your Google account to use this feature." %}
+            </div>
+            <a href="{% url 'case_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> {% trans "Back to Cases" %}
+            </a>
+            {% else %}
+            
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                {% trans "Use your device camera to scan documents. The system will automatically enhance the image for better readability." %}
+                {% if not ocr_available %}
+                <br><small class="text-muted">{% trans "Note: OCR text extraction is currently unavailable." %}</small>
+                {% endif %}
+            </div>
+
+            <div class="video-container" id="video-container">
+                <video id="camera-video" autoplay playsinline></video>
+            </div>
+
+            <canvas id="canvas-hidden"></canvas>
+
+            <div class="camera-controls">
+                <button type="button" id="btn-start-camera" class="btn btn-primary">
+                    <i class="bi bi-camera-video"></i> {% trans "Start Camera" %}
+                </button>
+                <button type="button" id="btn-capture" class="btn btn-success" disabled>
+                    <i class="bi bi-camera"></i> {% trans "Capture" %}
+                </button>
+                <button type="button" id="btn-switch-camera" class="btn btn-outline-secondary" disabled>
+                    <i class="bi bi-arrow-repeat"></i> {% trans "Switch Camera" %}
+                </button>
+            </div>
+
+            <hr>
+
+            <h5>{% trans "Scanned Images" %} (<span id="image-count">{{ scanned_images|length }}</span>)</h5>
+            
+            <div class="scanned-images" id="scanned-images-container">
+                {% for img in scanned_images %}
+                <div class="scanned-image-card" data-id="{{ img.id }}">
+                    <img src="data:image/jpeg;base64,{{ img.data }}" alt="Scanned">
+                    <div class="scanned-image-actions">
+                        {% if ocr_available %}
+                        <button type="button" class="btn btn-sm btn-outline-primary btn-ocr" data-id="{{ img.id }}">
+                            <i class="bi bi-file-text"></i> OCR
+                        </button>
+                        {% endif %}
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-remove" data-id="{{ img.id }}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-muted" id="no-images-msg">{% trans "No images scanned yet." %}</p>
+                {% endfor %}
+            </div>
+
+            <div id="ocr-results" class="mt-3" style="display: none;">
+                <h6>{% trans "Extracted Text" %}</h6>
+                <div class="ocr-result" id="ocr-text"></div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <div>
+                    <button type="button" id="btn-clear-all" class="btn btn-outline-danger" {% if not scanned_images %}disabled{% endif %}>
+                        <i class="bi bi-trash"></i> {% trans "Clear All" %}
+                    </button>
+                </div>
+                <div>
+                    {% if case %}
+                    <a href="{% url 'case_detail' case.case_number %}" class="btn btn-secondary me-2">
+                        <i class="bi bi-arrow-left"></i> {% trans "Cancel" %}
+                    </a>
+                    {% endif %}
+                    <button type="button" id="btn-create-pdf" class="btn btn-primary" {% if not scanned_images %}disabled{% endif %}>
+                        <i class="bi bi-file-pdf"></i> {% trans "Create PDF" %}
+                    </button>
+                </div>
+            </div>
+
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const video = document.getElementById('camera-video');
+    const canvas = document.getElementById('canvas-hidden');
+    const btnStartCamera = document.getElementById('btn-start-camera');
+    const btnCapture = document.getElementById('btn-capture');
+    const btnSwitchCamera = document.getElementById('btn-switch-camera');
+    const btnClearAll = document.getElementById('btn-clear-all');
+    const btnCreatePdf = document.getElementById('btn-create-pdf');
+    const imageCount = document.getElementById('image-count');
+    const scannedContainer = document.getElementById('scanned-images-container');
+    const ocrResults = document.getElementById('ocr-results');
+    const ocrText = document.getElementById('ocr-text');
+    
+    let stream = null;
+    let facingMode = 'environment';
+    let cameras = [];
+    let currentCameraIndex = 0;
+
+    async function startCamera() {
+        try {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            
+            const constraints = {
+                video: {
+                    facingMode: facingMode,
+                    width: { ideal: 1920 },
+                    height: { ideal: 1080 }
+                }
+            };
+            
+            stream = await navigator.mediaDevices.getUserMedia(constraints);
+            video.srcObject = stream;
+            
+            btnStartCamera.disabled = true;
+            btnCapture.disabled = false;
+            
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            cameras = devices.filter(device => device.kind === 'videoinput');
+            if (cameras.length > 1) {
+                btnSwitchCamera.disabled = false;
+            }
+        } catch (err) {
+            console.error('Camera error:', err);
+            alert('{% trans "Could not access camera. Please ensure you have granted camera permissions." %}');
+        }
+    }
+
+    function captureImage() {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0);
+        
+        const imageData = canvas.toDataURL('image/jpeg', 0.9);
+        
+        fetch('{% url "capture_image" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: 'image_data=' + encodeURIComponent(imageData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                addImageToContainer(data.image_id, imageData.split(',')[1]);
+                imageCount.textContent = data.image_count;
+                updateButtons(data.image_count);
+            } else {
+                alert(data.error);
+            }
+        });
+    }
+
+    function addImageToContainer(imageId, imageData) {
+        const noImagesMsg = document.getElementById('no-images-msg');
+        if (noImagesMsg) noImagesMsg.remove();
+        
+        const card = document.createElement('div');
+        card.className = 'scanned-image-card';
+        card.dataset.id = imageId;
+        card.innerHTML = `
+            <img src="data:image/jpeg;base64,${imageData}" alt="Scanned">
+            <div class="scanned-image-actions">
+                {% if ocr_available %}
+                <button type="button" class="btn btn-sm btn-outline-primary btn-ocr" data-id="${imageId}">
+                    <i class="bi bi-file-text"></i> OCR
+                </button>
+                {% endif %}
+                <button type="button" class="btn btn-sm btn-outline-danger btn-remove" data-id="${imageId}">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        `;
+        scannedContainer.appendChild(card);
+    }
+
+    function updateButtons(count) {
+        btnClearAll.disabled = count === 0;
+        btnCreatePdf.disabled = count === 0;
+    }
+
+    if (btnStartCamera) {
+        btnStartCamera.addEventListener('click', startCamera);
+    }
+
+    if (btnCapture) {
+        btnCapture.addEventListener('click', captureImage);
+    }
+
+    if (btnSwitchCamera) {
+        btnSwitchCamera.addEventListener('click', function() {
+            facingMode = facingMode === 'environment' ? 'user' : 'environment';
+            startCamera();
+        });
+    }
+
+    if (btnClearAll) {
+        btnClearAll.addEventListener('click', function() {
+            if (confirm('{% trans "Are you sure you want to clear all scanned images?" %}')) {
+                fetch('{% url "clear_scanned_images" %}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        scannedContainer.innerHTML = '<p class="text-muted" id="no-images-msg">{% trans "No images scanned yet." %}</p>';
+                        imageCount.textContent = '0';
+                        updateButtons(0);
+                        ocrResults.style.display = 'none';
+                    }
+                });
+            }
+        });
+    }
+
+    if (btnCreatePdf) {
+        btnCreatePdf.addEventListener('click', function() {
+            btnCreatePdf.disabled = true;
+            btnCreatePdf.innerHTML = '<span class="spinner-border spinner-border-sm"></span> {% trans "Creating..." %}';
+            
+            {% if case %}
+            const url = '{% url "merge_to_pdf" case.case_number %}';
+            {% else %}
+            const url = '{% url "merge_to_pdf_no_case" %}';
+            {% endif %}
+            
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    if (data.redirect) {
+                        window.location.href = data.redirect;
+                    } else if (data.pdf_data) {
+                        const link = document.createElement('a');
+                        link.href = 'data:application/pdf;base64,' + data.pdf_data;
+                        link.download = data.filename;
+                        link.click();
+                        
+                        scannedContainer.innerHTML = '<p class="text-muted" id="no-images-msg">{% trans "No images scanned yet." %}</p>';
+                        imageCount.textContent = '0';
+                        updateButtons(0);
+                    }
+                } else {
+                    alert(data.error);
+                }
+                btnCreatePdf.disabled = false;
+                btnCreatePdf.innerHTML = '<i class="bi bi-file-pdf"></i> {% trans "Create PDF" %}';
+            });
+        });
+    }
+
+    scannedContainer.addEventListener('click', function(e) {
+        const removeBtn = e.target.closest('.btn-remove');
+        const ocrBtn = e.target.closest('.btn-ocr');
+        
+        if (removeBtn) {
+            const imageId = removeBtn.dataset.id;
+            fetch('{% url "remove_scanned_image" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: 'image_id=' + imageId
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const card = document.querySelector(`.scanned-image-card[data-id="${imageId}"]`);
+                    if (card) card.remove();
+                    imageCount.textContent = data.image_count;
+                    updateButtons(data.image_count);
+                    
+                    if (data.image_count === 0) {
+                        scannedContainer.innerHTML = '<p class="text-muted" id="no-images-msg">{% trans "No images scanned yet." %}</p>';
+                    }
+                }
+            });
+        }
+        
+        if (ocrBtn) {
+            const imageId = ocrBtn.dataset.id;
+            ocrBtn.disabled = true;
+            ocrBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+            
+            fetch('{% url "perform_ocr" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: 'image_id=' + imageId
+            })
+            .then(response => response.json())
+            .then(data => {
+                ocrBtn.disabled = false;
+                ocrBtn.innerHTML = '<i class="bi bi-file-text"></i> OCR';
+                
+                if (data.success) {
+                    ocrText.textContent = data.text;
+                    ocrResults.style.display = 'block';
+                } else {
+                    alert(data.error);
+                }
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

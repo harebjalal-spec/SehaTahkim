@@ -1,0 +1,151 @@
+{% load i18n %}
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="contactModalLabel">
+          <i class="bi bi-headset me-2"></i>{% trans "Contact Us" %}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted mb-3">{% trans "Submit your issue or inquiry and our support team will get back to you." %}</p>
+        <div id="contactSuccessAlert" class="alert alert-success d-none" role="alert">
+          <i class="bi bi-check-circle me-2"></i><span id="contactSuccessMsg"></span>
+        </div>
+        <div id="contactErrorAlert" class="alert alert-danger d-none" role="alert">
+          <i class="bi bi-exclamation-triangle me-2"></i><span id="contactErrorMsg"></span>
+        </div>
+        <form id="contactForm" novalidate>
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="contact_name" class="form-label">{% trans "Full Name" %} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="contact_name" name="name" required>
+              <div class="invalid-feedback" id="err_name"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="contact_case" class="form-label">{% trans "Case Number / Case ID" %}</label>
+              <input type="text" class="form-control" id="contact_case" name="case_reference" placeholder="{% trans 'e.g. ST-2026-A1B2C3D4' %}">
+              <div class="invalid-feedback" id="err_case_reference"></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="contact_phone" class="form-label">{% trans "Phone Number" %} <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control" id="contact_phone" name="phone" dir="ltr" placeholder="+966XXXXXXXXX" required>
+              <div class="invalid-feedback" id="err_phone"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="contact_email" class="form-label">{% trans "Email Address" %}</label>
+              <input type="email" class="form-control" id="contact_email" name="email" dir="ltr" value="{{ user.email|default:'' }}">
+              <div class="invalid-feedback" id="err_email"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="contact_preferred" class="form-label">{% trans "Preferred Contact Method" %}</label>
+            <select class="form-select" id="contact_preferred" name="preferred_contact">
+              <option value="">---</option>
+              <option value="phone">{% trans "Phone" %}</option>
+              <option value="email">{% trans "Email" %}</option>
+              <option value="whatsapp">{% trans "WhatsApp" %}</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="contact_message" class="form-label">{% trans "Message" %} <span class="text-danger">*</span></label>
+            <textarea class="form-control" id="contact_message" name="message" rows="4" required
+                      placeholder="{% trans 'Describe your issue or inquiry...' %}"></textarea>
+            <div class="invalid-feedback" id="err_message"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Close" %}</button>
+        <button type="button" class="btn btn-primary" id="contactSubmitBtn" onclick="submitContactForm()">
+          <span id="contactBtnText"><i class="bi bi-send me-1"></i>{% trans "Submit" %}</span>
+          <span id="contactBtnSpinner" class="d-none"><span class="spinner-border spinner-border-sm me-1"></span>{% trans "Sending..." %}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function submitContactForm() {
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('contactSubmitBtn');
+    const btnText = document.getElementById('contactBtnText');
+    const btnSpinner = document.getElementById('contactBtnSpinner');
+    const successAlert = document.getElementById('contactSuccessAlert');
+    const errorAlert = document.getElementById('contactErrorAlert');
+
+    form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    successAlert.classList.add('d-none');
+    errorAlert.classList.add('d-none');
+
+    const name = form.querySelector('[name="name"]').value.trim();
+    const phone = form.querySelector('[name="phone"]').value.trim();
+    const message = form.querySelector('[name="message"]').value.trim();
+    let hasError = false;
+
+    if (!name) { showFieldError('name', '{% trans "This field is required." %}'); hasError = true; }
+    if (!phone) { showFieldError('phone', '{% trans "This field is required." %}'); hasError = true; }
+    if (!message) { showFieldError('message', '{% trans "This field is required." %}'); hasError = true; }
+    if (hasError) return;
+
+    btn.disabled = true;
+    btnText.classList.add('d-none');
+    btnSpinner.classList.remove('d-none');
+
+    const formData = new FormData(form);
+    fetch('{% url "contact_submit" %}', {
+        method: 'POST',
+        body: formData,
+    })
+    .then(resp => resp.json().then(data => ({status: resp.status, data})))
+    .then(({status, data}) => {
+        if (data.success) {
+            successAlert.classList.remove('d-none');
+            document.getElementById('contactSuccessMsg').textContent = data.message;
+            form.reset();
+            setTimeout(() => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('contactModal'));
+                if (modal) modal.hide();
+            }, 3000);
+        } else {
+            if (data.errors) {
+                for (const [field, msgs] of Object.entries(data.errors)) {
+                    showFieldError(field, msgs.join(' '));
+                }
+            }
+            errorAlert.classList.remove('d-none');
+            document.getElementById('contactErrorMsg').textContent = '{% trans "Please correct the errors below." %}';
+        }
+    })
+    .catch(() => {
+        errorAlert.classList.remove('d-none');
+        document.getElementById('contactErrorMsg').textContent = '{% trans "An error occurred. Please try again later." %}';
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btnText.classList.remove('d-none');
+        btnSpinner.classList.add('d-none');
+    });
+}
+
+function showFieldError(fieldName, msg) {
+    const input = document.querySelector('#contactForm [name="' + fieldName + '"]');
+    if (input) {
+        input.classList.add('is-invalid');
+        const errDiv = document.getElementById('err_' + fieldName);
+        if (errDiv) errDiv.textContent = msg;
+    }
+}
+
+document.getElementById('contactModal')?.addEventListener('hidden.bs.modal', function() {
+    document.getElementById('contactForm').reset();
+    document.querySelectorAll('#contactForm .is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    document.getElementById('contactSuccessAlert').classList.add('d-none');
+    document.getElementById('contactErrorAlert').classList.add('d-none');
+});
+</script>

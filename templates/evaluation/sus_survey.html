@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "System Usability Survey" %} - SehaTahkim{% endblock %}
+
+{% block extra_css %}
+<style>
+    .survey-hero {
+        background: linear-gradient(135deg, #0d8f6f 0%, #1a365d 100%);
+        color: #fff;
+        padding: 2.5rem 0;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    .survey-hero img {
+        height: 70px;
+        margin-bottom: 1rem;
+    }
+    .survey-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    .survey-hero p {
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 1rem;
+    }
+    .survey-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+    .survey-card .card-header {
+        background: #f8fafb;
+        border-bottom: 2px solid #e9ecef;
+        padding: 1rem 1.5rem;
+    }
+    .survey-card .card-body {
+        padding: 1.5rem;
+    }
+    .question-block {
+        padding: 1.25rem;
+        border-radius: 10px;
+        background: #f8fafb;
+        margin-bottom: 1rem;
+        border: 1px solid #e9ecef;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .question-block:hover {
+        border-color: #0d8f6f;
+        box-shadow: 0 2px 8px rgba(13, 143, 111, 0.1);
+    }
+    .question-block.answered {
+        border-color: #0d8f6f;
+        background: #f0fdf8;
+    }
+    .question-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #0d8f6f;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+    .question-text {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #1a365d;
+        line-height: 1.5;
+    }
+    .question-text-ar {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-top: 0.25rem;
+        direction: rtl;
+        text-align: right;
+    }
+    .likert-scale {
+        display: flex;
+        gap: 0;
+        margin-top: 1rem;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #dee2e6;
+    }
+    .likert-option {
+        flex: 1;
+        text-align: center;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .likert-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        margin: 0;
+        z-index: 2;
+    }
+    .likert-option label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px 6px;
+        cursor: pointer;
+        font-size: 0.75rem;
+        color: #495057;
+        background: #fff;
+        transition: all 0.2s;
+        border-right: 1px solid #dee2e6;
+        min-height: 70px;
+        justify-content: center;
+    }
+    .likert-option:last-child label {
+        border-right: none;
+    }
+    .likert-option label .likert-num {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #adb5bd;
+        transition: color 0.2s;
+    }
+    .likert-option input[type="radio"]:checked + label {
+        background: #0d8f6f;
+        color: #fff;
+    }
+    .likert-option input[type="radio"]:checked + label .likert-num {
+        color: #fff;
+    }
+    .likert-option:hover label {
+        background: #e8f5f0;
+    }
+    .likert-option input[type="radio"]:checked:hover + label {
+        background: #0b7d62;
+    }
+    .scale-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 6px;
+        padding: 0 4px;
+    }
+    .scale-labels span {
+        font-size: 0.7rem;
+        color: #6c757d;
+    }
+    .progress-bar-survey {
+        height: 6px;
+        border-radius: 3px;
+        background: #e9ecef;
+        margin-bottom: 1rem;
+        overflow: hidden;
+    }
+    .progress-bar-survey .fill {
+        height: 100%;
+        background: linear-gradient(90deg, #0d8f6f, #28a745);
+        border-radius: 3px;
+        transition: width 0.4s ease;
+    }
+    .progress-text {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-bottom: 0.5rem;
+    }
+    .btn-submit-survey {
+        background: linear-gradient(135deg, #0d8f6f, #0b7d62);
+        border: none;
+        color: #fff;
+        padding: 14px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    .btn-submit-survey:hover {
+        background: linear-gradient(135deg, #0b7d62, #096b53);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(13, 143, 111, 0.3);
+        color: #fff;
+    }
+    .btn-submit-survey:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    .info-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-top: 0.75rem;
+    }
+    @media (max-width: 768px) {
+        .likert-option label {
+            padding: 10px 4px;
+            font-size: 0.65rem;
+            min-height: 60px;
+        }
+        .likert-option label .likert-num {
+            font-size: 0.95rem;
+        }
+        .survey-hero h2 {
+            font-size: 1.4rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="survey-hero">
+    <img src="{% static 'images/logo-main.png' %}" alt="SehaTahkim">
+    <h2>{% trans "System Usability Scale (SUS) Survey" %}</h2>
+    <p>{% trans "Please rate your experience with the SehaTahkim platform. Your honest feedback helps us improve the system." %}</p>
+    <p class="mt-1" dir="rtl" style="opacity: 0.8; font-size: 0.9rem;">يرجى تقييم تجربتك مع منصة صحة تحكيم. ملاحظاتك الصادقة تساعدنا على تحسين النظام.</p>
+    <div class="info-badge">
+        <i class="bi bi-clock"></i> {% trans "Estimated time: 2-3 minutes" %} | الوقت المقدّر: ٢-٣ دقائق
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="progress-text d-flex justify-content-between">
+                <span>{% trans "Progress" %} / التقدم</span>
+                <span id="progressCount">0 / 10</span>
+            </div>
+            <div class="progress-bar-survey">
+                <div class="fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <form method="post" id="susForm">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.name != 'comments' %}
+                <div class="question-block" id="qblock_{{ field.name }}">
+                    <div class="d-flex align-items-start gap-3 mb-2">
+                        <span class="question-number">{{ forloop.counter }}</span>
+                        <div>
+                            <div class="question-text">{{ field.label }}</div>
+                            {% if forloop.counter == 1 %}
+                            <div class="question-text-ar">أعتقد أنني سأحب استخدام هذا النظام بشكل متكرر</div>
+                            {% elif forloop.counter == 2 %}
+                            <div class="question-text-ar">وجدت النظام معقدًا بشكل غير ضروري</div>
+                            {% elif forloop.counter == 3 %}
+                            <div class="question-text-ar">اعتقدت أن النظام كان سهل الاستخدام</div>
+                            {% elif forloop.counter == 4 %}
+                            <div class="question-text-ar">أعتقد أنني سأحتاج إلى دعم شخص فني لاستخدام هذا النظام</div>
+                            {% elif forloop.counter == 5 %}
+                            <div class="question-text-ar">وجدت أن الوظائف المختلفة في هذا النظام متكاملة بشكل جيد</div>
+                            {% elif forloop.counter == 6 %}
+                            <div class="question-text-ar">اعتقدت أن هناك الكثير من عدم الاتساق في هذا النظام</div>
+                            {% elif forloop.counter == 7 %}
+                            <div class="question-text-ar">أتصور أن معظم الناس سيتعلمون استخدام هذا النظام بسرعة كبيرة</div>
+                            {% elif forloop.counter == 8 %}
+                            <div class="question-text-ar">وجدت النظام مرهقًا جدًا في الاستخدام</div>
+                            {% elif forloop.counter == 9 %}
+                            <div class="question-text-ar">شعرت بثقة كبيرة أثناء استخدام النظام</div>
+                            {% elif forloop.counter == 10 %}
+                            <div class="question-text-ar">احتجت لتعلم الكثير من الأشياء قبل أن أتمكن من البدء باستخدام هذا النظام</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="likert-scale">
+                        {% for choice in field.field.choices %}
+                        <div class="likert-option">
+                            <input type="radio" name="{{ field.name }}" value="{{ choice.0 }}" id="{{ field.name }}_{{ choice.0 }}" required>
+                            <label for="{{ field.name }}_{{ choice.0 }}">
+                                <span class="likert-num">{{ choice.0 }}</span>
+                                {{ choice.1 }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="scale-labels">
+                        <span>{% trans "Strongly Disagree" %} | لا أوافق بشدة</span>
+                        <span>{% trans "Strongly Agree" %} | أوافق بشدة</span>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+
+                <div class="survey-card">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-chat-dots me-2"></i>{% trans "Additional Comments" %} | ملاحظات إضافية <span class="text-muted">({% trans "Optional" %} | اختياري)</span></h6>
+                    </div>
+                    <div class="card-body">
+                        {{ form.comments }}
+                    </div>
+                </div>
+
+                <div class="text-center my-4">
+                    <button type="submit" class="btn btn-submit-survey" id="submitBtn">
+                        <i class="bi bi-send me-2"></i>{% trans "Submit Survey" %} | إرسال التقييم
+                    </button>
+                    <p class="text-muted mt-2" style="font-size: 0.8rem;">
+                        <i class="bi bi-shield-check me-1"></i>{% trans "Your response is anonymous and confidential." %} | إجابتك مجهولة وسرية.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const radios = document.querySelectorAll('input[type="radio"]');
+    const total = 10;
+
+    function updateProgress() {
+        const answered = new Set();
+        radios.forEach(function(r) {
+            if (r.checked) answered.add(r.name);
+        });
+        const count = answered.size;
+        document.getElementById('progressCount').textContent = count + ' / ' + total;
+        document.getElementById('progressFill').style.width = (count / total * 100) + '%';
+
+        answered.forEach(function(name) {
+            const block = document.getElementById('qblock_' + name);
+            if (block) block.classList.add('answered');
+        });
+    }
+
+    radios.forEach(function(radio) {
+        radio.addEventListener('change', updateProgress);
+    });
+});
+</script>
+{% endblock %}

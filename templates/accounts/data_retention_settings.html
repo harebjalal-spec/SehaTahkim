@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Data Retention Settings" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2><i class="bi bi-database-gear"></i> {% trans "Data Retention Settings" %}</h2>
+            <p class="text-muted">{% trans "Configure how long closed case data is retained before automatic deletion." %}</p>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Retention Configuration" %}</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="retention_days" class="form-label">{% trans "Data Retention Period (days)" %}</label>
+                            <input type="number" class="form-control" id="retention_days" name="retention_days" 
+                                   value="{{ retention_days }}" min="30" max="3650">
+                            <div class="form-text">{% trans "Closed cases older than this period may be purged." %}</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="auto_purge" name="auto_purge"
+                                       {% if auto_purge_enabled %}checked{% endif %}>
+                                <label class="form-check-label" for="auto_purge">{% trans "Enable Automatic Data Purge" %}</label>
+                            </div>
+                            <div class="form-text">{% trans "When enabled, expired data will be automatically deleted during scheduled maintenance." %}</div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i> {% trans "Save Settings" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            {% if expired_cases %}
+            <div class="card shadow mt-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> {% trans "Expired Cases Pending Purge" %}</h5>
+                </div>
+                <div class="card-body">
+                    <p>{% trans "The following closed cases have exceeded the retention period:" %}</p>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>{% trans "Case Number" %}</th>
+                                <th>{% trans "Closed Date" %}</th>
+                                <th>{% trans "Age (days)" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for case in expired_cases %}
+                            <tr>
+                                <td>{{ case.case_number }}</td>
+                                <td>{{ case.closed_at|date:"Y-m-d" }}</td>
+                                <td>{{ case.closed_at|timesince }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    
+                    <form method="post" action="{% url 'purge_expired_data' %}" 
+                          onsubmit="return confirm('{% trans "Are you sure you want to permanently delete all expired cases? This action cannot be undone." %}');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> {% trans "Purge Expired Data Now" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "PDPL Compliance" %}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="small">{% trans "Saudi Personal Data Protection Law (PDPL) requires organizations to establish clear data retention policies and to delete personal data when it is no longer necessary." %}</p>
+                    <ul class="small">
+                        <li>{% trans "Define retention periods based on legal requirements" %}</li>
+                        <li>{% trans "Document data deletion procedures" %}</li>
+                        <li>{% trans "Maintain audit logs of data purges" %}</li>
+                        <li>{% trans "Honor data subject deletion requests" %}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

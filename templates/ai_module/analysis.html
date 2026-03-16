@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "AI Analysis" %} - {{ case.case_number }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{% trans "AI Analysis" %}: {{ case.case_number }}</h2>
+    <div>
+        {% if can_generate %}
+        <form method="post" action="{% url 'generate_analysis' case.case_number %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-info">
+                <i class="bi bi-robot"></i> {% trans "Generate Analysis" %}
+            </button>
+        </form>
+        {% endif %}
+        <a href="{% url 'case_detail' case.case_number %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> {% trans "Back to Case" %}
+        </a>
+    </div>
+</div>
+
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle"></i>
+    <strong>{% trans "Disclaimer:" %}</strong>
+    {% trans "AI output is informational and procedural guidance only. It is not legal advice. Final decisions remain with the arbitrator." %}
+</div>
+
+{% if latest_analysis %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Dispute Summary" %}</h5>
+            </div>
+            <div class="card-body">
+                <p>{{ latest_analysis.dispute_summary|linebreaks }}</p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Key Facts" %}</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for fact in latest_analysis.key_facts %}
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <span>{{ fact.fact }}</span>
+                        <small class="text-muted">{{ fact.source }}</small>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="list-group-item text-muted">{% trans "No key facts extracted." %}</div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Legal Excerpts" %}</h5>
+            </div>
+            <div class="card-body">
+                {% for excerpt in latest_analysis.legal_excerpts %}
+                <div class="mb-3 p-3 bg-light rounded">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ excerpt.title }}</strong>
+                        <span class="badge bg-secondary">v{{ excerpt.version }} - {{ excerpt.chunk_id }}</span>
+                    </div>
+                    <p class="mb-1 small">{{ excerpt.excerpt }}</p>
+                    <span class="badge bg-info">{% trans "Confidence" %}: {{ excerpt.confidence }}</span>
+                </div>
+                {% empty %}
+                <p class="text-muted">{% trans "No legal excerpts found." %}</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Evidence Checklist" %}</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for item in latest_analysis.evidence_checklist %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ item.item }}
+                    <span class="badge {% if item.status == 'uploaded' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                        {{ item.status }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Clarifying Questions" %}</h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for q in latest_analysis.clarifying_questions %}
+                <li class="list-group-item"><i class="bi bi-question-circle me-2"></i>{{ q }}</li>
+                {% empty %}
+                <li class="list-group-item text-muted">{% trans "No clarifying questions." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>{% trans "Issue Classification" %}</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for issue in latest_analysis.issue_classification %}
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <span>{{ issue.issue }}</span>
+                        <span class="badge bg-secondary">{{ issue.status }}</span>
+                    </div>
+                    <small class="text-muted">{{ issue.category }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>{% trans "Performance" %}</h5>
+            </div>
+            <div class="card-body">
+                <dl>
+                    <dt>{% trans "Retrieval Time" %}</dt>
+                    <dd>{{ latest_analysis.retrieval_time_ms }} ms</dd>
+                    <dt>{% trans "Analysis Time" %}</dt>
+                    <dd>{{ latest_analysis.analysis_time_ms }} ms</dd>
+                    <dt>{% trans "Total Time" %}</dt>
+                    <dd>{{ latest_analysis.total_time_ms }} ms</dd>
+                    <dt>{% trans "Generated" %}</dt>
+                    <dd>{{ latest_analysis.created_at }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    {% trans "No AI analysis has been generated for this case yet." %}
+    {% if can_generate %}
+    {% trans "Click 'Generate Analysis' to create one." %}
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Performance Metrics" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{% trans "Performance Metrics" %}</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4>{% trans "Document Upload" %}</h4>
+                <h2 class="text-primary">{{ stats.upload.avg|floatformat:0 }} ms</h2>
+                <p class="text-muted">{% trans "Average" %} ({{ stats.upload.count }} {% trans "samples" %})</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4>{% trans "Legal Retrieval" %}</h4>
+                <h2 class="text-info">{{ stats.retrieval.avg|floatformat:0 }} ms</h2>
+                <p class="text-muted">{% trans "Average" %} ({{ stats.retrieval.count }} {% trans "samples" %})</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4>{% trans "AI Analysis" %}</h4>
+                <h2 class="text-success">{{ stats.ai_analysis.avg|floatformat:0 }} ms</h2>
+                <p class="text-muted">{% trans "Average" %} ({{ stats.ai_analysis.count }} {% trans "samples" %})</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>{% trans "Recent Metrics" %}</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>{% trans "Type" %}</th>
+                    <th>{% trans "Duration" %}</th>
+                    <th>{% trans "User" %}</th>
+                    <th>{% trans "Date" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for metric in recent_metrics %}
+                <tr>
+                    <td>{{ metric.get_metric_type_display }}</td>
+                    <td>{{ metric.duration_ms }} ms</td>
+                    <td>{{ metric.user|default:"-" }}</td>
+                    <td>{{ metric.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">{% trans "No metrics recorded." %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

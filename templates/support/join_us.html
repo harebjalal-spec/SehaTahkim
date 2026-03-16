@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Join Us" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2><i class="bi bi-people-fill me-2"></i>{% trans "Join Us" %}</h2>
+    <p class="lead text-muted">{% trans "Join our team of qualified professionals and contribute to the advancement of medical arbitration in Saudi Arabia." %}</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center d-flex flex-column">
+                <div class="mb-3">
+                    <i class="bi bi-briefcase-fill text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">{% trans "Licensed Lawyer" %}</h5>
+                <p class="card-text text-muted flex-grow-1">{% trans "Join us as a licensed lawyer to provide legal representation and counsel in medical malpractice cases." %}</p>
+                <a href="{% url 'join_us_apply' role='licensed_lawyer' %}" class="btn btn-primary mt-auto">
+                    <i class="bi bi-arrow-right me-1"></i>{% trans "Apply Now" %}
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center d-flex flex-column">
+                <div class="mb-3">
+                    <i class="bi bi-balance-fill text-success" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">{% trans "Medical Arbitration Lawyer" %}</h5>
+                <p class="card-text text-muted flex-grow-1">{% trans "Join us as a medical arbitration lawyer specializing in resolving medical disputes through arbitration proceedings." %}</p>
+                <a href="{% url 'join_us_apply' role='medical_arbitration_lawyer' %}" class="btn btn-success mt-auto">
+                    <i class="bi bi-arrow-right me-1"></i>{% trans "Apply Now" %}
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center d-flex flex-column">
+                <div class="mb-3">
+                    <i class="bi bi-hospital-fill text-info" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">{% trans "Consulting Doctor" %}</h5>
+                <p class="card-text text-muted flex-grow-1">{% trans "Join us as a consulting doctor who provides expert medical opinions and case assessments." %}</p>
+                <a href="{% url 'join_us_apply' role='consulting_doctor' %}" class="btn btn-info text-white mt-auto">
+                    <i class="bi bi-arrow-right me-1"></i>{% trans "Apply Now" %}
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center d-flex flex-column">
+                <div class="mb-3">
+                    <i class="bi bi-shield-check text-warning" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">{% trans "Licensed Medical Arbitrator Doctor" %}</h5>
+                <p class="card-text text-muted flex-grow-1">{% trans "Join us as a licensed medical arbitrator doctor to preside over and adjudicate medical malpractice disputes." %}</p>
+                <a href="{% url 'join_us_apply' role='licensed_medical_arbitrator_doctor' %}" class="btn btn-warning mt-auto">
+                    <i class="bi bi-arrow-right me-1"></i>{% trans "Apply Now" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

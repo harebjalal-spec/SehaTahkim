@@ -1,0 +1,546 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Saudi Healthcare System" %} - {% trans "SehaTahkim" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .healthcare-hero {
+        background: linear-gradient(135deg, rgba(13, 110, 79, 0.95), rgba(10, 90, 64, 0.95)), url('{% static "images/healthcare/modern_saudi_arabia__f4d7f709.jpg" %}');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+    }
+    .healthcare-hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+    }
+    .healthcare-hero p {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .section-title {
+        color: #0d6e4f;
+        font-size: 2rem;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #0d6e4f;
+    }
+    .timeline-section {
+        background: #f8f9fa;
+        padding: 60px 0;
+    }
+    .timeline-item {
+        position: relative;
+        padding: 20px 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        right: -15px;
+        top: 30px;
+        width: 30px;
+        height: 30px;
+        background: #0d6e4f;
+        border-radius: 50%;
+    }
+    [dir="ltr"] .timeline-item::before {
+        right: auto;
+        left: -15px;
+    }
+    .timeline-year {
+        color: #0d6e4f;
+        font-weight: bold;
+        font-size: 1.3rem;
+    }
+    .stats-section {
+        padding: 60px 0;
+    }
+    .stat-card {
+        background: linear-gradient(135deg, #0d6e4f, #0a5a40);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .stat-label {
+        font-size: 1.1rem;
+    }
+    .hospital-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+        transition: transform 0.3s;
+    }
+    .hospital-card:hover {
+        transform: translateY(-5px);
+    }
+    .hospital-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    .hospital-card .card-body {
+        padding: 20px;
+    }
+    .hospital-card h5 {
+        color: #0d6e4f;
+        margin-bottom: 10px;
+    }
+    .law-card {
+        background: white;
+        border-right: 4px solid #0d6e4f;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: 0 10px 10px 0;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    }
+    [dir="ltr"] .law-card {
+        border-right: none;
+        border-left: 4px solid #0d6e4f;
+        border-radius: 10px 0 0 10px;
+    }
+    .law-card h5 {
+        color: #0d6e4f;
+        margin-bottom: 15px;
+    }
+    .achievement-section {
+        background: linear-gradient(135deg, #0d6e4f, #0a5a40);
+        color: white;
+        padding: 60px 0;
+    }
+    .achievement-item {
+        text-align: center;
+        padding: 30px;
+    }
+    .achievement-item i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+    .comparison-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+    .comparison-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .comparison-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+    .comparison-card .label {
+        background: #0d6e4f;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .vision-2030 {
+        padding: 60px 0;
+    }
+    .vision-card {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .back-btn {
+        position: fixed;
+        bottom: 100px;
+        left: 30px;
+        background: #0d6e4f;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 1000;
+        transition: all 0.3s;
+    }
+    .back-btn:hover {
+        background: #0a5a40;
+        color: white;
+        transform: scale(1.1);
+    }
+    [dir="rtl"] .back-btn {
+        left: auto;
+        right: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<a href="{% url 'home' %}" class="back-btn" title="{% trans 'Back to Home' %}">
+    <i class="bi bi-arrow-left"></i>
+</a>
+
+<section class="healthcare-hero">
+    <div class="container">
+        <h1><i class="bi bi-hospital me-3"></i>{% trans "Saudi Healthcare System" %}</h1>
+        <p>{% trans "A journey of excellence and innovation in healthcare spanning decades, from humble beginnings to becoming a global leader in medical services and technology." %}</p>
+    </div>
+</section>
+
+<section class="timeline-section">
+    <div class="container">
+        <h2 class="section-title text-center"><i class="bi bi-clock-history me-2"></i>{% trans "History of Healthcare in Saudi Arabia" %}</h2>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="timeline-item">
+                    <span class="timeline-year">1926</span>
+                    <h5>{% trans "Foundation of Public Health" %}</h5>
+                    <p>{% trans "Establishment of the Directorate of Public Health, marking the first organized healthcare effort in the Kingdom under King Abdulaziz Al Saud." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="timeline-item">
+                    <span class="timeline-year">1950</span>
+                    <h5>{% trans "Ministry of Health Establishment" %}</h5>
+                    <p>{% trans "Creation of the Ministry of Health to oversee and develop healthcare services across the Kingdom, establishing a unified healthcare governance structure." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="timeline-item">
+                    <span class="timeline-year">1970</span>
+                    <h5>{% trans "Healthcare Expansion Era" %}</h5>
+                    <p>{% trans "Major investment in healthcare infrastructure with construction of hospitals and medical centers throughout the Kingdom, bringing healthcare to all regions." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="timeline-item">
+                    <span class="timeline-year">1983</span>
+                    <h5>{% trans "King Faisal Specialist Hospital" %}</h5>
+                    <p>{% trans "Establishment of King Faisal Specialist Hospital and Research Centre in Riyadh, becoming a beacon of medical excellence and research in the Middle East." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="timeline-item">
+                    <span class="timeline-year">2005</span>
+                    <h5>{% trans "Cooperative Health Insurance" %}</h5>
+                    <p>{% trans "Implementation of the Cooperative Health Insurance Law, ensuring healthcare coverage for private sector employees and their dependents." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="timeline-item">
+                    <span class="timeline-year">2016</span>
+                    <h5>{% trans "Vision 2030 Healthcare Transformation" %}</h5>
+                    <p>{% trans "Launch of the National Transformation Program with ambitious healthcare goals including privatization, digital health, and world-class medical cities." %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <h2 class="section-title text-center"><i class="bi bi-graph-up me-2"></i>{% trans "Healthcare Statistics" %}</h2>
+        
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">{% trans "Hospitals" %}</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">80,000+</div>
+                    <div class="stat-label">{% trans "Hospital Beds" %}</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">100,000+</div>
+                    <div class="stat-label">{% trans "Medical Staff" %}</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">35M+</div>
+                    <div class="stat-label">{% trans "Population Served" %}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="comparison-section">
+    <div class="container">
+        <h2 class="section-title text-center"><i class="bi bi-arrow-left-right me-2"></i>{% trans "Healthcare: Past and Present" %}</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="comparison-card">
+                    <img src="{% static 'images/healthcare/doctor_nurse_medical_48becb27.jpg' %}" alt="{% trans 'Traditional Healthcare' %}">
+                    <div class="label">{% trans "Traditional Medical Care" %}</div>
+                    <div class="p-3">
+                        <p>{% trans "In the early days, healthcare was basic with limited facilities, equipment, and trained medical personnel. Most treatments were traditional remedies passed down through generations." %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="comparison-card">
+                    <img src="{% static 'images/healthcare/medical_technology_h_e96b2dbd.jpg' %}" alt="{% trans 'Modern Healthcare' %}">
+                    <div class="label">{% trans "Modern Medical Excellence" %}</div>
+                    <div class="p-3">
+                        <p>{% trans "Today, Saudi Arabia boasts world-class medical facilities equipped with cutting-edge technology, robotics surgery, AI diagnostics, and internationally trained specialists." %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title text-center"><i class="bi bi-building me-2"></i>{% trans "Major Hospitals in Saudi Arabia" %}</h2>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="hospital-card">
+                    <img src="{% static 'images/healthcare/modern_saudi_arabia__4af41293.jpg' %}" alt="{% trans 'King Faisal Specialist Hospital' %}">
+                    <div class="card-body">
+                        <h5>{% trans "King Faisal Specialist Hospital" %}</h5>
+                        <p>{% trans "A leading tertiary care hospital and research center, known for organ transplantation, oncology, and advanced medical research." %}</p>
+                        <small class="text-muted"><i class="bi bi-geo-alt"></i> {% trans "Riyadh & Jeddah" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="hospital-card">
+                    <img src="{% static 'images/healthcare/modern_saudi_arabia__e9c0dbc1.jpg' %}" alt="{% trans 'King Abdullah Medical City' %}">
+                    <div class="card-body">
+                        <h5>{% trans "King Abdullah Medical City" %}</h5>
+                        <p>{% trans "State-of-the-art medical city in Makkah providing comprehensive healthcare services to pilgrims and residents alike." %}</p>
+                        <small class="text-muted"><i class="bi bi-geo-alt"></i> {% trans "Makkah" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="hospital-card">
+                    <img src="{% static 'images/healthcare/doctor_nurse_medical_5d571ddf.jpg' %}" alt="{% trans 'King Abdulaziz Medical City' %}">
+                    <div class="card-body">
+                        <h5>{% trans "King Abdulaziz Medical City" %}</h5>
+                        <p>{% trans "One of the largest medical cities in the Middle East, operated by the National Guard Health Affairs, offering comprehensive specialized care." %}</p>
+                        <small class="text-muted"><i class="bi bi-geo-alt"></i> {% trans "Riyadh, Jeddah, Al Ahsa" %}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="hospital-card">
+                    <img src="{% static 'images/healthcare/medical_technology_h_472be683.jpg' %}" alt="{% trans 'Saudi German Hospital' %}">
+                    <div class="card-body">
+                        <h5>{% trans "Saudi German Hospital" %}</h5>
+                        <p>{% trans "A leading private hospital group with multiple branches across the Kingdom, known for its German healthcare standards and technology." %}</p>
+                        <small class="text-muted"><i class="bi bi-geo-alt"></i> {% trans "Multiple Cities" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="hospital-card">
+                    <img src="{% static 'images/healthcare/modern_saudi_arabia__f4d7f709.jpg' %}" alt="{% trans 'King Khalid Eye Specialist Hospital' %}">
+                    <div class="card-body">
+                        <h5>{% trans "King Khalid Eye Specialist Hospital" %}</h5>
+                        <p>{% trans "A world-renowned ophthalmology center providing advanced eye care, research, and training in vision sciences." %}</p>
+                        <small class="text-muted"><i class="bi bi-geo-alt"></i> {% trans "Riyadh" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="hospital-card">
+                    <img src="{% static 'images/healthcare/doctor_nurse_medical_48becb27.jpg' %}" alt="{% trans 'Prince Sultan Military Medical City' %}">
+                    <div class="card-body">
+                        <h5>{% trans "Prince Sultan Military Medical City" %}</h5>
+                        <p>{% trans "The largest military hospital in the Middle East, offering specialized services including cardiac surgery and trauma care." %}</p>
+                        <small class="text-muted"><i class="bi bi-geo-alt"></i> {% trans "Riyadh" %}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center"><i class="bi bi-file-earmark-text me-2"></i>{% trans "Healthcare Laws and Regulations" %}</h2>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="law-card">
+                    <h5><i class="bi bi-shield-check me-2"></i>{% trans "Medical Liability Law" %}</h5>
+                    <p>{% trans "Regulates medical practice, defines medical errors, and establishes compensation frameworks for patients affected by medical malpractice. Ensures accountability in healthcare delivery." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="law-card">
+                    <h5><i class="bi bi-person-badge me-2"></i>{% trans "Health Professions Practice Law" %}</h5>
+                    <p>{% trans "Governs the licensing and practice of healthcare professionals, ensuring qualified practitioners deliver services according to established standards." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="law-card">
+                    <h5><i class="bi bi-lock me-2"></i>{% trans "Personal Data Protection Law (PDPL)" %}</h5>
+                    <p>{% trans "Protects patient privacy and medical records, establishing strict guidelines for collecting, processing, and storing health-related personal data." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="law-card">
+                    <h5><i class="bi bi-heart-pulse me-2"></i>{% trans "Cooperative Health Insurance Law" %}</h5>
+                    <p>{% trans "Mandates health insurance coverage for private sector employees, ensuring universal access to healthcare services throughout the Kingdom." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="law-card">
+                    <h5><i class="bi bi-capsule me-2"></i>{% trans "Saudi Food and Drug Authority Regulations" %}</h5>
+                    <p>{% trans "Oversees the safety and efficacy of medications, medical devices, and food products, protecting public health through rigorous standards." %}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="law-card">
+                    <h5><i class="bi bi-hospital me-2"></i>{% trans "Private Healthcare Institutions Law" %}</h5>
+                    <p>{% trans "Regulates the establishment and operation of private healthcare facilities, ensuring quality standards and patient safety across the private sector." %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="achievement-section">
+    <div class="container">
+        <h2 class="text-center mb-5" style="font-size: 2rem; border-bottom: 3px solid white; padding-bottom: 15px; display: inline-block; width: 100%;">
+            <i class="bi bi-trophy me-2"></i>{% trans "Healthcare Achievements and Innovations" %}
+        </h2>
+        
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-robot"></i>
+                    <h5>{% trans "Robotic Surgery" %}</h5>
+                    <p>{% trans "Advanced robotic surgical systems for minimally invasive procedures" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-cpu"></i>
+                    <h5>{% trans "AI Diagnostics" %}</h5>
+                    <p>{% trans "Artificial intelligence for early disease detection and diagnosis" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-phone"></i>
+                    <h5>{% trans "Telemedicine" %}</h5>
+                    <p>{% trans "Virtual healthcare consultations reaching remote areas" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-heart"></i>
+                    <h5>{% trans "Organ Transplants" %}</h5>
+                    <p>{% trans "Leading organ transplantation programs in the region" %}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-clipboard2-pulse"></i>
+                    <h5>{% trans "Electronic Health Records" %}</h5>
+                    <p>{% trans "Unified digital health records accessible nationwide" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-virus"></i>
+                    <h5>{% trans "COVID-19 Response" %}</h5>
+                    <p>{% trans "Exemplary pandemic management and vaccination campaign" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-lungs"></i>
+                    <h5>{% trans "Specialized Centers" %}</h5>
+                    <p>{% trans "World-class oncology, cardiac, and neurological centers" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-item">
+                    <i class="bi bi-mortarboard"></i>
+                    <h5>{% trans "Medical Education" %}</h5>
+                    <p>{% trans "Leading medical schools and training programs" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vision-2030">
+    <div class="container">
+        <h2 class="section-title text-center"><i class="bi bi-eye me-2"></i>{% trans "Vision 2030 Healthcare Goals" %}</h2>
+        
+        <div class="vision-card">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center mb-4 mb-md-0">
+                    <img src="{% static 'images/vision2030-logo.png' %}" alt="Vision 2030" style="max-width: 150px;">
+                </div>
+                <div class="col-md-9">
+                    <h4 class="mb-4" style="color: #0d6e4f;">{% trans "Transforming Healthcare for the Future" %}</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>{% trans "Increase private sector participation to 35%" %}</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>{% trans "Achieve 80% patient satisfaction rate" %}</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>{% trans "Reduce waiting times by 50%" %}</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>{% trans "Implement universal health coverage" %}</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>{% trans "Develop medical tourism industry" %}</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>{% trans "Establish 5 new medical cities" %}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <h3 class="mb-4">{% trans "Learn More About SehaTahkim" %}</h3>
+        <p class="mb-4">{% trans "Our platform is designed to support the Saudi healthcare system by providing a fair and efficient medical arbitration process." %}</p>
+        <a href="{% url 'home' %}" class="btn btn-primary btn-lg">
+            <i class="bi bi-arrow-right me-2"></i>{% trans "Back to Home" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

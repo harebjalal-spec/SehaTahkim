@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Privacy Policy" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1>{% trans "Privacy Policy" %}</h1>
+        <p class="text-muted">{% trans "Last updated" %}: 2024</p>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{% trans "Data Collection" %}</h4>
+                <p>{% trans "SehaTahkim collects personal information necessary for processing medical malpractice claims, including:" %}</p>
+                <ul>
+                    <li>{% trans "Identity information (name, national ID, contact details)" %}</li>
+                    <li>{% trans "Medical records and evidence documents" %}</li>
+                    <li>{% trans "Case-related communications" %}</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{% trans "Data Protection" %}</h4>
+                <p>{% trans "We implement security measures aligned with Saudi PDPL principles:" %}</p>
+                <ul>
+                    <li>{% trans "Role-based access control" %}</li>
+                    <li>{% trans "Secure data storage and transmission" %}</li>
+                    <li>{% trans "Audit logging of all sensitive actions" %}</li>
+                    <li>{% trans "Data minimization practices" %}</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>{% trans "Your Rights" %}</h4>
+                <p>{% trans "You have the right to:" %}</p>
+                <ul>
+                    <li>{% trans "Access your personal data" %}</li>
+                    <li>{% trans "Request correction of inaccurate data" %}</li>
+                    <li>{% trans "Request deletion of your account and data" %}</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h4>{% trans "Data Retention" %}</h4>
+                <p>{% trans "Case data is retained for the legally required period as specified by Saudi Arabian law. After this period, data may be deleted upon request." %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

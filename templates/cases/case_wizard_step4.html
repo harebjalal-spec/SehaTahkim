@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "New Case - Step 4" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4>{% trans "New Case - Step 4: Review & Submit" %}</h4>
+                <div class="progress mt-2" style="height: 5px;">
+                    <div class="progress-bar" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="card-body">
+                <h5>{% trans "Identity Information" %}</h5>
+                <dl class="row">
+                    <dt class="col-sm-4">{% trans "Full Name" %}</dt>
+                    <dd class="col-sm-8">{{ step1_data.full_name }}</dd>
+                    <dt class="col-sm-4">{% trans "National ID" %}</dt>
+                    <dd class="col-sm-8">{{ step1_data.national_id }}</dd>
+                    <dt class="col-sm-4">{% trans "Mobile" %}</dt>
+                    <dd class="col-sm-8">{{ step1_data.mobile }}</dd>
+                    <dt class="col-sm-4">{% trans "Email" %}</dt>
+                    <dd class="col-sm-8">{{ step1_data.email }}</dd>
+                    <dt class="col-sm-4">{% trans "City" %}</dt>
+                    <dd class="col-sm-8">{{ step1_data.city }}</dd>
+                </dl>
+                
+                <hr>
+                
+                <h5>{% trans "Case Details" %}</h5>
+                <dl class="row">
+                    <dt class="col-sm-4">{% trans "Healthcare Provider" %}</dt>
+                    <dd class="col-sm-8">{{ step2_data.healthcare_provider }}</dd>
+                    <dt class="col-sm-4">{% trans "Incident Date" %}</dt>
+                    <dd class="col-sm-8">{{ step2_data.incident_date }}</dd>
+                    <dt class="col-sm-4">{% trans "Harm Type" %}</dt>
+                    <dd class="col-sm-8">{{ step2_data.harm_type }}</dd>
+                </dl>
+                
+                <hr>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="alert alert-warning">
+                        <h5>{% trans "Consent for Processing" %}</h5>
+                        <p>{% trans "By submitting this case, you consent to the processing of your personal and medical information for the purpose of arbitration. Your data will be handled in accordance with Saudi PDPL principles and our privacy policy." %}</p>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="consent" name="consent" required>
+                            <label class="form-check-label" for="consent">
+                                {% trans "I consent to the processing of my personal and medical data for this arbitration case." %}
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'case_create_step3' %}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> {% trans "Back" %}</a>
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> {% trans "Submit Case" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

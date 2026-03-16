@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Assign Case" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4>{% trans "Assign Case" %}: {{ case.case_number }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Select Arbitrator" %}</label>
+                        <select name="arbitrator" class="form-control" required>
+                            <option value="">{% trans "-- Select --" %}</option>
+                            {% for arb in arbitrators %}
+                            <option value="{{ arb.id }}" {% if case.arbitrator == arb %}selected{% endif %}>
+                                {{ arb.full_name }} ({{ arb.email }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">{% trans "Assign" %}</button>
+                    <a href="{% url 'case_detail' case.case_number %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

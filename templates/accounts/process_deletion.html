@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Process Deletion Request" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4>{% trans "Process Deletion Request" %}</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">{% trans "User" %}</dt>
+                    <dd class="col-sm-9">{{ deletion_request.user.email }}</dd>
+                    
+                    <dt class="col-sm-3">{% trans "Name" %}</dt>
+                    <dd class="col-sm-9">{{ deletion_request.user.full_name }}</dd>
+                    
+                    <dt class="col-sm-3">{% trans "Requested" %}</dt>
+                    <dd class="col-sm-9">{{ deletion_request.created_at }}</dd>
+                    
+                    <dt class="col-sm-3">{% trans "Reason" %}</dt>
+                    <dd class="col-sm-9">{{ deletion_request.reason }}</dd>
+                </dl>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="approve" class="btn btn-success">
+                        <i class="bi bi-check"></i> {% trans "Approve" %}
+                    </button>
+                    <button type="submit" name="action" value="reject" class="btn btn-danger">
+                        <i class="bi bi-x"></i> {% trans "Reject" %}
+                    </button>
+                    <a href="{% url 'deletion_requests' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

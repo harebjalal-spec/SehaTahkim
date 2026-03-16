@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Edit User" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4>{% trans "Edit User" %}: {{ edit_user.email }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Email" %}</label>
+                        <input type="email" class="form-control" value="{{ edit_user.email }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Name" %}</label>
+                        <input type="text" class="form-control" value="{{ edit_user.full_name }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label for="role" class="form-label">{% trans "Role" %}</label>
+                        <select name="role" class="form-control" id="role">
+                            <option value="user" {% if edit_user.role == 'user' %}selected{% endif %}>{% trans "Regular User" %}</option>
+                            <option value="arbitrator" {% if edit_user.role == 'arbitrator' %}selected{% endif %}>{% trans "Arbitrator" %}</option>
+                            <option value="admin" {% if edit_user.role == 'admin' %}selected{% endif %}>{% trans "System Admin" %}</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">{% trans "Save Changes" %}</button>
+                    <a href="{% url 'user_list' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "New Case - Step 3" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4>{% trans "New Case - Step 3: Evidence Upload" %}</h4>
+                <div class="progress mt-2" style="height: 5px;">
+                    <div class="progress-bar" style="width: 75%"></div>
+                </div>
+            </div>
+            <div class="card-body">
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+                {% endif %}
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    {% trans "Upload supporting documents (PDF, JPG, PNG). Maximum file size: 10MB. You can upload multiple files. Evidence upload is optional." %}
+                </div>
+                
+                {% if request.user.socialaccount_set.exists %}
+                <div class="mb-4">
+                    <a href="{% url 'document_scanner_standalone' %}" class="btn btn-outline-success">
+                        <i class="bi bi-camera"></i> {% trans "Scan Documents with Camera" %}
+                    </a>
+                    <small class="text-muted d-block mt-1">{% trans "(Optional)" %}</small>
+                </div>
+                {% endif %}
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_file" class="form-label">{% trans "Select File" %} <small class="text-muted">{% trans "(Optional)" %}</small></label>
+                        {{ form.file }}
+                    </div>
+                    <button type="submit" name="upload" value="1" class="btn btn-outline-primary mb-3">
+                        <i class="bi bi-upload"></i> {% trans "Upload File" %}
+                    </button>
+                </form>
+                
+                {% if temp_files %}
+                <h5>{% trans "Uploaded Files" %}</h5>
+                <ul class="list-group mb-3">
+                    {% for file in temp_files %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ file.name }}
+                        <span class="badge bg-secondary">{{ file.size|filesizeformat }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                
+                <hr class="my-4">
+                
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'case_create_step2' %}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> {% trans "Back" %}</a>
+                    <a href="{% url 'case_create_step4' %}" class="btn btn-primary">{% trans "Next" %} <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

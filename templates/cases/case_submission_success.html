@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Case Submitted Successfully" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow border-success">
+            <div class="card-body text-center py-5">
+                <div class="mb-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                </div>
+                <h2 class="text-success mb-3">{% trans "Case Submitted Successfully!" %}</h2>
+                <p class="text-muted mb-4">{% trans "Your case has been registered in the system. Please save your case number for future reference." %}</p>
+                
+                <div class="card bg-light mx-auto mb-4" style="max-width: 400px;">
+                    <div class="card-body">
+                        <small class="text-muted d-block mb-1">{% trans "Case Number" %}</small>
+                        <h2 class="mb-0 text-primary fw-bold" dir="ltr" id="caseNumber">{{ case.case_number }}</h2>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-outline-secondary btn-sm mb-4" onclick="copyCase(this)">
+                    <i class="bi bi-clipboard"></i> {% trans "Copy Case Number" %}
+                </button>
+
+                <div class="row text-start mt-3">
+                    <div class="col-md-6 offset-md-3">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-person text-primary me-2"></i> <strong>{% trans "Claimant" %}:</strong> {{ case.full_name }}</li>
+                            <li class="mb-2"><i class="bi bi-hospital text-primary me-2"></i> <strong>{% trans "Healthcare Provider" %}:</strong> {{ case.healthcare_provider }}</li>
+                            <li class="mb-2"><i class="bi bi-calendar text-primary me-2"></i> <strong>{% trans "Submitted" %}:</strong> {{ case.submitted_at|date:"Y-m-d H:i" }}</li>
+                            <li class="mb-2"><i class="bi bi-flag text-primary me-2"></i> <strong>{% trans "Status" %}:</strong> {{ case.status.name|default:"New" }}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'case_detail' case.case_number %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-eye"></i> {% trans "View Case" %}
+                    </a>
+                    <a href="{% url 'case_list' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-list"></i> {% trans "My Cases" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyCase(btn) {
+    var num = document.getElementById('caseNumber').textContent;
+    navigator.clipboard.writeText(num).then(function() {
+        var original = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check"></i> {% trans "Copied!" %}';
+        btn.classList.replace('btn-outline-secondary', 'btn-success');
+        setTimeout(function() {
+            btn.innerHTML = original;
+            btn.classList.replace('btn-success', 'btn-outline-secondary');
+        }, 2000);
+    });
+}
+</script>
+{% endblock %}

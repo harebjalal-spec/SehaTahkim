@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Search Legal Chunks" %} - SehaTahkim{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{% trans "Search Legal Content" %}</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="{% trans 'Search legal documents...' %}" value="{{ query }}">
+                <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if chunks %}
+<div class="card">
+    <div class="card-header">
+        <h5>{% trans "Results" %} ({{ chunks|length }})</h5>
+    </div>
+    <div class="list-group list-group-flush">
+        {% for chunk in chunks %}
+        <div class="list-group-item">
+            <div class="d-flex justify-content-between">
+                <h6>{{ chunk.document_version.document.title }}</h6>
+                <span class="badge bg-secondary">{{ chunk.chunk_id }}</span>
+            </div>
+            <p class="mb-1">{{ chunk.content|truncatewords:50 }}</p>
+            <small class="text-muted">{% trans "Version" %}: {{ chunk.document_version.version_number }}</small>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% elif query %}
+<div class="alert alert-info">{% trans "No results found." %}</div>
+{% endif %}
+{% endblock %}
